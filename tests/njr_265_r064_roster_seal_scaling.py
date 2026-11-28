@@ -70,6 +70,6 @@ assert 'Mathf.Clamp(2+Mathf.FloorToInt(points/1500f),2,8)' not in seals
 assert 'stuff.techLevel>party.Faction.def.techLevel' in seals and 'item.thingDef.techLevel>party.Faction.def.techLevel' in seals
 assert 'Rand.Value*total' in seals and 'm.Score>=best*0.65f' in seals
 assert 'NJRSealBudgetR052.Plan(op,party,cost,' in ops and 'party.PodCostR060=cost' in ops
-assert 'fieldRemainder*0.23f' in comp and '(party.Points-party.PodCostR060) * 0.12f' in ops
+assert 'party.LoadoutBudgetS42=fieldRemainder*share;' in comp and 'LowTech(party.Faction)?0.23f:' in comp and '(party.Points-party.PodCostR060) * 0.12f' in ops
 assert 'map.mapPawns.FreeColonistsSpawned' in threat and 'vanillaThreat=' in threat
 print('PASS R064: recorded residual example, synthetic paid roster and wall scaling',counts,'; C#/game UNVERIFIED')

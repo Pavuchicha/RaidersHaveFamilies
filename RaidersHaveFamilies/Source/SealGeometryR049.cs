@@ -13,20 +13,24 @@ namespace RaidersHaveFamilies
         private readonly HashSet<IntVec3> exterior=new HashSet<IntVec3>();
         private readonly HashSet<IntVec3> unroofed=new HashSet<IntVec3>();
         private readonly HashSet<IntVec3> seeds=new HashSet<IntVec3>();
+        private readonly HashSet<IntVec3> equipmentR070=new HashSet<IntVec3>();
+        private readonly bool proveWithoutEquipmentR070;
         private readonly HashSet<IntVec3> interior;
         private readonly HashSet<IntVec3> gates;
         private readonly Dictionary<IntVec3,int> baseline;
         internal int SeedCount=>seeds.Count;
         internal int ExteriorCount=>exterior.Count;
         internal bool HasShelteredSeed { get; private set; }
-        internal SealGeometryR049(RHFOperation op,Map map)
+        internal SealGeometryR049(RHFOperation op,Map map,bool proveWithoutEquipment=false)
         {
+            proveWithoutEquipmentR070=proveWithoutEquipment;
             // Use the true 1x2 launcher rotation and pod footprint, not only their origins.
             for(int dx=-20;dx<=20;dx++)for(int dz=-20;dz<=20;dz++)
             {
                 IntVec3 c=op.PodCell+new IntVec3(dx,0,dz);
-                if(!c.InBounds(map) || NJRPodSiteClearS41.ReservedFootprint(op,c) ||
-                   (c!=op.BarricadeCell && op.PlannedBarricadesR055.Contains(c)))continue;
+                if(!c.InBounds(map) || (c!=op.BarricadeCell && op.PlannedBarricadesR055.Contains(c)))continue;
+                bool equipment=NJRPodSiteClearS41.ReservedFootprint(op,c);
+                if(equipment){equipmentR070.Add(c);if(!proveWithoutEquipment)continue;}
                 bool door=DoorAt(map,c);
                 if(!door && !c.Walkable(map) && !NJRVipDebrisR045.ClearableCell(op,map,c))continue;
                 passable.Add(c);
@@ -56,7 +60,7 @@ namespace RaidersHaveFamilies
             for(int d=0;d<4;d++)
             {
                 IntVec3 c=RHFObjectiveRouteV128.CardinalR044(op.PodCell,d);
-                if(passable.Contains(c) && !doors.Contains(c) && c.Standable(map))seeds.Add(c);
+                if(passable.Contains(c) && !equipmentR070.Contains(c) && !doors.Contains(c) && c.Standable(map))seeds.Add(c);
             }
             // Actual boarding square is the anchor, regardless of roofing.
             // If all immediate squares have loose chunks, permit prospective
@@ -65,7 +69,7 @@ namespace RaidersHaveFamilies
                 for(int d=0;d<4;d++)
                 {
                     IntVec3 c=RHFObjectiveRouteV128.CardinalR044(op.PodCell,d);
-                    if(passable.Contains(c) && !doors.Contains(c) &&
+                    if(passable.Contains(c) && !equipmentR070.Contains(c) && !doors.Contains(c) &&
                        NJRVipDebrisR045.ClearableCell(op,map,c))seeds.Add(c);
                 }
             // The launcher and boarding side can be separated by the full built
@@ -77,7 +81,7 @@ namespace RaidersHaveFamilies
                 for(int d=0;d<4;d++)
                 {
                     IntVec3 c=RHFObjectiveRouteV128.CardinalR044(tile,d);
-                    if(passable.Contains(c) && !doors.Contains(c) && !exterior.Contains(c) &&
+                    if(passable.Contains(c) && !equipmentR070.Contains(c) && !doors.Contains(c) && !exterior.Contains(c) &&
                        c.Standable(map))seeds.Add(c);
                 }
             foreach(IntVec3 c in seeds)if(!exterior.Contains(c))HasShelteredSeed=true;
@@ -152,21 +156,30 @@ namespace RaidersHaveFamilies
                 {
                     IntVec3 c=RHFObjectiveRouteV128.CardinalR044(gate,d);
                     if(!interior.Contains(c))continue;
-                    if(seeds.Contains(c) || !NJRVipDebrisR045.ClearableCell(op,map,c))return false;
+                    if(seeds.Contains(c) || equipmentR070.Contains(c) || !NJRVipDebrisR045.ClearableCell(op,map,c))return false;
                     cut.Add(c);
                 }
             if(GatesR069(cut,out var pocket).Count!=0)return false;
             // All retained work anchors must be in one connected pocket.
             if(!ConnectedR069(pocket))return false;
+            if(proveWithoutEquipmentR070 && !equipmentR070.IsSubsetOf(pocket))return false;
+            // Require a contiguous actual work pocket with the machines installed, too.
+            if(proveWithoutEquipmentR070 && !ConnectedWorkR070(pocket))return false;
             var ordered=new List<IntVec3>(cut);
             ordered.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.z.CompareTo(b.z));
             foreach(IntVec3 c in ordered)
             {
                 cut.Remove(c);
-                if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket))cut.Add(c);
+                if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket) ||
+                    (proveWithoutEquipmentR070 && (!equipmentR070.IsSubsetOf(pocket) || !ConnectedWorkR070(pocket))))cut.Add(c);
             }
             foreach(IntVec3 c in ordered)if(cut.Contains(c))plan.Add(c);
             return true;
+        }
+        private bool ConnectedWorkR070(HashSet<IntVec3> pocket)
+        {
+            var walk=new HashSet<IntVec3>(pocket);walk.ExceptWith(equipmentR070);
+            return ConnectedR069(walk);
         }
         private bool ConnectedR069(HashSet<IntVec3> pocket)
         {

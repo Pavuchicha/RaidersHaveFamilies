@@ -102,7 +102,7 @@ namespace RaidersHaveFamilies
                        previous.Pawn.Spawned && !previous.Pawn.Dead &&
                        previous.Role==(int)RHFCombatRole.Breacher &&
                        IsBreachAxe(previous.Pawn)) {equippedSapper=true;break;}
-                if(capable && !equippedSapper && !NJRRescueFirebreakR034.DirectGun(pawn))
+                if(IsBreachAxe(pawn) || (capable && !equippedSapper && !NJRRescueFirebreakR034.DirectGun(pawn)))
                     role = RHFCombatRole.Breacher;
                 else if (ordinal % 7 == 1 || ordinal % 7 == 4) role = RHFCombatRole.Escort;
                 else if (ordinal % 7 == 3 && capable) role = RHFCombatRole.Medic;
@@ -163,6 +163,7 @@ namespace RaidersHaveFamilies
             {
                 member.WeaponMissing = pawn.equipment?.Primary == null;
                 if (member.WeaponMissing) party.UnarmedCount++;
+                NJRCombatGenerationR070.ApplyAfterGear(op,party,pawn);
                 return; // explicit user opt-out also disables weapon fallback
             }
             // Preserve all pawnkind/faction-generated guns, armor, weapons and CE ammo.
@@ -192,6 +193,7 @@ namespace RaidersHaveFamilies
             if (member.Role == (int)RHFCombatRole.Cover && member.WeaponMissing)
                 member.Role = (int)RHFCombatRole.Assault;
             NJRAdaptiveLoadoutsS42.Equip(op,party,member);
+            NJRCombatGenerationR070.ApplyAfterGear(op,party,pawn);
         }
 
         // This fallback is faction/tag/tech constrained. It does not invent guns or
@@ -248,15 +250,16 @@ namespace RaidersHaveFamilies
             ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_BreachAxe");
             return def==null?0f:Math.Max(0f,def.BaseMarketValue);
         }
-        private static bool IssueBreachAxe(Pawn pawn,RHFStrikeParty party)
+        internal static bool IssueBreachAxe(Pawn pawn,RHFStrikeParty party)
         {
-            if(pawn?.equipment==null || pawn.Map==null ||
+            if(pawn?.equipment==null || party?.Faction!=pawn.Faction ||
                pawn.health?.capacities==null ||
                !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
                RHFMod.Settings?.RoleEquipment != true)return false;
             if(IsBreachAxe(pawn))return true;
             ThingDef weapon=DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_BreachAxe");
-            if(weapon==null || !weapon.IsMeleeWeapon || pawn.WorkTagIsDisabled(WorkTags.Violent))return false;
+            if(weapon==null || !weapon.IsMeleeWeapon || weapon.techLevel>party.Faction.def.techLevel ||
+                NJRForceCompositionS42.LowTech(party.Faction) || pawn.WorkTagIsDisabled(WorkTags.Violent))return false;
             // Replacing an already purchased primary: charge the positive market-value difference,
             // never credit money back or spawn a second weapon.
             float price=Math.Max(0f,SapperPriceR069()-(pawn.equipment.Primary?.MarketValue??0f));

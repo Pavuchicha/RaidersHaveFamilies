@@ -134,7 +134,7 @@ namespace RaidersHaveFamilies
             return true;
         }
         private static ThingDef Choose(Pawn pawn,Faction faction,string[] profiles,
-            float capacity,int seed,bool primitive,bool special)
+            float capacity,int seed,bool primitive,bool special,bool elite=false)
         {
             var candidates=new List<ThingDef>(16);
             foreach(string key in profiles)
@@ -157,7 +157,8 @@ namespace RaidersHaveFamilies
                 }
             }
             if(candidates.Count==0)return null;
-            return candidates[seed%candidates.Count];
+            if(elite)candidates.Sort((a,b)=>b.BaseMarketValue.CompareTo(a.BaseMarketValue));
+            return candidates[elite?seed%Math.Min(3,candidates.Count):seed%candidates.Count];
         }
         private static bool ReplaceWeapon(Pawn pawn,ThingDef def,ThingDef stuff,
             float remaining,float previousValue,out float paid)
@@ -222,7 +223,7 @@ namespace RaidersHaveFamilies
             ThingDef armor=DefDatabase<ThingDef>.GetNamedSilentFail(
                 heavy && spacer ? "Apparel_MarineArmor" : "Apparel_FlakVest");
             if(armor==null || armor.BaseMarketValue<=0f ||
-               armor.BaseMarketValue>party.LoadoutBudgetS42-party.LoadoutSpentS42 ||
+               armor.BaseMarketValue>NJRCombatGenerationR070.GearRemaining(party) ||
                armor.techLevel>party.Faction.def.techLevel)return 0f;
             if(!NJRApparelCompatibilityS43.CanAdd(pawn,armor))return 0f;
             Apparel apparel=null;
@@ -232,7 +233,7 @@ namespace RaidersHaveFamilies
                 if(apparel==null)return 0f;
                 // Modded stuff/quality may differ from BaseMarketValue.
                 float actual=apparel.MarketValue;
-                if(actual>party.LoadoutBudgetS42-party.LoadoutSpentS42)
+                if(actual>NJRCombatGenerationR070.GearRemaining(party))
                 {apparel.Destroy(DestroyMode.Vanish);return 0f;}
                 pawn.apparel.Wear(apparel);
                 if(pawn.apparel.WornApparel.Contains(apparel))return actual;
@@ -257,7 +258,7 @@ namespace RaidersHaveFamilies
         {
             Pawn pawn=member?.Pawn;
             if(op==null || party==null || pawn?.Faction!=party.Faction ||
-               pawn.equipment==null || party.LoadoutBudgetS42<=party.LoadoutSpentS42 ||
+               pawn.equipment==null || NJRCombatGenerationR070.GearRemaining(party)<=0f ||
                RHFMod.Settings?.RoleEquipment!=true)return;
             int seed=VarietySeed(op,party,pawn);
             float points=party.Points;
@@ -270,7 +271,11 @@ namespace RaidersHaveFamilies
             if(op.Type==(int)RHFOperationType.Vengeance &&
                points>=8500f && seed%9==0 && party.HeavyWeaponsIssuedS42==0 &&
                NJROrbitalSupportS42.TryIssue(party,member))return;
-            if(CombatExtended && ranged)return;
+            if(CombatExtended && ranged)
+            {
+                if(!primitive && points>=1700f)party.LoadoutSpentS42+=ArmorUpgrade(pawn,party,heavyTier);
+                return;
+            }
             RHFCombatRole role=(RHFCombatRole)member.Role;
             if(role==RHFCombatRole.Breacher || role==RHFCombatRole.Medic)return;
             string[] catalogue=primitive?Primitive:
@@ -296,18 +301,17 @@ namespace RaidersHaveFamilies
             float oldValue=old?.MarketValue??0f;
             // Upgrades are billed on value DIFFERENCE, preserving value of
             // equipment already included in the native raid pawn budget.
-            float maxValue=oldValue+Mathf.Max(0f,party.LoadoutBudgetS42-
-                party.LoadoutSpentS42);
+            float maxValue=oldValue+Mathf.Max(0f,NJRCombatGenerationR070.GearRemaining(party));
             ThingDef selected=Choose(pawn,party.Faction,catalogue,maxValue,
-                seed/3,primitive,heavySpecial);
-            if(selected==null || selected==old?.def)return;
+                seed/3,primitive,heavySpecial,points>=4500f);
+            if(selected==null || selected==old?.def || (points>=4500f && old!=null && selected.BaseMarketValue<old.def.BaseMarketValue))return;
             if(CombatExtended && selected.IsRangedWeapon)return;
             ThingDef stuff=selected.MadeFromStuff ?
                 (selected.defName=="MeleeWeapon_Mace" && !primitive ?
                     ThingDefOf.Uranium : GenStuff.DefaultStuffFor(selected)) : null;
             float difference;
             if(!ReplaceWeapon(pawn,selected,stuff,
-                party.LoadoutBudgetS42-party.LoadoutSpentS42,oldValue,
+                NJRCombatGenerationR070.GearRemaining(party),oldValue,
                 out difference))return;
             member.WeaponMissing=pawn.equipment.Primary==null;
             member.PresetS42=1+seed%8;
@@ -315,7 +319,7 @@ namespace RaidersHaveFamilies
             party.LoadoutSpentS42+=difference;
             if(heavySpecial && (selected.defName=="Gun_DoomsdayRocket" ||
                 selected.defName=="Gun_TripleRocket"))party.HeavyWeaponsIssuedS42++;
-            if(meleePreset && selected.IsMeleeWeapon)
+            if(!primitive && (points>=1700f || (meleePreset && selected.IsMeleeWeapon)))
                 party.LoadoutSpentS42+=ArmorUpgrade(pawn,party,heavyTier);
         }
     }

@@ -454,7 +454,7 @@ namespace RaidersHaveFamilies
                     try
                     {
                         op.PodLauncherCell=cell;op.PodCell=vehicle;
-                        if(!new SealGeometryR049(op,map).TryFullPlanR069(op,map,out perimeter))continue;
+                        if(!new SealGeometryR049(op,map,proveWithoutEquipment:true).TryFullPlanR069(op,map,out perimeter))continue;
                     }
                     finally{op.PodLauncherCell=oldLaunch;op.PodCell=oldPod;}
                     if(!quotesR069.TryGetValue(perimeter.Count,out bool affordable))

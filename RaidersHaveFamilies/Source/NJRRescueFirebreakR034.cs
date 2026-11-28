@@ -222,6 +222,26 @@ namespace RaidersHaveFamilies
                 if(p.CanReach(options[i],PathEndMode.OnCell,Danger.Deadly))return options[i];
             return IntVec3.Invalid;
         }
+        // A firing slot is not always inside the current local search radius.
+        // Advance by a short, physically reachable leg rather than hold forever.
+        private static IntVec3 ApproachGunR070(Pawn p,Map map,Thing gun,HashSet<IntVec3> taken,bool safeOnly,HashSet<IntVec3> failed)
+        {
+            var candidates=new List<IntVec3>();
+            int before=(p.Position-gun.Position).LengthHorizontalSquared;
+            for(int x=-10;x<=10;x++)for(int z=-10;z<=10;z++)
+            {
+                if(x*x+z*z>100 || x*x+z*z<4)continue;
+                IntVec3 c=p.Position+new IntVec3(x,0,z);
+                if((c-gun.Position).LengthHorizontalSquared>=before || !Usable(map,p,c,taken) || failed.Contains(c))continue;
+                if(safeOnly && RHFObjectiveRouteV128.StagingExposedToTurret(map,c))continue;
+                if(!RHFObjectiveRouteV128.FormationLegSafe(p.Position,c,map,!safeOnly))continue;
+                candidates.Add(c);
+            }
+            candidates.Sort((a,b)=>(a-gun.Position).LengthHorizontalSquared.CompareTo((b-gun.Position).LengthHorizontalSquared));
+            for(int i=0;i<candidates.Count && i<16;i++)
+                if(p.CanReach(candidates[i],PathEndMode.OnCell,Danger.Deadly))return candidates[i];
+            return IntVec3.Invalid;
+        }
         private static int Score(Pawn p,Map map,Thing gun,IntVec3 front,IntVec3 c,
             bool safeOnly,bool shooting,float range,HashSet<IntVec3> taken)
         {
@@ -388,6 +408,8 @@ namespace RaidersHaveFamilies
                    Usable(map,p,slot,occupied) && now-e.LastPositionChange[p]<480 &&
                    e.LastMove.TryGetValue(p,out int start) && now-start<1200)
                 {occupied.Add(slot);continue;}
+                if(slot.IsValid && slot!=p.Position && e.LastPositionChange.TryGetValue(p,out int unchanged) && now-unchanged>=480)
+                    e.FailedSlots.Add(slot);
                 e.Slots[p]=IntVec3.Invalid;
                 if(e.LastSearch.TryGetValue(p,out int searched) && now-searched<180)continue;
                 e.LastSearch[p]=now;allocate.Add(p);
@@ -420,11 +442,16 @@ namespace RaidersHaveFamilies
                     IntVec3 slot=Position(p,map,op,target,p.Position,occupied,true,true,true,e.FailedSlots);
                     if(slot.IsValid && slot!=p.Position)
                     {e.Slots[p]=slot;e.LastMove[p]=now;occupied.Add(slot);continue;}
+                    slot=ApproachGunR070(p,map,target,occupied,true,e.FailedSlots);
+                    if(slot.IsValid){e.Slots[p]=slot;e.LastMove[p]=now;occupied.Add(slot);continue;}
                     maneuver.Add(p);
                 }
                 else
                 {
-                    IntVec3 slot=Position(p,map,op,e.Gun,e.Shelter,occupied,false,true,true);
+                    IntVec3 slot=ApproachGunR070(p,map,e.Gun,occupied,true,e.FailedSlots);
+                    if(!slot.IsValid && !DirectGun(p) && guns==0)
+                        slot=ApproachGunR070(p,map,e.Gun,occupied,false,e.FailedSlots);
+                    if(!slot.IsValid)slot=Position(p,map,op,e.Gun,e.Shelter,occupied,false,true,true);
                     if(slot.IsValid){e.Slots[p]=slot;e.LastMove[p]=now;occupied.Add(slot);}
                 }
             }
@@ -440,16 +467,17 @@ namespace RaidersHaveFamilies
                 {
                     Thing target=LastIncoming(p)??e.Gun;
                     IntVec3 slot=Position(p,map,op,target,p.Position,occupied,true,false,false,e.FailedSlots);
+                    if(!slot.IsValid)slot=ApproachGunR070(p,map,target,occupied,false,e.FailedSlots);
                     if(slot.IsValid && slot!=p.Position){proposed[p]=slot;occupied.Add(slot);}
                 }
-                if(proposed.Count>=2 || (proposed.Count>0 && localFire>0))
+                if(proposed.Count>=2 || (proposed.Count>0 && (localFire>0 || now-e.Initial>=600)))
                 {
                     foreach(var pair in proposed){e.Slots[pair.Key]=pair.Value;e.LastMove[pair.Key]=now;}
                     e.LastGroupMove=now;
                     Log.Message("[NJR][R039][Firebreak] local maneuver movers="+proposed.Count+" covering="+localFire+" localReady="+localReady+" distant="+distant.Count);
                 }
             }
-            if((fighters.Count*2<=e.InitialCount || guns==0 || now-e.Progress>=7200) && now-e.Initial>=300)
+            if((fighters.Count*2<=e.InitialCount || now-e.Progress>=7200) && now-e.Initial>=300)
             {
                 End(op);board.Barrier=null;board.Breacher=null;op.Phase=2;op.PhaseStartTick=now;
                 Log.Message("[NJR][R039][Firebreak] abort; mobile="+fighters.Count+" guns="+guns+" noDamageTicks="+(now-e.Progress));

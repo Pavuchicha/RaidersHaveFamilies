@@ -16,7 +16,7 @@ assert 'Native retry with safe rescue' in ops
 assert 'parms.spawnCenter=plannedRescueEntry;' in ops
 retry=ops[ops.index('if (!accepted && !party.Drop'):ops.index('catch (Exception e)',ops.index('if (!accepted && !party.Drop'))]
 assert 'parms.spawnCenter=IntVec3.Invalid;' in retry  # only non-rescue retry
-assert retry.index('else {parms.raidArrivalMode=null;') < retry.index('parms.spawnCenter=IntVec3.Invalid;')
+assert retry.index('else {parms.raidArrivalMode=NJRForceCompositionS42.LowTech(party.Faction)?PawnsArrivalModeDefOf.EdgeWalkIn:null;') < retry.index('parms.spawnCenter=IntVec3.Invalid;')
 assert 't++' in entry and 'GroundEntryClusterSafe(map,center)' in entry
 # Candidate can't choose a destructive launch pad while a free footprint exists.
 assert 'if(clearance!=0)continue;' in ops

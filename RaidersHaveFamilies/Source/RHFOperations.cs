@@ -47,6 +47,7 @@ namespace RaidersHaveFamilies
         public float AnimalSpentS42;
         public float LoadoutBudgetS42;
         public float LoadoutSpentS42;
+        public float ProfileBudgetR070, ProfileSpentR070;
         public int HeavyWeaponsIssuedS42;
         public int BreachKits;
         public int Medics;
@@ -74,6 +75,8 @@ namespace RaidersHaveFamilies
             Scribe_Values.Look(ref AnimalSpentS42,"njrAnimalSpentS42",0f);
             Scribe_Values.Look(ref LoadoutBudgetS42,"njrLoadoutBudgetS42",0f);
             Scribe_Values.Look(ref LoadoutSpentS42,"njrLoadoutSpentS42",0f);
+            Scribe_Values.Look(ref ProfileBudgetR070,"njrProfileBudgetR070",0f);
+            Scribe_Values.Look(ref ProfileSpentR070,"njrProfileSpentR070",0f);
             Scribe_Values.Look(ref HeavyWeaponsIssuedS42,"njrHeavyIssuedS42",0);
             Scribe_Values.Look(ref BreachKits, "breachKits", 0);
             Scribe_Values.Look(ref Medics, "medics", 0);
@@ -954,8 +957,7 @@ namespace RaidersHaveFamilies
                         party.Siege ? PickStrategy("Siege", "ImmediateAttackSmart", "ImmediateAttack") :
                         party.Breach ? PickStrategy("Breaching", "ImmediateAttackSmart", "ImmediateAttack") :
                         PickStrategy("ImmediateAttackSmart", "ImmediateAttack");
-                    if(NJRForceCompositionS42.LowTech(party.Faction) &&
-                       op.Type==(int)RHFOperationType.Vengeance)
+                    if(NJRForceCompositionS42.LowTech(party.Faction))
                         parms.raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn;
                     if (!party.Drop && op.Type == (int)RHFOperationType.Rescue)
                     {
@@ -1033,7 +1035,7 @@ namespace RaidersHaveFamilies
                             parms.raidArrivalMode=PawnsArrivalModeDefOf.EdgeWalkIn;
                             parms.spawnCenter=plannedRescueEntry;
                         }
-                        else {parms.raidArrivalMode=null;
+                        else {parms.raidArrivalMode=NJRForceCompositionS42.LowTech(party.Faction)?PawnsArrivalModeDefOf.EdgeWalkIn:null;
                             parms.spawnCenter=IntVec3.Invalid;}
                         Log.Warning("[NJR][EntryS41] Native retry with safe rescue " +
                             "spawnCenter=" + parms.spawnCenter + ", faction=" + party.Faction);

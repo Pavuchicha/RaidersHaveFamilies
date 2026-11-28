@@ -19,7 +19,7 @@ namespace RaidersHaveFamilies
                party.HeavyWeaponsIssuedS42>0)return false;
             ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("OrbitalTargeterPowerBeam");
             if(def==null || def.BaseMarketValue<=0f ||
-               party.LoadoutBudgetS42-party.LoadoutSpentS42<def.BaseMarketValue)return false;
+               NJRCombatGenerationR070.GearRemaining(party)<def.BaseMarketValue)return false;
             if(!NJRApparelCompatibilityS43.CanAdd(pawn,def))return false;
             Apparel item=null;
             try
@@ -27,7 +27,7 @@ namespace RaidersHaveFamilies
                 item=ThingMaker.MakeThing(def) as Apparel;
                 if(item==null)return false;
                 float actualCost=item.MarketValue;
-                if(actualCost>party.LoadoutBudgetS42-party.LoadoutSpentS42)
+                if(actualCost>NJRCombatGenerationR070.GearRemaining(party))
                 {item.Destroy(DestroyMode.Vanish);return false;}
                 pawn.apparel.Wear(item);
                 if(!pawn.apparel.WornApparel.Contains(item))

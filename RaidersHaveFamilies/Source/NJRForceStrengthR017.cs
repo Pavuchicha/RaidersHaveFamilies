@@ -228,6 +228,54 @@ namespace RaidersHaveFamilies
         // The mission owns the allocated roster budget. Native generation may
         // leave points unused (especially the center-drop arrival multiplier).
         // Complete the actual pre-arrival list, not a second raid or a tick job.
+        private static PawnKindDef SpendKindR070(RHFStrikeParty party,List<PawnKindDef> kinds,float remaining)
+        {
+            if(NJRForceCompositionS42.LowTech(party.Faction) || party.Points<1500f)return kinds[0];
+            float target=kinds[0].combatPower*(1f+Math.Max(0f,party.Points-1500f)/900f);
+            for(int i=kinds.Count-1;i>=0;i--)
+                if(kinds[i].combatPower<=remaining && kinds[i].combatPower<=target)return kinds[i];
+            return kinds[0];
+        }
+        // At high tech and high strength, concentrate several cheap freshly
+        // generated slots into a better faction-native kind. Never touch world
+        // pawns, target identities, animals or the paid minimum assault core.
+        private static void ConcentrateRosterR070(RHFOperation op,RHFStrikeParty party,List<Pawn> pawns)
+        {
+            if(NJRForceCompositionS42.LowTech(party.Faction) || party.Points<3000f)return;
+            var kinds=CombatKinds(party.Faction);if(kinds.Count<2)return;
+            float budget=Math.Max(0f,party.Points-party.SupplyBudget-party.AnimalBudgetS42-party.LoadoutBudgetS42-party.PodCostR060);
+            float spent=0f;int humans=0;
+            foreach(Pawn p in pawns)if(p?.Faction==party.Faction)
+            {spent+=Math.Max(0f,p.kindDef?.combatPower??0f);if(p.RaceProps?.Humanlike==true)humans++;}
+            if(spent>budget+.01f)return;
+            var cheap=pawns.FindAll(p=>p?.Faction==party.Faction && p.RaceProps?.Humanlike==true &&
+                !p.Spawned && !p.IsWorldPawn() && !(op.Targets?.Contains(p)??false));
+            cheap.Sort((a,b)=>a.kindDef.combatPower.CompareTo(b.kindDef.combatPower));
+            int floor=Math.Max(RequiredMembers(party),party.Drop?5:3);
+            int converted=0;
+            for(int i=0;i+1<cheap.Count && humans>floor;i+=2)
+            {
+                Pawn a=cheap[i],b=cheap[i+1];float old=a.kindDef.combatPower+b.kindDef.combatPower;
+                PawnKindDef elite=SpendKindR070(party,kinds,old+budget-spent);
+                if(elite.combatPower<old*.8f || elite.combatPower<=Math.Max(a.kindDef.combatPower,b.kindDef.combatPower)*1.3f ||
+                   elite.combatPower>old+budget-spent)continue;
+                Pawn next=null;
+                try
+                {
+                    next=PawnGenerator.GeneratePawn(elite,party.Faction);
+                    if(next==null || next.Spawned || next.IsWorldPawn() || next.Faction!=party.Faction || next.RaceProps?.Humanlike!=true ||
+                       (party.Role==(int)RHFStrikeRole.Rescue && (NJRRescueFirebreakR034.DirectGun(a) || NJRRescueFirebreakR034.DirectGun(b)) && !NJRRescueFirebreakR034.DirectGun(next)))
+                    {if(next!=null && !next.Spawned && !next.IsWorldPawn())Find.WorldPawns.PassToWorld(next);continue;}
+                    if(party.Drop && op.TryPod && !QualifiedPodEngineer(next,party.Faction) &&
+                       EngineerCountR041(pawns,party.Faction)-(QualifiedPodEngineer(a,party.Faction)?1:0)-(QualifiedPodEngineer(b,party.Faction)?1:0)<2)
+                    {Find.WorldPawns.PassToWorld(next);continue;}
+                    pawns.Remove(a);pawns.Remove(b);pawns.Add(next);humans--;spent+=elite.combatPower-old;converted++;
+                    Find.WorldPawns.PassToWorld(a);Find.WorldPawns.PassToWorld(b);
+                }
+                catch(Exception ex){Log.Warning("[NJR][R070][Elite] "+ex.Message);break;}
+            }
+            Log.Message("[NJR][R070][Elite] conversions="+converted+" humans="+humans+" spent="+spent.ToString("F1"));
+        }
         private static void SpendRosterR064(RHFStrikeParty party,List<Pawn> pawns)
         {
             List<PawnKindDef> kinds=CombatKinds(party.Faction);
@@ -248,7 +296,7 @@ namespace RaidersHaveFamilies
                 Pawn soldier=null;
                 try
                 {
-                    soldier=PawnGenerator.GeneratePawn(kinds[0],party.Faction);
+                    soldier=PawnGenerator.GeneratePawn(SpendKindR070(party,kinds,budget-spent),party.Faction);
                     float cost=soldier?.kindDef?.combatPower??0f;
                     if(soldier==null || soldier.Faction!=party.Faction || soldier.RaceProps?.Humanlike!=true ||
                        soldier.Spawned || soldier.IsWorldPawn() || pawns.Contains(soldier) ||
@@ -302,6 +350,7 @@ namespace RaidersHaveFamilies
                     {hasEngineer=true;break;}
             if(humans>=minimum && (!requiresEngineer || hasEngineer))
             {
+                ConcentrateRosterR070(op,party,pawns);
                 SpendRosterR064(party,pawns);
                 BalanceGroundRescue(op,party,pawns);PreparePodRosterR041(op,party,pawns);return;
             }
@@ -414,6 +463,7 @@ namespace RaidersHaveFamilies
                         "for funded VIP drop. Air extraction may fall back; "+
                         "check faction's native PawnKind labor tags.");
             }
+            ConcentrateRosterR070(op,party,pawns);
             SpendRosterR064(party,pawns);
             BalanceGroundRescue(op,party,pawns);
             PreparePodRosterR041(op,party,pawns);
@@ -460,7 +510,7 @@ namespace RaidersHaveFamilies
             List<IntVec3> cells=RHFRescueGroundEntryS41.DeploymentCells(map,spawnCenter);
             int placed=0;
             float originalHumanBudget=Mathf.Max(0f,party.Points-
-                party.SupplyBudget-party.AnimalBudgetS42-party.LoadoutBudgetS42);
+                party.SupplyBudget-party.AnimalBudgetS42-party.LoadoutBudgetS42-party.PodCostR060);
             float nativeSpent=0f;
             foreach(Pawn member in op.Squad)
                 if(member?.Faction==party.Faction && member.Spawned &&
@@ -481,6 +531,7 @@ namespace RaidersHaveFamilies
                 {
                     created=PawnGenerator.GeneratePawn(kind,party.Faction);
                     if(created==null)continue;
+                    NJRCombatGenerationR070.MarkSupplement(op,party,created);
                     GenSpawn.Spawn(created,cell,map);
                     nativeLord.AddPawn(created);
                     if(!op.Squad.Contains(created))
@@ -550,6 +601,7 @@ namespace RaidersHaveFamilies
             RHFOperation operation=RHFMissionIntegrityV130.ActiveRaidLetterOperation;
             RHFStrikeParty party=RHFOperationController.ActiveRaidParty(map,operation);
             NJRForceStrengthR017.CompleteGeneratedRoster(operation,party,pawns);
+            NJRCombatGenerationR070.Prepare(operation,party,pawns);
             NJRForceStrengthR017.AuditArrival(party,pawns,parms);
         }
     }

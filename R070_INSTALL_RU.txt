@@ -1,0 +1,4 @@
+NJR R070 — обновление поверх R069, распаковать в корень репозитория с заменой файлов.
+Summary: R070: Protect extraction perimeter and specialize faction raid generation
+Commit -> Push -> GitHub Actions -> проверить сборку -> установить ZIP.
+Ревизия тестовая: C# DLL/игра не проверены. docs/NJR_R070_SPECIALIZED_GENERATION_RU.md.
