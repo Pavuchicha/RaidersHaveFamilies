@@ -12,8 +12,14 @@ X=(R/'RaidersHaveFamilies/Defs/JobDefs/RHF_BreachChargeS41.xml').read_text('utf-
 
 def test(p,g,b,j,w,x):
     # No escort may be selected as sapper; change owner after casualty.
-    assert 'escortedDuringAssault.Contains(board.Breacher)' in p
-    assert 'obstacle,escortedDuringAssault);' in p
+    # R074 extends the escort exclusion set with failed breachers.
+    assert 'var eligibleBreachR074=new HashSet<Pawn>(escortedDuringAssault);' in p
+    assert 'ExcludeFailedR074(op,obstacle,eligibleBreachR074,now);' in p
+    assert 'eligibleBreachR074.Contains(board.Breacher)' in p
+    assert 'SelectBreachOperator(op,map,obstacle,eligibleBreachR074);' in p
+    assert 'obstacle,eligibleBreachR074);' in p
+    assert 'var excludedBreach=new HashSet<Pawn>(escortedDuringAssault);' in p
+    assert 'ExcludeFailedR074(op,obstacle,excludedBreach,now);' in p
     # This mechanic was rejected after gameplay: no spawned toolkit,
     # no custom instant-damage JobDriver. The normal AttackMelee job
     # applies vanilla/CE weapon damage and swing timing.
@@ -54,8 +60,13 @@ def test(p,g,b,j,w,x):
 
 test(P,G,B,J,W,X)
 changes=[
- ('p', 'obstacle,escortedDuringAssault);','obstacle,new HashSet<Pawn>());'),
- ('p', 'escortedDuringAssault.Contains(board.Breacher)','false'),
+ ('p', 'var eligibleBreachR074=new HashSet<Pawn>(escortedDuringAssault);','var eligibleBreachR074=new HashSet<Pawn>();'),
+ ('p', 'ExcludeFailedR074(op,obstacle,eligibleBreachR074,now);',''),
+ ('p', 'eligibleBreachR074.Contains(board.Breacher)','false'),
+ ('p', 'SelectBreachOperator(op,map,obstacle,eligibleBreachR074);','SelectBreachOperator(op,map,obstacle,new HashSet<Pawn>());'),
+ ('p', 'obstacle,eligibleBreachR074);','obstacle,new HashSet<Pawn>());'),
+ ('p', 'var excludedBreach=new HashSet<Pawn>(escortedDuringAssault);','var excludedBreach=new HashSet<Pawn>();'),
+ ('p', 'ExcludeFailedR074(op,obstacle,excludedBreach,now);',''),
  ('g', 'return Task(strike,obstacle,900);','return null;'),
  ('g', 'JobDefOf.AttackMelee','JobDefOf.Wait'),
  ('j', 'namespace RaidersHaveFamilies {}','GenExplosion.DoExplosion'),
