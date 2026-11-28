@@ -83,6 +83,9 @@ namespace RaidersHaveFamilies
             if(!Enabled(op) || !Wings.TryGetValue(op,out State state) || barrier==null)return;
             var excluded=new HashSet<Pawn>(reserved);
             foreach(Pawn p in state.Engineering)excluded.Remove(p);
+            int now=Find.TickManager.TicksGame;
+            foreach(Pawn p in op.Squad)
+                if(RHFRescuePlannerS41.BreachFailedR074(op,p,barrier,now))excluded.Add(p);
             var used=new HashSet<IntVec3>();
             Pawn sapper=NJRRescueAccessR040.SelectVipPairR048(op,map,barrier,excluded,used,null,out _);
             if(!RHFTactical.IsBreachAxe(sapper) || !state.Engineering.Contains(sapper) || sapper.carryTracker?.CarriedThing is Pawn)return;
@@ -101,6 +104,42 @@ namespace RaidersHaveFamilies
                 sapper.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
             Log.Message("[NJR][R068][Breach] promoted equipped sapper="+sapper.LabelShortCap+" barrier="+barrier.Position);
         }
+        // Called only by a strategic failed-breach recovery. Ordinary
+        // construction still owns its workers, and the healthy sapper retains
+        // priority until there is measured lack of physical progress.
+        internal static Pawn BorrowReplacementR074(RHFOperation op,Map map,Thing barrier,HashSet<Pawn> reserved,Pawn failed,int now)
+        {
+            if(!Enabled(op) || !Wings.TryGetValue(op,out State state) || barrier==null)return null;
+            var excluded=new HashSet<Pawn>(reserved);
+            foreach(Pawn p in state.Engineering)
+                if(RHFRescuePlannerS41.ActiveForRoleS41(p,map) && p.carryTracker?.CarriedThing==null &&
+                   op.BoardS41?.For(p,false)?.Role!=(int)RHFRoleS41.Escort &&
+                   !RHFCombatPlannerV125.IsCombatEmergencyJob(p))excluded.Remove(p);
+            foreach(Pawn p in op.Squad)
+                if(p==failed || RHFRescuePlannerS41.BreachFailedR074(op,p,barrier,now))excluded.Add(p);
+            // Prefer completed/idle engineering work over interrupting a
+            // construction job. If no idle operator exists, a non-critical
+            // worker may still take over the rescue objective.
+            var idleOnly=new HashSet<Pawn>(excluded);
+            foreach(Pawn p in state.Engineering)
+                if(RHFPodPlannerS41.ProjectJobNameR065(p.jobs?.curJob?.def?.defName) ||
+                   p.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044" ||
+                   p.jobs?.curJob?.def?.defName=="RHF_UnloadPodCargoS41")idleOnly.Add(p);
+            Pawn replacement=NJRRescueAccessR040.SelectVipPairR048(op,map,barrier,idleOnly,new HashSet<IntVec3>(),null,out _);
+            if(replacement==null)
+                replacement=NJRRescueAccessR040.SelectVipPairR048(op,map,barrier,excluded,new HashSet<IntVec3>(),null,out _);
+            if(replacement==null || replacement==failed)return null;
+            if(failed!=null && state.Assault.Contains(failed) && failed.carryTracker?.CarriedThing==null &&
+               (failed.CanReach(op.PodCell,PathEndMode.Touch,Danger.Deadly) || failed.CanReach(op.PodLauncherCell,PathEndMode.Touch,Danger.Deadly)))
+            {state.Assault.Remove(failed);state.Engineering.Add(failed);reserved.Add(failed);}
+            state.Engineering.Remove(replacement);state.Assault.Add(replacement);reserved.Remove(replacement);
+            // Clear the previous engineering role before releasing its job.
+            op.BoardS41.Assign(replacement,RHFRoleS41.Hold,null,replacement.Position,now);
+            if(replacement.jobs?.curJob!=null && !RHFCombatPlannerV125.IsCombatEmergencyJob(replacement))
+                replacement.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+            Log.Message("[NJR][R074][Breach] borrowed replacement="+replacement.LabelShortCap+" obstacle="+barrier.Position);
+            return replacement;
+        }
         private static bool ExistsActive(HashSet<Pawn> pawns,Map map)
         {foreach(Pawn p in pawns)if(RHFRescuePlannerS41.ActiveForRoleS41(p,map))return true;return false;}
         private static int Rank(RHFOperation op,Pawn p,Pawn captive,HashSet<Pawn> old)
@@ -114,6 +153,7 @@ namespace RaidersHaveFamilies
                (op.BoardS41?.Barrier==null || p.CanReach(op.BoardS41.Barrier,PathEndMode.Touch,Danger.Deadly)))score-=100000;
             if(p.WorkTagIsDisabled(WorkTags.Violent))score+=300000;
             if(RHFPodSupplyS41.HasCargo(op,p))score+=400; // unload before separation when safe
+            if(RHFRescuePlannerS41.BreachFailedR074(op,p,op.BoardS41?.Barrier,Find.TickManager.TicksGame))score+=1000000;
             return score;
         }
     }

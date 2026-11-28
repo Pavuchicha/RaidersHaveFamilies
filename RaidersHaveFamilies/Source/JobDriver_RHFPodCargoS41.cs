@@ -225,6 +225,7 @@ namespace RaidersHaveFamilies
         internal static bool MoveAllowedR065(RHFOperation op,Pawn pawn,Thing item,IntVec3 cell)
         {
             if(op==null || pawn?.Map==null || item==null || !item.Spawned || item.Map!=pawn.Map || item.Position==cell || !cell.InBounds(pawn.Map) || !cell.Standable(pawn.Map))return false;
+            if(!pawn.CanReserve(item) || !pawn.CanReserve(cell))return false;
             if(!MoveRetriesR065.TryGetValue(op,out var states) || !states.TryGetValue(pawn,out var state))return true;
             int now=Find.TickManager.TicksGame;
             return now>=state.RetryAt && (now>=state.Until || state.Item!=item || state.Cell!=cell);

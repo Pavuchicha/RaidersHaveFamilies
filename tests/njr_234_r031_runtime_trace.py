@@ -21,8 +21,9 @@ j=(S/'RHFRescueRoleJobGiverS41.cs').read_text(); p=(S/'RHFRescuePlannerS41.cs').
 assert 'return Task(JobDefOf.Wait,pawn.Position,30);' in j.split('private Job MissionJob')[0]
 assert 'newlyClaimedR031.Contains(p)' in c and 'running.def.defName=="Ignite"' in c and 'running.def.defName=="UseVerbOnThing"' in c
 assert 'state.Position!=actor.Position || state.HP!=obstacle.HitPoints' in p
-assert 'if(now-state.Changed<600)return;' in p and 'state.Failed[actor]=now+1800;' in p
-assert 'board.Breacher=replacement??actor;' in p
+assert 'if(now-state.Changed<600)return false;' in p and 'state.Failed[actor]=now+3600;' in p
+assert 'board.Breacher=replacement;' in p and 'board.Breacher=replacement??actor;' not in p
+assert 'BorrowReplacementR074' in p and 'RejectUnworkableBarrier(op,obstacle,now)' in p
 assert 'LengthHorizontalSquared!=1' in j and 'IntVec3[] offsets={IntVec3.North,IntVec3.South,IntVec3.East,IntVec3.West};' in j
 assert 'pawn.Position!=order.Cell' in j
 assert 'IntVec3 approach=RHFObjectiveRouteV128.Waypoint(route,soldier,map);' in p and 'FormationWaypoint(route,soldier,map,allocated,approach)' in p

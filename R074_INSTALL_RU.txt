@@ -1,0 +1,4 @@
+NJR R074 — распаковать в корень репозитория поверх R073 с заменой файлов.
+Summary: R074: Recover stalled breachers and finish deferred VIP seals
+Подробности: docs/NJR_R074_BREACH_RECOVERY_RU.md
+16 профильных проверок пройдены; полный прогон не завершён. DLL и игра не проверены.

@@ -282,6 +282,20 @@ namespace RaidersHaveFamilies
                         if(pawn.Position!=order.Cell)
                             return pawn.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly) ?
                                 Task(JobDefOf.Goto,order.Cell,360) : null;
+                        // A replacement with a working firearm need not use a
+                        // rifle butt. Keep all existing permit, slot and VIP
+                        // fire-discipline checks. No explosive launchers here.
+                        float breachRange=RHFCombatPlannerV125.WeaponRange(pawn);
+                        if(RHFCombatPlannerV125.BreachAttack(pawn)==JobDefOf.AttackStatic &&
+                           !NJRGroundKitR073.Heavy(pawn.equipment?.Primary?.def) &&
+                           op.Targets?.Exists(c=>c!=null && c.Spawned && c.Map==pawn.Map && !c.Dead &&
+                               (c.Position-obstacle.Position).LengthHorizontalSquared<=16)!=true &&
+                           op.Freed?.Exists(c=>c!=null && c.Spawned && c.Map==pawn.Map && !c.Dead &&
+                               (c.Position-obstacle.Position).LengthHorizontalSquared<=16)!=true &&
+                           breachRange>0f && (pawn.Position-obstacle.Position).LengthHorizontalSquared<=breachRange*breachRange &&
+                           GenSight.LineOfSight(pawn.Position,obstacle.Position,pawn.Map) &&
+                           !RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,obstacle))
+                            return Task(JobDefOf.AttackStatic,obstacle,180);
                         return Task(JobDefOf.AttackMelee,obstacle,900);
                     }
                     // Phase 2 keeps its original single door access permit.

@@ -1,0 +1,6181 @@
+{
+ "revision": "R073",
+ "last_tick": 70036,
+ "spawn": 50739,
+ "last_progress": 51619,
+ "phase": 1,
+ "vip": 41167,
+ "vip_freed": [],
+ "squad": [
+  54228,
+  54185,
+  54160,
+  54175,
+  54196,
+  54248,
+  54375
+ ],
+ "breacher": 54185,
+ "barrier": 19200,
+ "door": [
+  114,
+  151
+ ],
+ "door_hp_samples": [
+  [
+   51417,
+   160
+  ],
+  [
+   51537,
+   160
+  ],
+  [
+   51777,
+   160
+  ],
+  [
+   51897,
+   160
+  ],
+  [
+   52017,
+   160
+  ],
+  [
+   52137,
+   160
+  ],
+  [
+   52257,
+   160
+  ],
+  [
+   52377,
+   160
+  ],
+  [
+   52497,
+   160
+  ],
+  [
+   52617,
+   160
+  ],
+  [
+   52737,
+   160
+  ],
+  [
+   52857,
+   160
+  ],
+  [
+   52977,
+   160
+  ],
+  [
+   53097,
+   160
+  ],
+  [
+   53217,
+   160
+  ],
+  [
+   53337,
+   160
+  ],
+  [
+   53457,
+   160
+  ],
+  [
+   53577,
+   160
+  ],
+  [
+   53697,
+   160
+  ],
+  [
+   53817,
+   160
+  ],
+  [
+   53937,
+   160
+  ],
+  [
+   54057,
+   160
+  ],
+  [
+   54177,
+   160
+  ],
+  [
+   54297,
+   160
+  ],
+  [
+   54417,
+   160
+  ],
+  [
+   54537,
+   160
+  ],
+  [
+   54657,
+   160
+  ],
+  [
+   54777,
+   160
+  ],
+  [
+   54897,
+   160
+  ],
+  [
+   55017,
+   160
+  ],
+  [
+   55137,
+   160
+  ],
+  [
+   55257,
+   160
+  ],
+  [
+   55377,
+   160
+  ],
+  [
+   55497,
+   160
+  ],
+  [
+   55617,
+   160
+  ],
+  [
+   55737,
+   160
+  ],
+  [
+   55857,
+   160
+  ],
+  [
+   55977,
+   160
+  ],
+  [
+   56097,
+   160
+  ],
+  [
+   56217,
+   160
+  ],
+  [
+   56337,
+   160
+  ],
+  [
+   56457,
+   160
+  ],
+  [
+   56577,
+   160
+  ],
+  [
+   56697,
+   160
+  ],
+  [
+   56817,
+   160
+  ],
+  [
+   56937,
+   160
+  ],
+  [
+   57057,
+   160
+  ],
+  [
+   57177,
+   160
+  ],
+  [
+   57297,
+   160
+  ],
+  [
+   57417,
+   160
+  ],
+  [
+   57537,
+   160
+  ],
+  [
+   57657,
+   160
+  ],
+  [
+   57777,
+   160
+  ],
+  [
+   57897,
+   160
+  ],
+  [
+   58017,
+   160
+  ],
+  [
+   58137,
+   160
+  ],
+  [
+   58257,
+   160
+  ],
+  [
+   58377,
+   160
+  ],
+  [
+   58497,
+   160
+  ],
+  [
+   58617,
+   160
+  ],
+  [
+   58737,
+   160
+  ],
+  [
+   58857,
+   160
+  ],
+  [
+   58977,
+   160
+  ],
+  [
+   59097,
+   160
+  ],
+  [
+   59217,
+   160
+  ],
+  [
+   59337,
+   160
+  ],
+  [
+   59457,
+   160
+  ],
+  [
+   59577,
+   160
+  ],
+  [
+   59697,
+   160
+  ],
+  [
+   59817,
+   160
+  ],
+  [
+   59937,
+   160
+  ],
+  [
+   60057,
+   160
+  ],
+  [
+   60177,
+   160
+  ],
+  [
+   60297,
+   160
+  ],
+  [
+   60417,
+   160
+  ],
+  [
+   60537,
+   160
+  ],
+  [
+   60657,
+   160
+  ],
+  [
+   60777,
+   160
+  ],
+  [
+   60897,
+   160
+  ],
+  [
+   61017,
+   160
+  ],
+  [
+   61137,
+   160
+  ],
+  [
+   61257,
+   160
+  ],
+  [
+   61377,
+   160
+  ],
+  [
+   61497,
+   160
+  ],
+  [
+   61617,
+   160
+  ],
+  [
+   61737,
+   160
+  ],
+  [
+   61857,
+   160
+  ],
+  [
+   61977,
+   160
+  ],
+  [
+   62097,
+   160
+  ],
+  [
+   62217,
+   160
+  ],
+  [
+   62337,
+   160
+  ],
+  [
+   62457,
+   160
+  ],
+  [
+   62577,
+   160
+  ],
+  [
+   62697,
+   160
+  ],
+  [
+   62817,
+   160
+  ],
+  [
+   62937,
+   160
+  ],
+  [
+   63057,
+   160
+  ],
+  [
+   63177,
+   160
+  ],
+  [
+   63297,
+   160
+  ],
+  [
+   63417,
+   160
+  ],
+  [
+   63537,
+   160
+  ],
+  [
+   63657,
+   160
+  ],
+  [
+   63777,
+   160
+  ],
+  [
+   63897,
+   160
+  ],
+  [
+   64017,
+   160
+  ],
+  [
+   64137,
+   160
+  ],
+  [
+   64257,
+   160
+  ],
+  [
+   64377,
+   160
+  ],
+  [
+   64497,
+   160
+  ],
+  [
+   64617,
+   160
+  ],
+  [
+   64737,
+   160
+  ],
+  [
+   64857,
+   160
+  ],
+  [
+   64977,
+   160
+  ],
+  [
+   65097,
+   160
+  ],
+  [
+   65217,
+   160
+  ],
+  [
+   65337,
+   160
+  ],
+  [
+   65457,
+   160
+  ],
+  [
+   65577,
+   160
+  ],
+  [
+   65697,
+   160
+  ],
+  [
+   65817,
+   160
+  ],
+  [
+   65937,
+   160
+  ],
+  [
+   66057,
+   160
+  ],
+  [
+   66177,
+   160
+  ],
+  [
+   66297,
+   160
+  ],
+  [
+   66417,
+   160
+  ],
+  [
+   66537,
+   160
+  ],
+  [
+   66657,
+   160
+  ],
+  [
+   66777,
+   160
+  ],
+  [
+   66897,
+   160
+  ],
+  [
+   67017,
+   160
+  ],
+  [
+   67137,
+   160
+  ],
+  [
+   67257,
+   160
+  ],
+  [
+   67377,
+   160
+  ],
+  [
+   67497,
+   160
+  ],
+  [
+   67617,
+   160
+  ],
+  [
+   67737,
+   160
+  ],
+  [
+   67857,
+   160
+  ],
+  [
+   67977,
+   160
+  ],
+  [
+   68097,
+   160
+  ],
+  [
+   68217,
+   160
+  ],
+  [
+   68337,
+   160
+  ],
+  [
+   68457,
+   160
+  ],
+  [
+   68577,
+   160
+  ],
+  [
+   68697,
+   160
+  ],
+  [
+   68817,
+   160
+  ],
+  [
+   68937,
+   160
+  ],
+  [
+   69057,
+   160
+  ],
+  [
+   69177,
+   160
+  ],
+  [
+   69297,
+   160
+  ],
+  [
+   69417,
+   160
+  ],
+  [
+   69537,
+   160
+  ],
+  [
+   69657,
+   160
+  ],
+  [
+   69777,
+   160
+  ],
+  [
+   69897,
+   160
+  ],
+  [
+   70017,
+   160
+  ],
+  [
+   70036,
+   160
+  ]
+ ],
+ "attack_job_starts": [
+  [
+   51779,
+   16146856
+  ],
+  [
+   52415,
+   28423821
+  ],
+  [
+   53090,
+   28423821
+  ],
+  [
+   53720,
+   28423821
+  ],
+  [
+   54350,
+   47752361
+  ],
+  [
+   54980,
+   28423821
+  ],
+  [
+   55610,
+   47752361
+  ],
+  [
+   56240,
+   28534829
+  ],
+  [
+   56870,
+   21695965
+  ],
+  [
+   57500,
+   28534829
+  ],
+  [
+   58130,
+   9692391
+  ],
+  [
+   58760,
+   21695965
+  ],
+  [
+   59390,
+   34640792
+  ],
+  [
+   60020,
+   14915481
+  ],
+  [
+   60650,
+   5278641
+  ],
+  [
+   61280,
+   28423821
+  ],
+  [
+   61910,
+   37686596
+  ],
+  [
+   62540,
+   13894206
+  ],
+  [
+   63170,
+   21695965
+  ],
+  [
+   63800,
+   50186876
+  ],
+  [
+   64430,
+   46406952
+  ],
+  [
+   65060,
+   14184969
+  ],
+  [
+   65690,
+   19952479
+  ],
+  [
+   66320,
+   19952479
+  ],
+  [
+   66950,
+   19952479
+  ],
+  [
+   67580,
+   38924394
+  ],
+  [
+   68210,
+   21695965
+  ],
+  [
+   68840,
+   61504965
+  ],
+  [
+   69470,
+   58140643
+  ]
+ ],
+ "watchdog": [
+  [
+   52414,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   53089,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   53719,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   54349,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   54979,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   55609,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   56239,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   56869,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   57499,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   58129,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   58759,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   59389,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   60019,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   60649,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   61279,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   61909,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   62539,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   63169,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   63799,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   64429,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   65059,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   65689,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   66319,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   66949,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   67579,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   68209,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   68839,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ],
+  [
+   69469,
+   "[NJR][R031][BreachWatch] no motion/damage; actor=Burban replacement=Burban target=(114, 0, 151)"
+  ]
+ ],
+ "plan": [
+  [
+   120,
+   150
+  ],
+  [
+   120,
+   158
+  ],
+  [
+   121,
+   158
+  ],
+  [
+   124,
+   150
+  ],
+  [
+   126,
+   158
+  ],
+  [
+   127,
+   158
+  ]
+ ],
+ "walls": [
+  [
+   52191,
+   [
+    120,
+    158
+   ]
+  ],
+  [
+   52448,
+   [
+    126,
+    158
+   ]
+  ],
+  [
+   52472,
+   [
+    121,
+    158
+   ]
+  ],
+  [
+   52494,
+   [
+    124,
+    150
+   ]
+  ],
+  [
+   52903,
+   [
+    127,
+    158
+   ]
+  ]
+ ],
+ "missing": [
+  [
+   120,
+   150
+  ]
+ ],
+ "equipment": [
+  [
+   53489,
+   "PodLauncher",
+   [
+    122,
+    154
+   ]
+  ],
+  [
+   53563,
+   "TransportPod",
+   [
+    121,
+    154
+   ]
+  ]
+ ],
+ "reservation_failures": 4,
+ "missing_rejections": [
+  [
+   51454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   51469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   51484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   52999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   53989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   54994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55039,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55054,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55069,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55084,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55099,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55114,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55129,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55144,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55159,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55174,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55189,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   55999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   56989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   57994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58039,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58054,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58069,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58084,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58099,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58114,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58129,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58144,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58159,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58174,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58189,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   58999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   59989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   60994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61039,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61054,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61069,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61084,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61099,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61114,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61129,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61144,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61159,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61174,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61189,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   61999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   62989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   63994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64039,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64054,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64069,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64084,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64099,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64114,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64129,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64144,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64159,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64174,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64189,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   64999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   65989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   66994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67039,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67054,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67069,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67084,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67099,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67114,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67129,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67144,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67159,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67174,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67189,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67204,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67219,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67234,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67249,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67264,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67279,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67294,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67309,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67324,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67339,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67354,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67369,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67384,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67399,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67414,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67429,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67444,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67459,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67474,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67489,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67504,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67519,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67534,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67549,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67564,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67579,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67594,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67609,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67624,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67639,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67654,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67669,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67684,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67699,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67714,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67729,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67744,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67759,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67774,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67789,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67804,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67819,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67834,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67849,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67864,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67879,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67894,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67909,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67924,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67939,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67954,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67969,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67984,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   67999,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68014,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68029,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68044,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68059,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68074,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68089,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68104,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68119,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68134,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68149,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68164,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68179,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68194,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68209,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68224,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68239,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68254,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68269,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68284,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68299,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68314,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68329,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68344,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68359,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68374,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68389,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68404,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68419,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68434,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68449,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68464,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68479,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68494,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68509,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68524,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68539,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68554,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68569,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68584,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68599,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68614,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68629,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68644,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68659,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68674,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68689,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68704,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68719,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68734,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68749,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68764,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68779,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68794,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68809,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68824,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68839,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68854,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68869,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68884,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68899,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68914,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68929,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68944,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68959,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68974,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   68989,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69004,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69019,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69034,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69049,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69064,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69079,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69094,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69109,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69124,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69139,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69154,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69169,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69184,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69199,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69214,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69229,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69244,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69259,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69274,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69289,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69304,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69319,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69334,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69349,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69364,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69379,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69394,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69409,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69424,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69439,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69454,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69469,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69484,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69499,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69514,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69529,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69544,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69559,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69574,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69589,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69604,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69619,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69634,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69649,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69664,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69679,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69694,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69709,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69724,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69739,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69754,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69769,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69784,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69799,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69814,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69829,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69844,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69859,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69874,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69889,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69904,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69919,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69934,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69949,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69964,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69979,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   69994,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   70009,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ],
+  [
+   70024,
+   "[NJR][R050][Fortify] useful but unsafe cell=(120, 0, 150) benefit=100"
+  ]
+ ],
+ "walk_local": [
+  [
+   111,
+   145
+  ],
+  [
+   127,
+   145
+  ],
+  [
+   129,
+   145
+  ],
+  [
+   130,
+   145
+  ],
+  [
+   131,
+   145
+  ],
+  [
+   111,
+   146
+  ],
+  [
+   112,
+   146
+  ],
+  [
+   120,
+   146
+  ],
+  [
+   125,
+   146
+  ],
+  [
+   126,
+   146
+  ],
+  [
+   127,
+   146
+  ],
+  [
+   129,
+   146
+  ],
+  [
+   130,
+   146
+  ],
+  [
+   131,
+   146
+  ],
+  [
+   111,
+   147
+  ],
+  [
+   112,
+   147
+  ],
+  [
+   114,
+   147
+  ],
+  [
+   115,
+   147
+  ],
+  [
+   116,
+   147
+  ],
+  [
+   117,
+   147
+  ],
+  [
+   118,
+   147
+  ],
+  [
+   119,
+   147
+  ],
+  [
+   120,
+   147
+  ],
+  [
+   121,
+   147
+  ],
+  [
+   122,
+   147
+  ],
+  [
+   124,
+   147
+  ],
+  [
+   125,
+   147
+  ],
+  [
+   126,
+   147
+  ],
+  [
+   127,
+   147
+  ],
+  [
+   129,
+   147
+  ],
+  [
+   130,
+   147
+  ],
+  [
+   131,
+   147
+  ],
+  [
+   111,
+   148
+  ],
+  [
+   112,
+   148
+  ],
+  [
+   120,
+   148
+  ],
+  [
+   124,
+   148
+  ],
+  [
+   125,
+   148
+  ],
+  [
+   126,
+   148
+  ],
+  [
+   120,
+   149
+  ],
+  [
+   124,
+   149
+  ],
+  [
+   114,
+   150
+  ],
+  [
+   115,
+   150
+  ],
+  [
+   116,
+   150
+  ],
+  [
+   117,
+   150
+  ],
+  [
+   118,
+   150
+  ],
+  [
+   119,
+   150
+  ],
+  [
+   120,
+   150
+  ],
+  [
+   121,
+   150
+  ],
+  [
+   122,
+   150
+  ],
+  [
+   123,
+   150
+  ],
+  [
+   125,
+   150
+  ],
+  [
+   131,
+   150
+  ],
+  [
+   114,
+   151
+  ],
+  [
+   120,
+   151
+  ],
+  [
+   121,
+   151
+  ],
+  [
+   122,
+   151
+  ],
+  [
+   123,
+   151
+  ],
+  [
+   124,
+   151
+  ],
+  [
+   114,
+   152
+  ],
+  [
+   115,
+   152
+  ],
+  [
+   116,
+   152
+  ],
+  [
+   117,
+   152
+  ],
+  [
+   118,
+   152
+  ],
+  [
+   120,
+   152
+  ],
+  [
+   121,
+   152
+  ],
+  [
+   122,
+   152
+  ],
+  [
+   124,
+   152
+  ],
+  [
+   126,
+   152
+  ],
+  [
+   127,
+   152
+  ],
+  [
+   121,
+   153
+  ],
+  [
+   123,
+   153
+  ],
+  [
+   124,
+   153
+  ],
+  [
+   120,
+   154
+  ],
+  [
+   123,
+   154
+  ],
+  [
+   124,
+   154
+  ],
+  [
+   125,
+   154
+  ],
+  [
+   126,
+   154
+  ],
+  [
+   127,
+   154
+  ],
+  [
+   120,
+   155
+  ],
+  [
+   121,
+   155
+  ],
+  [
+   122,
+   155
+  ],
+  [
+   123,
+   155
+  ],
+  [
+   124,
+   155
+  ],
+  [
+   125,
+   155
+  ],
+  [
+   126,
+   155
+  ],
+  [
+   127,
+   155
+  ],
+  [
+   122,
+   156
+  ],
+  [
+   124,
+   156
+  ],
+  [
+   126,
+   156
+  ],
+  [
+   127,
+   156
+  ],
+  [
+   120,
+   157
+  ],
+  [
+   121,
+   157
+  ],
+  [
+   126,
+   157
+  ],
+  [
+   127,
+   157
+  ],
+  [
+   131,
+   157
+  ],
+  [
+   111,
+   158
+  ],
+  [
+   112,
+   158
+  ],
+  [
+   113,
+   158
+  ],
+  [
+   114,
+   158
+  ],
+  [
+   117,
+   158
+  ],
+  [
+   118,
+   158
+  ],
+  [
+   119,
+   158
+  ],
+  [
+   123,
+   158
+  ],
+  [
+   124,
+   158
+  ],
+  [
+   128,
+   158
+  ],
+  [
+   129,
+   158
+  ],
+  [
+   131,
+   158
+  ]
+ ],
+ "vip_pos": [
+  116,
+  152
+ ],
+ "assembly": [
+  123,
+  155
+ ],
+ "final_stage": 3,
+ "launcher_fueled": true,
+ "launch": false
+}

@@ -654,7 +654,7 @@ namespace RaidersHaveFamilies
                     if(benefit<=0){noBenefit++;continue;}
                     if(!CanSealR041(op,vip,cell,protectedRoom,out HashSet<IntVec3> candidatePocket))
                     {
-                        noPocket++;Log.Message("[NJR][R050][Fortify] useful but unsafe cell="+cell+" benefit="+benefit);
+                        noPocket++;NJRRescueRallyR033.NoteOnce(op,"[NJR][R050][Fortify] useful but unsafe cell="+cell+" benefit="+benefit,cell.GetHashCode()^740501);
                         // R057: clear a useful future gate without erecting the wall or cutting the rescue route.
                         int priority=benefit*1000-radius*20;
                         if(early && (op.DeferredSealClearR057==cell || !op.DeferredSealClearR057.IsValid) && priority>deferredScore &&
@@ -691,7 +691,8 @@ namespace RaidersHaveFamilies
                             return null;
                         }
                     }
-                    Log.Message("[NJR][R050][Fortify] no geometric seal yet; candidates="+candidates+" viable="+viable+" noBenefit="+noBenefit+" noPocket="+noPocket+" noWorker="+noWorker+" seeds="+geometry.SeedCount+" exterior="+geometry.ExteriorCount);
+                    NJRRescueRallyR033.NoteOnce(op,"[NJR][R050][Fortify] no geometric seal yet; candidates="+candidates+" viable="+viable+" noBenefit="+noBenefit+" noPocket="+noPocket+" noWorker="+noWorker+" seeds="+geometry.SeedCount+" exterior="+geometry.ExteriorCount,
+                        unchecked(740502+candidates*31+viable*71+noBenefit*127+noPocket*251+noWorker*509+geometry.SeedCount*1021));
                     return null;
                 }
                 op.BarricadeCell=best;requested=bestDef;
@@ -926,7 +927,7 @@ namespace RaidersHaveFamilies
             var crew=new List<Pawn>();var builders=new List<Pawn>();var used=new HashSet<Pawn>();var unloadSlots=new HashSet<IntVec3>();
             foreach(Pawn p in wing)
             {
-                if(p==board.Breacher || RHFTactical.IsBreachAxe(p) || NJREarlyWingR053.IsAssault(op,p) || !NativeAliveS311(p,map) || p.Faction!=op.PodCargoOwnerFactionS311 || p.InMentalState || RHFCombatPlannerV125.IsCombatEmergencyJob(p) ||
+                if(p==board.Breacher || (RHFTactical.IsBreachAxe(p) && !RHFRescuePlannerS41.BreachFailedR074(op,p,board.Barrier,now)) || NJREarlyWingR053.IsAssault(op,p) || !NativeAliveS311(p,map) || p.Faction!=op.PodCargoOwnerFactionS311 || p.InMentalState || RHFCombatPlannerV125.IsCombatEmergencyJob(p) ||
                    p.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation)!=true || board.For(p,false)?.Role==(int)RHFRoleS41.Escort)continue;
                 crew.Add(p);
                 if(!p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) && p.skills?.GetSkill(SkillDefOf.Construction)!=null)builders.Add(p);
@@ -1596,8 +1597,20 @@ namespace RaidersHaveFamilies
                 {
                     // Give the funded perimeter a bounded chance to finish, never
                     // wait indefinitely when walls were invalidated or crew lost.
+                    // The early pad may have been fueled thousands of ticks
+                    // BEFORE the prisoner was freed. The deferred gate is
+                    // useful only after the VIP has actually crossed it.
+                    // Do not charge that assault time to the seal deadline.
                     if(op.PreplannedSealsR069 && op.BarricadesBuilt<op.SealLimitR052 &&
-                       now-op.PodStageStartedTickS311<1800 && (parallelWall!=null || sealMover!=null || op.PlannedBarricadesR055.Count>0))return;
+                       now-Math.Max(op.PodStageStartedTickS311,op.PhaseStartTick)<1800)
+                    {
+                        RHFOrderS41 staging=op.BoardS41?.For(vip,false);
+                        bool walking=vip.Spawned && staging?.Role==(int)RHFRoleS41.PodAssembly &&
+                            staging.Cell.IsValid && staging.Cell!=vip.Position &&
+                            vip.CanReach(staging.Cell,PathEndMode.OnCell,Danger.Some);
+                        if(parallelWall!=null || sealMover!=null || op.PlannedBarricadesR055.Count>0 ||
+                           op.DeferredSealClearR057.IsValid || walking)return;
+                    }
                     op.PodConstructionStage = 4;
                     op.PodStageStartedTickS311 = now;
                     return;

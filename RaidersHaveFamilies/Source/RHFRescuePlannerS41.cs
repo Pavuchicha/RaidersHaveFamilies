@@ -42,41 +42,83 @@ namespace RaidersHaveFamilies
             internal Thing Target;
             internal IntVec3 Position;
             internal int HP, Changed;
-            internal readonly Dictionary<Pawn,int> Failed = new Dictionary<Pawn,int>();
+            internal Dictionary<Pawn,int> Failed = new Dictionary<Pawn,int>();
+            internal readonly Dictionary<Thing,Dictionary<Pawn,int>> Failures =
+                new Dictionary<Thing,Dictionary<Pawn,int>>();
         }
         private static readonly ConditionalWeakTable<RHFOperation,BreachProgressR031> BreachProgress =
             new ConditionalWeakTable<RHFOperation,BreachProgressR031>();
 
-        private static void CheckBreachProgressR031(RHFOperation op,Map map,
+        // Failure is scoped to the actual obstacle, not the nominal role.
+        // Keep it visible to ALL subsequent selection paths, including R068.
+        internal static bool BreachFailedR074(RHFOperation op,Pawn pawn,Thing obstacle,int now)
+        {
+            return pawn!=null && obstacle!=null && BreachProgress.TryGetValue(op,out var state) &&
+                state.Failures.TryGetValue(obstacle,out var failures) && failures.TryGetValue(pawn,out int until) && until>now;
+        }
+        private static void ExcludeFailedR074(RHFOperation op,Thing obstacle,HashSet<Pawn> excluded,int now)
+        {
+            if(obstacle==null || !BreachProgress.TryGetValue(op,out var state) ||
+               !state.Failures.TryGetValue(obstacle,out var failures))return;
+            foreach(var entry in failures)if(entry.Value>now)excluded.Add(entry.Key);
+        }
+        private static bool CheckBreachProgressR031(RHFOperation op,Map map,
             RHFTacticalBoardS41 board,Thing obstacle,HashSet<Pawn> reserved,int now)
         {
             var state=BreachProgress.GetValue(op,_=>new BreachProgressR031());
             Pawn actor=board.Breacher;
-            if(state.Target!=obstacle){state.Failed.Clear();state.Target=obstacle;state.Actor=null;}
-            if(!Active(actor,map) || obstacle==null)return;
+            if(obstacle!=null && state.Target!=obstacle)
+            {
+                // Keep the per-barrier cooldown when the route changes, but
+                // remove expired/destroyed targets instead of growing the cache.
+                var stale=new List<Thing>();
+                foreach(var pair in state.Failures)
+                {
+                    bool active=false;foreach(int until in pair.Value.Values)if(until>now){active=true;break;}
+                    if(pair.Key.Destroyed || !active)stale.Add(pair.Key);
+                }
+                foreach(Thing old in stale)state.Failures.Remove(old);
+                if(!state.Failures.TryGetValue(obstacle,out var table))
+                {table=new Dictionary<Pawn,int>();state.Failures[obstacle]=table;}
+                state.Failed=table;state.Target=obstacle;state.Actor=null;
+            }
+            if(!Active(actor,map) || obstacle==null)return false;
             RHFOrderS41 actual=board.For(actor,false);
             if(actual==null || actual.Role!=(int)RHFRoleS41.Breach || actual.Objective!=obstacle ||
                !actual.Cell.IsValid || actor.Position!=actual.Cell)
-            {state.Actor=actor;state.Changed=now;state.Position=actor.Position;return;}
+            {state.Actor=actor;state.Changed=now;state.Position=actor.Position;state.HP=obstacle.HitPoints;return false;}
             if(state.Actor!=actor || state.Position!=actor.Position || state.HP!=obstacle.HitPoints ||
                RHFCombatPlannerV125.IsCombatEmergencyJob(actor))
-            {state.Actor=actor;state.Position=actor.Position;state.HP=obstacle.HitPoints;state.Changed=now;return;}
-            if(now-state.Changed<600)return;
-            // A job existing is not proof of a hit. Do not wait 2700+ ticks
-            // for a stuck AttackMelee. Rotate operators, not arbitrary walls.
-            state.Failed[actor]=now+1800;
+            {state.Actor=actor;state.Position=actor.Position;state.HP=obstacle.HitPoints;state.Changed=now;return false;}
+            if(now-state.Changed<600)return false;
+            // R074: a single-person assault wing is NOT the entire pool of
+            // available replacements. Borrow an idle engineer if necessary.
+            state.Failed[actor]=now+3600;
             var excluded=new HashSet<Pawn>(reserved);
-            foreach(var failure in state.Failed)
-                if(failure.Value>now)excluded.Add(failure.Key);
+            ExcludeFailedR074(op,obstacle,excluded,now);
             Pawn replacement=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,excluded);
+            if(replacement==null)
+                replacement=NJREarlyWingR053.BorrowReplacementR074(op,map,obstacle,reserved,actor,now);
+            // Remove the old permit before ending the job, so a synchronous
+            // ThinkTree evaluation cannot reacquire the failed attack.
+            board.Assign(actor,RHFRoleS41.Hold,null,actor.Position,now);
+            board.Breacher=replacement;
             Job running=actor.jobs?.curJob;
             if(running!=null && (running.targetA.Thing==obstacle || running.def==JobDefOf.Goto))
                 actor.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
-            board.Breacher=replacement??actor;
-            state.Actor=board.Breacher;state.Position=board.Breacher.Position;
+            state.Actor=replacement;state.Position=replacement?.Position??IntVec3.Invalid;
             state.HP=obstacle.HitPoints;state.Changed=now;
-            Log.Message("[NJR][R031][BreachWatch] no motion/damage; actor="+actor.LabelShortCap+
-                " replacement="+board.Breacher.LabelShortCap+" target="+obstacle.Position);
+            Log.Message("[NJR][R074][BreachWatch] no motion/damage; actor="+actor.LabelShortCap+
+                " replacement="+(replacement?.LabelShortCap.ToString()??"NONE; reroute")+" target="+obstacle.Position+" hp="+obstacle.HitPoints+
+                " job="+running?.def?.defName+" weapon="+actor.equipment?.Primary?.def?.defName+
+                " shield="+NJRGroundKitR073.WearingShield(actor)+" slot="+actual.Cell);
+            if(replacement!=null)return false;
+            // No verified replacement: discard the failed corridor, rather
+            // than resetting the timer and giving it to the same pawn again.
+            RHFObjectiveRouteV128.RejectUnworkableBarrier(op,obstacle,now);
+            board.Barrier=null;board.Breacher=null;board.NextReplanTick=0;
+            board.Decision="R074 breach exhausted; searching another corridor";
+            return true;
         }
         // R021: NO squad leader. The tactical board holds the shared objective
         // and at most one demolition permit; fighters retain personal combat AI.
@@ -648,23 +690,6 @@ namespace RaidersHaveFamilies
                 route.FirstTurretExposureIndex>=0 &&
                 (route.FirstBarrierIndex<0 ||
                  route.FirstTurretExposureIndex<=route.FirstBarrierIndex);
-            if (obstacle != null && !firebreakBeforeBreach)
-            {
-                NJREarlyWingR053.PromoteSapperR068(op,map,obstacle,escortedDuringAssault);
-                Pawn preferredR068=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,escortedDuringAssault);
-                if(RHFTactical.IsBreachAxe(preferredR068) && !RHFTactical.IsBreachAxe(board.Breacher))
-                    board.Breacher=preferredR068;
-                if(!Active(board.Breacher,map) ||
-                   escortedDuringAssault.Contains(board.Breacher) ||
-                   board.Breacher.health?.capacities==null ||
-                   !board.Breacher.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
-                   !board.Breacher.CanReach(obstacle.Position,PathEndMode.Touch,Danger.Deadly))
-                    board.Breacher=RHFCombatPlannerV125.SelectBreachOperator(op,map,
-                        obstacle,escortedDuringAssault);
-            }
-            else board.Breacher=null;
-            if(obstacle!=null && board.Breacher!=null)
-                CheckBreachProgressR031(op,map,board,obstacle,escortedDuringAssault,now);
             // A long stalemate is a failed mission, never an endless "Wait".
             if(now-Math.Max(op.LastProgressTick,op.PhaseStartTick)>27000)
             {
@@ -672,6 +697,35 @@ namespace RaidersHaveFamilies
                 op.Phase=2;
                 op.PhaseStartTick=now;
                 return;
+            }
+            if (obstacle != null && !firebreakBeforeBreach)
+            {
+                NJREarlyWingR053.PromoteSapperR068(op,map,obstacle,escortedDuringAssault);
+                var eligibleBreachR074=new HashSet<Pawn>(escortedDuringAssault);
+                ExcludeFailedR074(op,obstacle,eligibleBreachR074,now);
+                Pawn preferredR068=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,eligibleBreachR074);
+                if(RHFTactical.IsBreachAxe(preferredR068) && !RHFTactical.IsBreachAxe(board.Breacher))
+                    board.Breacher=preferredR068;
+                if(!Active(board.Breacher,map) ||
+                   eligibleBreachR074.Contains(board.Breacher) ||
+                   board.Breacher.health?.capacities==null ||
+                   !board.Breacher.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
+                   !board.Breacher.CanReach(obstacle.Position,PathEndMode.Touch,Danger.Deadly))
+                    board.Breacher=RHFCombatPlannerV125.SelectBreachOperator(op,map,
+                        obstacle,eligibleBreachR074);
+                if(board.Breacher==null)
+                    board.Breacher=NJREarlyWingR053.BorrowReplacementR074(op,map,obstacle,escortedDuringAssault,null,now);
+            }
+            else board.Breacher=null;
+            if(obstacle!=null && board.Breacher!=null &&
+                CheckBreachProgressR031(op,map,board,obstacle,escortedDuringAssault,now))
+            {CancelObsoleteStructureJobs(op,map,board);return;}
+            if(obstacle!=null && !firebreakBeforeBreach && board.Breacher==null)
+            {
+                RHFObjectiveRouteV128.RejectUnworkableBarrier(op,obstacle,now);
+                board.Barrier=null;board.NextReplanTick=0;
+                board.Decision="R074 no available breach operator; alternate corridor";
+                CancelObsoleteStructureJobs(op,map,board);return;
             }
             board.Threat=route.Valid && (route.FirstBarrierIndex<0 ||
                 route.FirstTurretExposureIndex<=route.FirstBarrierIndex) ? routeGun : null;
@@ -693,6 +747,7 @@ namespace RaidersHaveFamilies
             // The primary is a watchdog reference, not a commander.
             var breachSlots=new Dictionary<Pawn,IntVec3>();
             var excludedBreach=new HashSet<Pawn>(escortedDuringAssault);
+            ExcludeFailedR074(op,obstacle,excludedBreach,now);
             if(obstacle!=null && !firebreakBeforeBreach && Active(board.Breacher,map))
             {
                 int maxOperators=Math.Min(3,Math.Max(1,available-2));
@@ -727,6 +782,7 @@ namespace RaidersHaveFamilies
             if(op.FortifyPrison && obstacle!=null && !firebreakBeforeBreach && breachSlots.Count==0)
             {
                 var blocked=new HashSet<Pawn>(escortedDuringAssault);
+                ExcludeFailedR074(op,obstacle,blocked,now);
                 var strikeUsed=new HashSet<IntVec3>();
                 Pawn actor= NJRRescueAccessR040.SelectVipPairR048(op,map,obstacle,blocked,strikeUsed,board.Breacher,out IntVec3 cell);
                 bool hauling=op.Squad.Exists(p=>Active(p,map) && p.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044");

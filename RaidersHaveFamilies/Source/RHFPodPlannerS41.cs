@@ -288,7 +288,7 @@ namespace RaidersHaveFamilies
             HashSet<IntVec3> future=RHFPodSupplyS41.DeferredPocketR058(op);
             // Get the rescued pawn to the inside of the future wall as soon as
             // it can cross. Never wait for launcher completion to stage the VIP.
-            if(op.PodConstructionStage<3 && future!=null && op.DeferredSealClearR057.IsValid)
+            if(op.PodConstructionStage<=3 && future!=null && op.DeferredSealClearR057.IsValid)
             {
                 IntVec3 preferred=IntVec3.Invalid;int bestCost=int.MaxValue;
                 foreach(IntVec3 c in future)
