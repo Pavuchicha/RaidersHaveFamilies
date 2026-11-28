@@ -152,6 +152,7 @@ jobs:
           python3 tests/njr_266_r065_engineering_exit_contract.py
           python3 tests/njr_267_r066_ground_contact_contract.py
           python3 tests/njr_268_r067_contact_dispatch.py
+          python3 tests/njr_269_r068_sapper_safe_exit.py
       - name: Restore RimWorld 1.7 / Harmony 3 references
         run: dotnet restore RaidersHaveFamilies/Source/RaidersHaveFamilies.csproj
       - name: Compile mod DLL (fail on errors)

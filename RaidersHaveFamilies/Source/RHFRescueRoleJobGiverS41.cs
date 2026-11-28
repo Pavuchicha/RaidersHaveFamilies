@@ -427,7 +427,7 @@ namespace RaidersHaveFamilies
                     if(order.Cell.IsValid && order.Cell.InBounds(pawn.Map) &&
                        (pawn.Position-order.Cell).LengthHorizontalSquared>10 &&
                        pawn.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly))
-                        return Task(JobDefOf.Goto,order.Cell,240);
+                        return Task(JobDefOf.Goto,NJRRescueAccessR040.ExitWaypointR068(pawn.Map,op,pawn,order.Cell),240);
                     return op.Freed!=null && op.Freed.Contains(pawn) ?
                         Task(JobDefOf.Wait,pawn.Position,90) : null;
                 case RHFRoleS41.Hold:

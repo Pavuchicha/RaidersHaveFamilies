@@ -221,7 +221,7 @@ namespace RaidersHaveFamilies
             }
         }
         private static int Edge(Map map,IntVec3 c)=>Math.Min(Math.Min(c.x,map.Size.x-1-c.x),Math.Min(c.z,map.Size.z-1-c.z));
-        private static Field Search(Map map,Pawn navigator,int radius,bool toEdge,bool preferVipDoors=false,bool doorsOnly=false,RHFOperation ownExit=null,bool clearDebris=false,HashSet<Thing> excludedRepair=null)
+        private static Field Search(Map map,Pawn navigator,int radius,bool toEdge,bool preferVipDoors=false,bool doorsOnly=false,RHFOperation ownExit=null,bool clearDebris=false,HashSet<Thing> excludedRepair=null,bool openOnlyR068=false,Danger edgeDangerR068=Danger.Deadly,IntVec3? excludedEdgeR068=null,IntVec3? requiredEdgeR068=null)
         {
             int count=map.Size.x*map.Size.z;
             if(count<=0 || count>120000)return null;
@@ -229,7 +229,9 @@ namespace RaidersHaveFamilies
             var heap=new PriorityQueue<int,int>();
             var closed=new bool[count];
             var hazards=new int[count];Array.Fill(hazards,-1);
-            var danger=RHFObjectiveRouteV128.AccessExposureR040(map,navigator.Position,preferVipDoors);
+            // Withdrawal evaluates real walk/breach cells, including rooms hidden by closed doors.
+            // A door-only preference is appropriate for prison entry, not for evacuation.
+            var danger=RHFObjectiveRouteV128.AccessExposureR040(map,navigator.Position,toEdge?false:preferVipDoors);
             int start=f.Id(navigator.Position);f.Cost[start]=0;
             heap.Enqueue(start,toEdge?Edge(map,navigator.Position)*10:0);
             int expanded=0;
@@ -243,7 +245,10 @@ namespace RaidersHaveFamilies
                 {
                     // A zero-action geometric route is not a repair plan. In
                     // particular it must not hide a real route via another door.
-                    if((!clearDebris && ownExit==null) || f.First[id]!=null || NJRRescueExitS41.Eligible(map,ownExit,navigator,at,Danger.Deadly))
+                    if((!requiredEdgeR068.HasValue || at==requiredEdgeR068.Value) &&
+                       (!excludedEdgeR068.HasValue || (at-excludedEdgeR068.Value).LengthHorizontalSquared>=36) &&
+                       ((!openOnlyR068 && !clearDebris && ownExit==null) || f.First[id]!=null ||
+                        NJRRescueExitS41.Eligible(map,ownExit,navigator,at,edgeDangerR068)))
                     {f.Exit=at;break;}
                 }
                 for(int direction=0;direction<4;direction++)
@@ -272,15 +277,72 @@ namespace RaidersHaveFamilies
                        next.Standable(map) && !navigator.CanReach(next,PathEndMode.OnCell,Danger.Deadly))continue;
                     if(clearDebris && ownExit?.PodLaunchCompleted==true && f.First[id]==null && obstacle!=null &&
                        !navigator.CanReach(obstacle,PathEndMode.Touch,Danger.Deadly))continue;
-                    if(step<0)continue;
+                    if(step<0 || (openOnlyR068 && obstacle!=null))continue;
                     if(hazards[nid]<0)hazards[nid]=danger(next);
-                    step+=hazards[nid];
+                    // Large finite exposure premium: avoid sustained turret fire even
+                    // when an unguarded structural breach takes more work.
+                    step+=toEdge?hazards[nid]*32:hazards[nid];
                     if(f.Cost[id]>int.MaxValue-step || f.Cost[id]+step>=f.Cost[nid])continue;
                     f.Cost[nid]=f.Cost[id]+step;f.First[nid]=f.First[id]??obstacle;f.Parent[nid]=id;
                     heap.Enqueue(nid,f.Cost[nid]+(toEdge?Edge(map,next)*10:0));
                 }
             }
             return f;
+        }
+        private sealed class ExitLaneR068
+        {
+            internal Map Map;
+            internal IntVec3 Goal=IntVec3.Invalid;
+            internal int NextProbe;
+            internal List<IntVec3> Cells;
+        }
+        private static readonly ConditionalWeakTable<Pawn,ExitLaneR068> ExitLanesR068=new ConditionalWeakTable<Pawn,ExitLaneR068>();
+        private static void CacheLaneR068(Pawn pawn,Map map,IntVec3 goal,Field field)
+        {
+            var state=ExitLanesR068.GetValue(pawn,_=>new ExitLaneR068());
+            state.Map=map;state.Goal=goal;state.NextProbe=Find.TickManager.TicksGame+300;
+            state.Cells=null;
+            if(field==null || !field.Exit.IsValid)return;
+            var cells=new List<IntVec3>();
+            for(int i=field.Id(field.Exit);i>=0;i=field.Parent[i])cells.Add(new IntVec3(i%field.Width,0,i/field.Width));
+            cells.Reverse();state.Cells=cells;
+        }
+        internal static IntVec3 FindOpenEdgeR068(Map map,RHFOperation op,Pawn navigator,Danger allowed,IntVec3? excluded)
+        {
+            var field=Search(map,navigator,0,true,false,false,op,false,null,true,allowed,excluded);
+            if(field==null || !field.Exit.IsValid)return IntVec3.Invalid;
+            CacheLaneR068(navigator,map,field.Exit,field);
+            Log.Message("[NJR][R068][Exit] open route from="+navigator.Position+" edge="+field.Exit+" weightedCost="+field.At(field.Exit));
+            return field.Exit;
+        }
+        // The board continues to own the actual map-edge destination. A job
+        // may traverse a short straight prefix of the proved weighted path;
+        // this prevents a long native Goto from immediately choosing a shortcut
+        // across the firing lane. Do not treat waypoints as successful exits.
+        internal static IntVec3 ExitWaypointR068(Map map,RHFOperation op,Pawn pawn,IntVec3 goal)
+        {
+            var state=ExitLanesR068.GetValue(pawn,_=>new ExitLaneR068());
+            int now=Find.TickManager.TicksGame;
+            int index=state.Map==map && state.Goal==goal && state.Cells!=null?state.Cells.IndexOf(pawn.Position):-1;
+            if(state.Map!=map || state.Goal!=goal || (index<0 && now>=state.NextProbe))
+            {
+                var field=Search(map,pawn,0,true,false,false,op,false,null,true,Danger.Deadly,null,goal);
+                CacheLaneR068(pawn,map,goal,field);
+                index=state.Cells!=null?state.Cells.IndexOf(pawn.Position):-1;
+            }
+            if(index<0 || index+1>=state.Cells.Count)return goal;
+            IntVec3 heading=state.Cells[index+1]-state.Cells[index];
+            IntVec3 waypoint=state.Cells[index+1];
+            for(int i=index+1;i<state.Cells.Count && i<=index+12;i++)
+            {
+                IntVec3 cell=state.Cells[i];
+                if(cell-state.Cells[i-1]!=heading || !cell.Walkable(map) ||
+                   RHFCombatPlannerV125.RequiresBreach(cell.GetEdifice(map)))break;
+                if(cell.Standable(map))waypoint=cell;
+            }
+            if(waypoint.Standable(map) && !RHFCombatPlannerV125.RequiresBreach(waypoint.GetEdifice(map)) &&
+               pawn.CanReach(waypoint,PathEndMode.OnCell,Danger.Deadly))return waypoint;
+            state.NextProbe=now;return goal;
         }
         // Compare ALL local pads, including those behind a verified door,
         // in one cost field. No outdoor-first short circuit or arbitrary rotation.
@@ -805,12 +867,13 @@ namespace RaidersHaveFamilies
             // alternatives. Do not let an exposed strike square veto all exits.
             for(int attempt=0;attempt<5;attempt++)
             {
-                Field corridor=Search(map,navigator,0,true,true,attempt<3,op,true,excluded);
-                if(corridor==null || !corridor.Exit.IsValid)
-                    corridor=Search(map,navigator,0,true,true,false,op,true,excluded);
+                // Compare doors AND walls in one search, not a door-only first pass.
+                Field corridor=Search(map,navigator,0,true,false,false,op,true,excluded);
                 if(corridor==null || !corridor.Exit.IsValid)break;
                 Thing first=corridor.BarrierAt(corridor.Exit);
                 if(first==null)break; // only native Eligible may authorize an open exit
+                Log.Message("[NJR][R068][Exit] repair route from="+navigator.Position+" edge="+corridor.Exit+
+                    " first="+first.Position+" weightedCost="+corridor.At(corridor.Exit));
                 if(IsOwnExitStructureR054(op,first))
                 {if(AssignOwnExitR043(op,map,navigator,first,now))return true;}
                 else if(NJRVipDebrisR045.IsDebris(first))
@@ -821,15 +884,17 @@ namespace RaidersHaveFamilies
                 else if(CanWork(op,map,first) && Assign(op,map,navigator,Set(op,first,corridor.Exit,now),now))return true;
                 // A real door corridor under fire should not be replaced by a
                 // gratuitous wall breach while an executable gun job exists.
-                if((first is Building_Door || first is Building blockingGun && RHFCombatPlannerV125.IsTurret(blockingGun)) &&
-                   TryExitCombatR056(op,map,navigator,corridor,first,now))return true;
+                // Try other executable corridors before committing to a firefight.
                 contested.Add(corridor);
                 excluded.Add(first);
             }
             // If all safe actions failed, suppress the relevant defenders, then
             // retry the original route on the next strategic pulse.
             foreach(Field corridor in contested)
-                if(TryExitCombatR056(op,map,navigator,corridor,corridor.BarrierAt(corridor.Exit),now))return true;
+            {
+                Thing first=corridor.BarrierAt(corridor.Exit);
+                if(TryExitCombatR056(op,map,navigator,corridor,first,now))return true;
+            }
             // Combat sometimes has no available firing lane. A real reachable
             // strike position on a proved route is still preferable to HOLD forever.
             foreach(Field corridor in contested)
@@ -906,7 +971,7 @@ namespace RaidersHaveFamilies
             }
             // The same complete door-only access search precedes destructive fallback
             // after VIP launch or an unavoidable land extraction.
-            Field f=op.FortifyPrison?Search(map,navigator,0,true,true,true,op):null;
+            Field f=Search(map,navigator,0,true,false,false,op,false);
             if(op.FortifyPrison && (f==null || !f.Exit.IsValid))
             {
                 // Independent established Rescue-1 solver: door-only full edge proof.

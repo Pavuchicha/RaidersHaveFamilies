@@ -75,6 +75,32 @@ namespace RaidersHaveFamilies
                 if(RHFRescuePlannerS41.ActiveForRoleS41(p,map) && !state.Assault.Contains(p) && !reserved.Contains(p) &&
                    (p.CanReach(op.PodLauncherCell,PathEndMode.Touch,Danger.Deadly) || p.CanReach(op.PodCell,PathEndMode.Touch,Danger.Deadly))){reserved.Add(p);state.Engineering.Add(p);}
         }
+        // Native CanReach(captive) does not prove a hostile prison door is open.
+        // Once the structural planner identifies a real barrier, check ALL
+        // available sappers, including engineering-wing members, before selecting a gunner.
+        internal static void PromoteSapperR068(RHFOperation op,Map map,Thing barrier,HashSet<Pawn> reserved)
+        {
+            if(!Enabled(op) || !Wings.TryGetValue(op,out State state) || barrier==null)return;
+            var excluded=new HashSet<Pawn>(reserved);
+            foreach(Pawn p in state.Engineering)excluded.Remove(p);
+            var used=new HashSet<IntVec3>();
+            Pawn sapper=NJRRescueAccessR040.SelectVipPairR048(op,map,barrier,excluded,used,null,out _);
+            if(!RHFTactical.IsBreachAxe(sapper) || !state.Engineering.Contains(sapper) || sapper.carryTracker?.CarriedThing is Pawn)return;
+            // Replace one ordinary assault member rather than enlarging the wing.
+            Pawn swap=null;
+            foreach(Pawn p in state.Assault)
+                if(!RHFTactical.IsBreachAxe(p) && !reserved.Contains(p) &&
+                   RHFRescuePlannerS41.ActiveForRoleS41(p,map) &&
+                   !RHFCombatPlannerV125.IsCombatEmergencyJob(p) && p.carryTracker?.CarriedThing==null &&
+                   (p.CanReach(op.PodLauncherCell,PathEndMode.Touch,Danger.Deadly) ||
+                    p.CanReach(op.PodCell,PathEndMode.Touch,Danger.Deadly))) {swap=p;break;}
+            if(swap!=null){state.Assault.Remove(swap);state.Engineering.Add(swap);reserved.Add(swap);}
+            state.Engineering.Remove(sapper);state.Assault.Add(sapper);reserved.Remove(sapper);
+            op.BoardS41.Breacher=sapper;
+            if(sapper.jobs?.curJob!=null && !RHFCombatPlannerV125.IsCombatEmergencyJob(sapper))
+                sapper.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+            Log.Message("[NJR][R068][Breach] promoted equipped sapper="+sapper.LabelShortCap+" barrier="+barrier.Position);
+        }
         private static bool ExistsActive(HashSet<Pawn> pawns,Map map)
         {foreach(Pawn p in pawns)if(RHFRescuePlannerS41.ActiveForRoleS41(p,map))return true;return false;}
         private static int Rank(RHFOperation op,Pawn p,Pawn captive,HashSet<Pawn> old)
@@ -84,7 +110,7 @@ namespace RaidersHaveFamilies
             if(old.Contains(p))score-=2000;
             if(p.CanReach(captive,PathEndMode.Touch,Danger.Deadly))score-=10000;
             // R057: a locked prison needs the paid breaching tool, not the nearest gunner.
-            if(RHFTactical.IsBreachAxe(p) && !p.CanReach(captive,PathEndMode.Touch,Danger.Deadly) &&
+            if(RHFTactical.IsBreachAxe(p) && (captive.IsPrisonerOfColony || captive.IsSlaveOfColony) &&
                (op.BoardS41?.Barrier==null || p.CanReach(op.BoardS41.Barrier,PathEndMode.Touch,Danger.Deadly)))score-=100000;
             if(p.WorkTagIsDisabled(WorkTags.Violent))score+=300000;
             if(RHFPodSupplyS41.HasCargo(op,p))score+=400; // unload before separation when safe

@@ -1,0 +1,96 @@
+{
+  "revision": "R068",
+  "base": "R067-candidate",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "5926fe288596dcdcbf4a01e374e15d239e49bad6dde2318f407587efb22b8ca2",
+      "bytes": 9067
+    },
+    {
+      "path": "R068_CI_RESULTS.txt",
+      "sha256": "6fac12869d77428cf6e5e58cf0ce97700af24910003e033a22ab21883d514d7b",
+      "bytes": 5615
+    },
+    {
+      "path": "R068_INSTALL_RU.txt",
+      "sha256": "ed9d2968b791a5509ed8cafe364eb6b85dfe66c8e180bc5493f0f361093c0a3a",
+      "bytes": 450
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/Diagnostics/NJRTestRecorderR030.cs",
+      "sha256": "a1c0014e45b9dca8dbd56258d4be398b15adf024631a1330eeb0c5b7baeb1d0b",
+      "bytes": 41711
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJREarlyWingR053.cs",
+      "sha256": "fecf877ddf7ab99aa09d55298c602d0f729ab11b016f6e84c6148f5123644ae1",
+      "bytes": 8436
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRRescueAccessR040.cs",
+      "sha256": "9dc6e2cccc429719784571361d5b2ab0b30e448c03d49a067d02381dd248ea58",
+      "bytes": 70030
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRRescueExitS41.cs",
+      "sha256": "639ee0f32c9cdaeb7f4c9d831faf8f4a8418846b8284d1ba2a5983d37195389a",
+      "bytes": 11329
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFRescuePlannerS41.cs",
+      "sha256": "52dd7695e9fb7cc69cff6fb62f78c0bd581f7930379cc324663192699c4fc1fc",
+      "bytes": 102487
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFRescueRoleJobGiverS41.cs",
+      "sha256": "d1230e9d3fe751cf3b6ded3825470aa904cb5254041237b1e94db672a9c882dd",
+      "bytes": 34464
+    },
+    {
+      "path": "docs/NJR_R068_SAPPER_SAFE_EXIT_RU.md",
+      "sha256": "513e5fa67e21b4578081539d88b3f75f0c56563ed705a48fa260963f79ab1bfc",
+      "bytes": 6392
+    },
+    {
+      "path": "tests/fixtures/r067_exit_runtime.json",
+      "sha256": "825d2567eb4230ec9068a4f9519294a71400cb200d5f2dc7acbef7445c0e56b2",
+      "bytes": 2908
+    },
+    {
+      "path": "tests/njr_237_r034_firebreak.py",
+      "sha256": "01c28e326e31ff6257151671327f0b98fb94c70b5805748f4dfef0b173ae9dbe",
+      "bytes": 3423
+    },
+    {
+      "path": "tests/njr_239_r037_rally_deadlock.py",
+      "sha256": "e5dd37e287fcb1af0e16234170cbe2107435d6ae13b28ff6f162c53aec5d15ae",
+      "bytes": 4836
+    },
+    {
+      "path": "tests/njr_240_r038_reversible_suppression.py",
+      "sha256": "82c59a306cae2fe1b58c4761c3f663e5bb244ba805e70e3f49f06e3a197cc761",
+      "bytes": 4480
+    },
+    {
+      "path": "tests/njr_242_r040_vip_access_trace.py",
+      "sha256": "58f87ba1a2fef358ccb27faf69e975eb92a494243e62eef23781aa47f2b33434",
+      "bytes": 3362
+    },
+    {
+      "path": "tests/njr_244_r042_vip_recovery.py",
+      "sha256": "c204906b0a4d6d894d3b0bd2d983fd7f36e84baaa4ebf28bec69a76d2be5ef40",
+      "bytes": 3133
+    },
+    {
+      "path": "tests/njr_258_r056_exit_contact.py",
+      "sha256": "c109930a40e24314c2786bcf977802bcbcfe3df3f50d940840ce12c7ce47ffe0",
+      "bytes": 3564
+    },
+    {
+      "path": "tests/njr_269_r068_sapper_safe_exit.py",
+      "sha256": "4b527ecab8a9970bafe01ca974513be03ca49920dd1331a775212e94621ef7c0",
+      "bytes": 2818
+    }
+  ]
+}

@@ -35,7 +35,7 @@ assert [c for c in path if c in doors]==[(127,145)] and (124,149) in path
 assert {(124,146),(127,148)}<=guns
 assert all(any((g[0]-x)**2+(g[1]-z)**2<=4 for x,z in path[:path.index((127,145))]) for g in [(124,146),(127,148)])
 ac=(src/'NJRRescueAccessR040.cs').read_text();p=(src/'RHFRescuePlannerS41.cs').read_text();j=(src/'RHFRescueRoleJobGiverS41.cs').read_text()
-assert 'f.First[id]!=null || NJRRescueExitS41.Eligible(map,ownExit,navigator,at,Danger.Deadly)' in ac
+assert 'f.First[id]!=null ||' in ac and 'NJRRescueExitS41.Eligible(map,ownExit,navigator,at,edgeDangerR068)' in ac
 assert 'TryExitCombatR056(op,map,navigator,corridor,first,now)' in ac and 'TurretCoversR037(gun,map,cell)' in ac
 assert 'UnsafeLineFrom(op,member,gun,cell)' in ac and 'member.CanReach(cell,PathEndMode.OnCell,Danger.Deadly)' in ac
 assert 'state.AllowExposedExitR056' in ac and 'allowExposed && op.Phase==2 && op.PodLaunchCompleted' in ac

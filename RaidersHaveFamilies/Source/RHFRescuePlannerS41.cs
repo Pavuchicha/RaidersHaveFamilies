@@ -650,6 +650,10 @@ namespace RaidersHaveFamilies
                  route.FirstTurretExposureIndex<=route.FirstBarrierIndex);
             if (obstacle != null && !firebreakBeforeBreach)
             {
+                NJREarlyWingR053.PromoteSapperR068(op,map,obstacle,escortedDuringAssault);
+                Pawn preferredR068=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,escortedDuringAssault);
+                if(RHFTactical.IsBreachAxe(preferredR068) && !RHFTactical.IsBreachAxe(board.Breacher))
+                    board.Breacher=preferredR068;
                 if(!Active(board.Breacher,map) ||
                    escortedDuringAssault.Contains(board.Breacher) ||
                    board.Breacher.health?.capacities==null ||
@@ -1312,6 +1316,8 @@ namespace RaidersHaveFamilies
                 board.ObservedPhase=op.Phase;
                 board.NextReplanTick=0;board.LastPlanTick=0;
                 board.Breacher=null;board.Barrier=null;
+                // Entry/landing focus is not a validated withdrawal route.
+                op.ExitCell=IntVec3.Invalid;board.WithdrawalCell=IntVec3.Invalid;
                 // Advance/Goto-to-contact tasks from the assault must not
                 // persist through the withdrawal handoff.
                 foreach(Pawn soldier in op.Squad)

@@ -45,7 +45,7 @@ assert vp.index('bool direct=FindFieldConstructionSite(vip,launcherDef,podDef,')
 assert 'footprintRejected=' in ac and 'laneRejected=' in ac
 assert 'op.NativeAnimalsS41?.Contains(pawn)==true' in ac and 'DisengageR042(pawn,other)' in ac
 assert 'NJRPrisonerDefenseR047.MayDefend' in ac and 'No verified incoming contact' in ac
-assert 'op.FortifyPrison?Search(map,navigator,0,true,true,true,op)' in ac
+assert 'Field f=Search(map,navigator,0,true,false,false,op,false)' in ac
 assert 'if(NJRRescueAccessR040.TryExitAccess(op,map,navigator,now))return;' in rp
 assert 'refueler=NativeRefuelerR041(op,engineer)' in vp and 'fortifier!=engineer' in pp
 print('R042 recorded geometry: door-only path cost',costs[goal],list(reversed(path)))

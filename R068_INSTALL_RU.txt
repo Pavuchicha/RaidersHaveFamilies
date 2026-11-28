@@ -1,0 +1,5 @@
+NJR R068 — обновление поверх R067.
+Распаковать в корень репозитория с заменой файлов.
+Summary: R068: Prioritize equipped sappers and risk-weighted withdrawal routes
+Commit to main -> Push origin -> GitHub Actions -> установить собранный ZIP.
+Не финальный релиз. C# компиляция и игровое поведение не подтверждены.

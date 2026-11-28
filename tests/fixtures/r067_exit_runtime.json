@@ -1,0 +1,155 @@
+{
+  "revision": "R067-candidate",
+  "weapons": {
+    "49801": [
+      "Chaz",
+      "Gun_MachinePistol",
+      "HaulToContainer"
+    ],
+    "49790": [
+      "Patty",
+      "Gun_PumpShotgun",
+      "HaulToContainer"
+    ],
+    "49809": [
+      "Anarchist",
+      "Gun_Autopistol",
+      "Goto"
+    ],
+    "49819": [
+      "Sleepy",
+      "Gun_Revolver",
+      "FinishFrame"
+    ],
+    "49832": [
+      "Пойнкап",
+      "MeleeWeapon_BreachAxe",
+      "Wait"
+    ]
+  },
+  "breach": [
+    [
+      55182,
+      49809,
+      [
+        114,
+        151
+      ]
+    ],
+    [
+      60672,
+      49819,
+      [
+        124,
+        149
+      ]
+    ],
+    [
+      67692,
+      49809,
+      [
+        127,
+        145
+      ]
+    ]
+  ],
+  "recoveries": [
+    [
+      60312,
+      "[NJR][R065][Exit] physical recovery: anchor=Chaz target=Wall50135 workers=1"
+    ],
+    [
+      60672,
+      "[NJR][R065][Exit] physical recovery: anchor=Chaz target=Door19203 workers=1"
+    ],
+    [
+      65982,
+      "[NJR][R065][Exit] physical recovery: anchor=Chaz target=PodLauncher50143 workers=1"
+    ],
+    [
+      66342,
+      "[NJR][R065][Exit] physical recovery: anchor=Chaz target=Turret_MiniTurret19300 workers=3"
+    ],
+    [
+      66432,
+      "[NJR][R065][Exit] physical recovery: anchor=Patty target=Turret_MiniTurret19300 workers=1"
+    ],
+    [
+      66702,
+      "[NJR][R065][Exit] physical recovery: anchor=Anarchist target=Turret_MiniTurret19300 workers=1"
+    ],
+    [
+      66882,
+      "[NJR][R065][Exit] physical recovery: anchor=Anarchist target=Wall50137 workers=1"
+    ],
+    [
+      67332,
+      "[NJR][R065][Exit] physical recovery: anchor=Anarchist target=Wall50139 workers=1"
+    ],
+    [
+      67692,
+      "[NJR][R065][Exit] physical recovery: anchor=Anarchist target=Door19204 workers=1"
+    ]
+  ],
+  "deaths": [
+    [
+      66869,
+      "Sleepy",
+      [
+        124,
+        149
+      ],
+      [
+        {
+          "def": "Bullet",
+          "amount": 13.93933,
+          "instigator": 19300
+        },
+        "Verse.Hediff_Injury"
+      ]
+    ],
+    [
+      68337,
+      "Anarchist",
+      [
+        125,
+        147
+      ],
+      [
+        {
+          "def": "Bullet",
+          "amount": 13.94633,
+          "instigator": 19302
+        },
+        "Verse.Hediff_MissingPart"
+      ]
+    ],
+    [
+      71608,
+      "Пойнкап",
+      [
+        127,
+        146
+      ],
+      [
+        null,
+        "Verse.Hediff"
+      ]
+    ]
+  ],
+  "launch": 60042,
+  "walls": [
+    [
+      55092,
+      "[RHF S41][Fortify] Real enemy wall blueprint (124, 0, 150) def=Wall stuff=Bioferrite phase=1 / op=54192"
+    ],
+    [
+      55092,
+      "[RHF S41][Fortify] Real enemy wall blueprint (120, 0, 158) def=Wall stuff=Bioferrite phase=1 / op=54192"
+    ],
+    [
+      55092,
+      "[RHF S41][Fortify] Real enemy wall blueprint (121, 0, 158) def=Wall stuff=Bioferrite phase=1 / op=54192"
+    ]
+  ]
+}

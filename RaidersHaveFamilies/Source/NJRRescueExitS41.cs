@@ -98,6 +98,8 @@ namespace RaidersHaveFamilies
             PushExit(queue,new ExitNode(start,EdgeDistance(map,
                 navigator.Position.x,navigator.Position.z)*10));
             int reached=-1,expanded=0;
+            var risk=RHFObjectiveRouteV128.AccessExposureR040(map,navigator.Position,false);
+            var hazards=new int[count];for(int i=0;i<count;i++)hazards[i]=-1;
             while(queue.Count>0 && expanded++<15000)
             {
                 ExitNode item=PopExit(queue);
@@ -123,6 +125,8 @@ namespace RaidersHaveFamilies
                         continue;
                     else if(!nextPos.Walkable(map))continue;
                     int next=nz*width+nx;
+                    if(hazards[next]<0)hazards[next]=risk(nextPos);
+                    step+=hazards[next]*32;
                     if(costs[cell]>int.MaxValue-step ||
                        costs[cell]+step>=costs[next])continue;
                     costs[next]=costs[cell]+step;
@@ -226,35 +230,7 @@ namespace RaidersHaveFamilies
             Danger allowedDanger,IntVec3? excluded=null)
         {
             if(map==null || navigator==null)return IntVec3.Invalid;
-            IntVec3 best=IntVec3.Invalid;
-            int bestScore=int.MaxValue;
-            for(int side=0;side<4;side++)
-            {
-                int span=side<2?map.Size.z:map.Size.x;
-                for(int offset=0;offset<span;offset++)
-                {
-                    IntVec3 c=side==0?new IntVec3(0,0,offset):
-                        side==1?new IntVec3(map.Size.x-1,0,offset):
-                        side==2?new IntVec3(offset,0,0):
-                                new IntVec3(offset,0,map.Size.z-1);
-                    if((excluded.HasValue && (c-excluded.Value).LengthHorizontalSquared<36) || !Eligible(map,op,navigator,c,allowedDanger))continue;
-                    int danger=0;
-                    // Score the *approach*, not only the map-edge endpoint.
-                    // Every cell of the projected approach corridor is checked at phase transition.
-                    int steps=Math.Max(Math.Abs(c.x-navigator.Position.x),Math.Abs(c.z-navigator.Position.z));
-                    for(int sample=1;sample<=steps;sample++)
-                    {
-                        IntVec3 at=new IntVec3(
-                            navigator.Position.x+(c.x-navigator.Position.x)*sample/steps,
-                            0,navigator.Position.z+(c.z-navigator.Position.z)*sample/steps);
-                        if(RHFObjectiveRouteV128.StagingExposedToTurret(map,at))
-                            danger+=3500;
-                    }
-                    int score=(navigator.Position-c).LengthHorizontalSquared+danger;
-                    if(score<bestScore){best=c;bestScore=score;}
-                }
-            }
-            return best;
+            return NJRRescueAccessR040.FindOpenEdgeR068(map,op,navigator,allowedDanger,excluded);
         }
     }
 }
