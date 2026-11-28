@@ -60,7 +60,7 @@ namespace RaidersHaveFamilies
                 if(ProjectJobNameR065(name))
                 {
                     Thing site=null;
-                    foreach(Thing t in new[]{job.targetA.Thing,job.targetB.Thing,job.targetC.Thing})
+                    foreach(Thing t in new[]{job.targetB.Thing,job.targetC.Thing,job.targetA.Thing})
                     {
                         if(t==null || t.Destroyed || !t.Spawned || t.Map!=map || t.Faction!=op.PodCargoOwnerFactionS311)continue;
                         if((t is Blueprint_Build || t is Frame) &&
@@ -68,14 +68,20 @@ namespace RaidersHaveFamilies
                         {site=t;break;}
                         if(name=="Refuel" && t==op.PodLauncherThing){site=t;break;}
                     }
-                    if(site!=null && op.PlannedBarricadesR055.Contains(site.Position) && wallSafe!=null && !wallSafe(p,site))
+                    if(name=="FinishFrame" && site!=null && op.PlannedBarricadesR055.Contains(site.Position) && wallSafe!=null && !wallSafe(p,site))
                     {
                         // Do not finish a wall that now closes on a VIP/worker outside.
                         p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
                         continue;
                     }
-                    if(site!=null && claimed.Add(site))
-                    {board.Assign(p,RHFRoleS41.Engineer,site,site.Position,now);used.Add(p);continue;}
+                    if(site!=null)
+                    {
+                        // A native delivery queue may include two wall sites. Do not
+                        // revoke a live native reservation just because another worker
+                        // is delivering to a different entry in that queue.
+                        claimed.Add(site);
+                        board.Assign(p,RHFRoleS41.Engineer,site,site.Position,now);used.Add(p);continue;
+                    }
                 }
                 if(name=="RHF_UnloadPodCargoS41" && job.targetA.Cell.IsValid &&
                    !deliverySlots.Contains(job.targetA.Cell) && RHFPodSupplyS41.HasCargo(op,p) &&
@@ -92,6 +98,23 @@ namespace RaidersHaveFamilies
                     deliverySlots.Add(job.targetB.Cell);
                     board.Assign(p,RHFRoleS41.PodSupply,cargo,job.targetB.Cell,now);used.Add(p);
                 }
+            }
+            // Preserve a recent, executable assignment before the ThinkTree has
+            // taken its job. Do not renew the age of a failed/stale assignment.
+            foreach(Pawn p in crew)
+            {
+                if(used.Contains(p) || !RHFRescuePlannerS41.ActiveForRoleS41(p,map) ||
+                   p.Faction!=op.PodCargoOwnerFactionS311 || RHFCombatPlannerV125.IsCombatEmergencyJob(p))continue;
+                RHFOrderS41 prior=board.For(p,false);
+                Thing site=prior?.Objective;
+                if(prior?.Role!=(int)RHFRoleS41.Engineer || now-prior.ChangedTick>=60 ||
+                   site==null || !site.Spawned || site.Map!=map || site.Faction!=op.PodCargoOwnerFactionS311 ||
+                   claimed.Contains(site) || RHFOperationController.BusyProjectR055(p,site))continue;
+                if(!(site is Blueprint_Build || site is Frame) && site!=op.PodLauncherThing)continue;
+                if(site.Position!=op.PodLauncherCell && site.Position!=op.PodCell && !op.PlannedBarricadesR055.Contains(site.Position))continue;
+                if(WorkJob(p,site)==null)continue;
+                claimed.Add(site);used.Add(p);
+                if(p.jobs?.curJob?.def==JobDefOf.Wait)p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
             }
         }
 
@@ -371,7 +394,7 @@ namespace RaidersHaveFamilies
             HashSet<IntVec3> pocket=RHFPodSupplyS41.SealPocketR044(op);
             if(pocket!=null && !pocket.Contains(cell))return false;
             return cell.IsValid && cell.InBounds(map) && cell.Standable(map) &&
-                cell.GetEdifice(map)==null && !occupied.Contains(cell) && cell!=op.BarricadeCell &&
+                cell.GetEdifice(map)==null && !occupied.Contains(cell) && !op.ReservedSealR069(cell) && cell!=op.BarricadeCell &&
                 cell!=op.DeferredSealClearR057 && !op.PlannedBarricadesR055.Contains(cell) &&
                 !InFootprint(cell,op.PodLauncherCell,
                     DefDatabase<ThingDef>.GetNamedSilentFail("PodLauncher"),
@@ -453,6 +476,18 @@ namespace RaidersHaveFamilies
                     Job result=giver.JobOnThing(pawn,site,true);
                     if(result!=null)
                     {
+                        if(result.def?.defName=="FinishFrame" && mission!=null && mission.FortifyPrison &&
+                           mission.PlannedBarricadesR055.Contains(site.Position))
+                        {
+                            var controller=pawn.Map.GetComponent<RHFOperationController>();
+                            if(controller?.SafeActiveWallR065(mission,pawn,site)!=true)
+                            {
+                                IntVec3 inside=controller==null?IntVec3.Invalid:controller.WallWorkCellR075(mission,pawn,site);
+                                if(inside.IsValid && inside!=pawn.Position)
+                                {Job move=JobMaker.MakeJob(JobDefOf.Goto,inside);move.expiryInterval=120;return move;}
+                                continue;
+                            }
+                        }
                         if(result.targetA.IsValid && !pawn.CanReserve(result.targetA))continue;
                         if(result.targetB.IsValid && !pawn.CanReserve(result.targetB))continue;
                         return result;

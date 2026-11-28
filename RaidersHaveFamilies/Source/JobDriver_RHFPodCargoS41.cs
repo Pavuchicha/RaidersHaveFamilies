@@ -279,7 +279,7 @@ namespace RaidersHaveFamilies
             RHFPodSupplyS41.MarkMoveFailedR065(op,pawn,job.targetA.Thing,job.targetB.Cell);return false;
         }
         private static bool MayCarryR047(RHFOperation op,bool debris)
-        {return op!=null && ((op.Phase==3 && !op.PodLaunchCompleted && op.PodConstructionStage<4) || (op.FortifyPrison && ((op.Phase==1 && (debris || op.TryPod)) || (debris && op.Phase==2 && op.PodLaunchCompleted))));}
+        {return op!=null && ((op.Phase==3 && !op.PodLaunchCompleted && op.PodConstructionStage<4) || (op.FortifyPrison && ((op.Phase==1 && (debris || op.TryPod)) || (debris && NJRRescueAccessR040.FortifiedWithdrawalR075(op)))));}
 
         protected override IEnumerable<Toil> MakeNewToils()
         {

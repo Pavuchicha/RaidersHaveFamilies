@@ -375,6 +375,27 @@ namespace RaidersHaveFamilies
                     return;
                 }
             }
+            // A failed launch still leaves a fortified room. Stop physical
+            // construction before ground extraction; cancel only our own plans.
+            if(op.FortifyPrison && op.PodCargoOwnerFactionS311!=null && !op.PodCargoOwnerFactionS311.IsPlayer)
+            {
+                Faction faction=op.PodCargoOwnerFactionS311;
+                foreach(Pawn soldier in op.Squad)
+                {
+                    if(!NativeAliveS311(soldier,map) || RHFCombatPlannerV125.IsCombatEmergencyJob(soldier))continue;
+                    string name=soldier.jobs.curJob?.def?.defName;
+                    if(RHFPodPlannerS41.ProjectJobNameR065(name) || name=="RHF_UnloadPodCargoS41" || name=="NJR_MoveSealCargoR044")
+                        soldier.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+                }
+                CancelUnfinishedSealsR058(op,faction,now);
+                foreach(IntVec3 cell in new[]{op.PodLauncherCell,op.PodCell})
+                {
+                    Thing site=NativeWorkSiteS311(map,cell,faction);
+                    if(site is Blueprint_Build || site is Frame)site.Destroy(DestroyMode.Cancel);
+                }
+                op.PodLauncherThing=NativeAtSiteS311(map,op.PodLauncherCell,DefDatabase<ThingDef>.GetNamedSilentFail("PodLauncher"),faction);
+                op.PodVehicleThing=NativeAtSiteS311(map,op.PodCell,DefDatabase<ThingDef>.GetNamedSilentFail("TransportPod"),faction);
+            }
             if(RHFRescuePlannerS41.Enabled)
                 RHFPodPlannerS41.ResetAfterFallback(op);
             FallBackToLand(op, now, reason);
@@ -875,11 +896,29 @@ namespace RaidersHaveFamilies
                 pawn.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
         }
 
-        private bool SafeActiveWallR065(RHFOperation op,Pawn worker,Thing site)
+        internal bool SafeActiveWallR065(RHFOperation op,Pawn worker,Thing site)
         {
             if(op.Vip==null || !op.Vip.Spawned || site==null || !site.Spawned)return false;
             return CanSealR041(op,op.Vip,site.Position,ProtectedPodRoomR041(op),out HashSet<IntVec3> pocket) &&
                 pocket.Contains(worker.Position) && (op.Phase==1 || pocket.Contains(op.Vip.Position) || VipBoardSideSafeR051(op,op.Vip,site.Position));
+        }
+        // A worker may deliver from outside the intended pocket, but must
+        // stand on its protected side before completing the physical wall.
+        internal IntVec3 WallWorkCellR075(RHFOperation op,Pawn worker,Thing site)
+        {
+            if(op?.Vip==null || !op.Vip.Spawned || site==null || !site.Spawned ||
+               !CanSealR041(op,op.Vip,site.Position,ProtectedPodRoomR041(op),out HashSet<IntVec3> pocket))return IntVec3.Invalid;
+            IntVec3 best=IntVec3.Invalid;int distance=int.MaxValue;
+            for(int d=0;d<4;d++)
+            {
+                IntVec3 cell=RHFObjectiveRouteV128.CardinalR044(site.Position,d);
+                if(!pocket.Contains(cell) || !cell.Standable(map) || op.ReservedSealR069(cell) ||
+                   NJRPodSiteClearS41.ReservedFootprint(op,cell) || (cell.GetFirstPawn(map)!=null && cell.GetFirstPawn(map)!=worker) ||
+                   !worker.CanReach(cell,PathEndMode.OnCell,Danger.Deadly))continue;
+                int cost=(cell-worker.Position).LengthHorizontalSquared;
+                if(cost<distance){best=cell;distance=cost;}
+            }
+            return best;
         }
         private void NativePrepareBeforeReleaseR051(RHFOperation op,int now)
         {
@@ -1097,7 +1136,7 @@ namespace RaidersHaveFamilies
                 if(site==null || RHFPodPlannerS41.SiteClaimedR065(op.BoardS41,used,site) || !CanSealR041(op,vip,c,ProtectedPodRoomR041(op),out HashSet<IntVec3> pocket))continue;
                 foreach(Pawn p in builders)
                 {
-                    if(used.Contains(p) || BusyProjectR055(p,site) || !NativeAliveS311(p,map) || !pocket.Contains(p.Position) || !p.CanReach(site,PathEndMode.Touch,Danger.Deadly) || !NativePrepareEngineerS41(p))continue;
+                    if(used.Contains(p) || BusyProjectR055(p,site) || !NativeAliveS311(p,map) || !p.CanReach(site,PathEndMode.Touch,Danger.Deadly) || !NativePrepareEngineerS41(p))continue;
                     if(!ProjectJobR055(p,site) && RHFPodPlannerS41.WorkJob(p,site)==null)continue;
                     AssignEarlyR052(op.BoardS41,p,RHFRoleS41.Engineer,site,c,now);used.Add(p);break;
                 }
@@ -1480,10 +1519,12 @@ namespace RaidersHaveFamilies
                 foreach(Pawn p in op.Squad)
                 {
                     RHFOrderS41 order=op.BoardS41?.For(p,false);
-                    if(p==engineer || p==fortifier || p==refueler || p==sealMover || !NativeAliveS311(p,map) ||
+                    if(!NativeAliveS311(p,map) ||
                        p.Faction!=owner.Faction || p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) ||
                        RHFCombatPlannerV125.IsCombatEmergencyJob(p) || RHFPodSupplyS41.HasCargo(op,p) ||
-                       (order!=null && order.Role!=(int)RHFRoleS41.Screen && order.Role!=(int)RHFRoleS41.Hold)){assigned.Add(p);continue;}
+                       (order!=null && order.Role!=(int)RHFRoleS41.Screen && order.Role!=(int)RHFRoleS41.Hold &&
+                        (order.Role!=(int)RHFRoleS41.Engineer || ProjectJobR055(p,order.Objective) || RHFPodPlannerS41.WorkJob(p,order.Objective)!=null)))
+                    {assigned.Add(p);continue;}
                     spare.Add(p);
                 }
                 AssignExtraSealsR055(op,vip,spare,assigned,now,false);
@@ -1578,8 +1619,16 @@ namespace RaidersHaveFamilies
                     // Missing construction jobs are not an excuse to trap
                     // the freed VIP forever. Try normal ground extraction
                     // after bounded recovery, without pretending the pod flew.
-                    if(!stillCarrying && !ProjectJobR055(engineer,site) &&
-                       now-op.PodStageStartedTickS311>4500)
+                    bool executing=false, available=false;
+                    foreach(Pawn soldier in op.Squad)
+                    {
+                        if(!NativeAliveS311(soldier,map) || soldier.Faction!=owner.Faction || RHFCombatPlannerV125.IsCombatEmergencyJob(soldier))continue;
+                        if(ProjectJobR055(soldier,site) || BusyProjectR055(soldier)){executing=true;continue;}
+                        if(!soldier.WorkTypeIsDisabled(WorkTypeDefOf.Construction) &&
+                           NativePrepareEngineerS41(soldier) && RHFPodPlannerS41.WorkJob(soldier,site)!=null)
+                        {available=true;AssignEarlyR052(op.BoardS41,soldier,RHFRoleS41.Engineer,site,site.Position,now);break;}
+                    }
+                    if(!stillCarrying && !executing && !available && now-op.PodStageStartedTickS311>4500)
                     {
                         NativeFallBackS311(op,now,"no physical blueprint/frame job after 4500 ticks");
                         return;

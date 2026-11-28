@@ -1,0 +1,2 @@
+R075: Preserve construction hauls and recover aborted VIP extraction
+Распаковать в корень репозитория поверх R074a с заменой файлов. Commit, Push, GitHub Actions. Не готовая DLL. Сценарий 16 — повторная игровая проверка обязательна. Подробнее docs/NJR_R075_HAUL_AND_ABORTED_EXIT_RU.md.

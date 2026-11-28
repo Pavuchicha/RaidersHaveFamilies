@@ -1284,10 +1284,10 @@ namespace RaidersHaveFamilies
             // to a real exit; never a random wall along a straight map ray.
             // VIP withdrawal uses the common access authority; a stale independent
             // door search must not authorize an unrelated structural attack.
-            if(op.FortifyPrison && op.PodLaunchCompleted && op.Squad.Exists(p=>Active(p,map) && p.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044") &&
+            if(NJRRescueAccessR040.FortifiedWithdrawalR075(op) && op.Squad.Exists(p=>Active(p,map) && p.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044") &&
                NJRRescueAccessR040.TryExitDebrisR047(op,map,navigator,now))return;
             if(NJRRescueAccessR040.TryExitAccess(op,map,navigator,now))return;
-            if(op.FortifyPrison && op.PodLaunchCompleted && op.Squad.Count>1)
+            if(NJRRescueAccessR040.FortifiedWithdrawalR075(op) && op.Squad.Count>1)
             {
                 for(int offset=0;offset<op.Squad.Count;offset++)
                 {
@@ -1297,7 +1297,7 @@ namespace RaidersHaveFamilies
                     break; // one alternate origin per pulse, not one full-map search per soldier
                 }
             }
-            if(op.FortifyPrison && op.PodLaunchCompleted && NJRRescueAccessR040.TryExitDebrisR047(op,map,navigator,now))return;
+            if(NJRRescueAccessR040.FortifiedWithdrawalR075(op) && NJRRescueAccessR040.TryExitDebrisR047(op,map,navigator,now))return;
             Building barrier=op.FortifyPrison?null:NJRRescueExitS41.FirstBlockedExitDoor(map,op,navigator);
             if(!op.FortifyPrison && barrier==null && NJRRescueAccessR040.TryExitAccess(op,map,navigator,now))return;
             if(barrier!=null)NJRRescueAccessR040.Clear(op);
@@ -1340,7 +1340,7 @@ namespace RaidersHaveFamilies
                     board.Assign(soldier,RHFRoleS41.Breach,barrier,barrier.Position,now);
                     assigned=true;
                 }
-                else if(op.FortifyPrison && op.PodLaunchCompleted)
+                else if(NJRRescueAccessR040.FortifiedWithdrawalR075(op))
                 {
                     IntVec3 point=progress.IsValid?progress:soldier.Position;
                     IntVec3 slot=NJRRescueFormationR032.SpreadNear(soldier,point,map,fallbackSlotsR047,0,5,true);

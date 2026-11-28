@@ -100,7 +100,7 @@ namespace RaidersHaveFamilies
             }
             // Only a proved post-launch route may use this last resort. A turret
             // risk is a combat problem, not a permanent impassable wall.
-            if(!slot.IsValid && allowExposed && op.Phase==2 && op.PodLaunchCompleted)
+            if(!slot.IsValid && allowExposed && FortifiedWithdrawalR075(op))
                 for(int d=0;d<4;d++)
                 {
                     IntVec3 c=RHFObjectiveRouteV128.CardinalR044(barrier.Position,d);
@@ -263,9 +263,9 @@ namespace RaidersHaveFamilies
                         RHFObjectiveRouteV128.Step(map,next,out obstacle);
                     if(ownExit!=null && IsOwnSealR043(ownExit,next.GetEdifice(map)))
                     {obstacle=next.GetEdifice(map);step=10+obstacle.HitPoints*2;}
-                    if(clearDebris && ownExit?.PodLaunchCompleted==true && ExitOwnedAtR054(ownExit,map,next) is Thing owned)
+                    if(clearDebris && FortifiedWithdrawalR075(ownExit) && ExitOwnedAtR054(ownExit,map,next) is Thing owned)
                     {obstacle=owned;step=owned==ownExit.PodLauncherThing?1800:10+owned.HitPoints*2;}
-                    if(clearDebris && ownExit?.PodLaunchCompleted==true && next.GetEdifice(map) is Building gun &&
+                    if(clearDebris && FortifiedWithdrawalR075(ownExit) && next.GetEdifice(map) is Building gun &&
                        RHFCombatPlannerV125.IsTurret(gun) && gun.def.passability==Traversability.Impassable)
                     {obstacle=gun;step=3200;}
                     if(clearDebris && obstacle==null && ExitChunkAtR054(map,next) is Thing debris)
@@ -273,9 +273,9 @@ namespace RaidersHaveFamilies
                     // Before the first repair, only admit cells that the native pawn can reach.
                     // Otherwise an abstract walkable path with no actionable barrier wins forever.
                     if(obstacle!=null && excludedRepair!=null && excludedRepair.Contains(obstacle))continue;
-                    if(clearDebris && ownExit?.PodLaunchCompleted==true && f.First[id]==null && obstacle==null &&
+                    if(clearDebris && FortifiedWithdrawalR075(ownExit) && f.First[id]==null && obstacle==null &&
                        next.Standable(map) && !navigator.CanReach(next,PathEndMode.OnCell,Danger.Deadly))continue;
-                    if(clearDebris && ownExit?.PodLaunchCompleted==true && f.First[id]==null && obstacle!=null &&
+                    if(clearDebris && FortifiedWithdrawalR075(ownExit) && f.First[id]==null && obstacle!=null &&
                        !navigator.CanReach(obstacle,PathEndMode.Touch,Danger.Deadly))continue;
                     if(step<0 || (openOnlyR068 && obstacle!=null))continue;
                     if(hazards[nid]<0)hazards[nid]=danger(next);
@@ -684,6 +684,10 @@ namespace RaidersHaveFamilies
             Log.Message("[NJR][R042][PodSite] R040 accessible alternative via "+barrier.Position+" to "+goal);
             return Assign(op,map,vip,Set(op,barrier,goal,now),now);
         }
+        internal static bool AbortedFortifiedR075(RHFOperation op)=>op!=null && op.Phase==2 && op.FortifyPrison &&
+            op.PodNativeS311 && op.PodSuppliesIssued && !op.TryPod && !op.PodLaunchCompleted;
+        internal static bool FortifiedWithdrawalR075(RHFOperation op)=>op!=null && op.Phase==2 && op.FortifyPrison &&
+            (op.PodLaunchCompleted || AbortedFortifiedR075(op));
         internal static bool IsOwnSealR043(RHFOperation op,Thing wall)
         {
             return op!=null && op.Phase==2 && op.FortifyPrison && wall!=null && wall.Spawned &&
@@ -692,10 +696,11 @@ namespace RaidersHaveFamilies
         }
         internal static bool IsOwnExitStructureR054(RHFOperation op,Thing structure)
         {
-            return IsOwnSealR043(op,structure) || (op!=null && op.Phase==2 && op.FortifyPrison &&
-                op.PodLaunchCompleted && structure!=null && structure==op.PodLauncherThing &&
-                structure.Spawned && !structure.Destroyed && structure.def.defName=="PodLauncher" &&
-                structure.Faction==op.PodCargoOwnerFactionS311 && structure.Faction!=Faction.OfPlayer);
+            return IsOwnSealR043(op,structure) || (FortifiedWithdrawalR075(op) && structure!=null &&
+                ((structure==op.PodLauncherThing && structure.def.defName=="PodLauncher") ||
+                 (AbortedFortifiedR075(op) && structure==op.PodVehicleThing && structure.def.defName=="TransportPod" &&
+                  (structure as ThingWithComps)?.GetComp<CompTransporter>()?.innerContainer.Count==0)) &&
+                structure.Spawned && !structure.Destroyed && structure.Faction==op.PodCargoOwnerFactionS311 && structure.Faction!=Faction.OfPlayer);
         }
         private static Thing ExitOwnedAtR054(RHFOperation op,Map map,IntVec3 cell)
         {
@@ -743,7 +748,7 @@ namespace RaidersHaveFamilies
         }
         internal static bool TryExitDebrisR047(RHFOperation op,Map map,Pawn navigator,int now)
         {
-            if(!op.FortifyPrison || !op.PodLaunchCompleted || op.Phase!=2)return false;
+            if(!FortifiedWithdrawalR075(op))return false;
             RHFTacticalBoardS41 board=op.BoardS41??=new RHFTacticalBoardS41();
             Pawn mover=null;Thing chunk=null;IntVec3 destination=IntVec3.Invalid;
             foreach(Pawn member in op.Squad)
@@ -870,7 +875,7 @@ namespace RaidersHaveFamilies
         }
         internal static bool TryExitRepairR054(RHFOperation op,Map map,Pawn navigator,int now)
         {
-            if(!Active(navigator,map) || !op.PodLaunchCompleted)return false;
+            if(!Active(navigator,map) || !FortifiedWithdrawalR075(op))return false;
             var board=op.BoardS41;
             // Preserve any genuine recovery job through its physical completion.
             foreach(Pawn member in op.Squad)
@@ -994,6 +999,9 @@ namespace RaidersHaveFamilies
         }
         internal static bool TryExitAccess(RHFOperation op,Map map,Pawn navigator,int now)
         {
+            // The same bounded, risk-weighted route repair is required if the
+            // capsule never flew. Keep the freed VIP in the ground convoy.
+            if(AbortedFortifiedR075(op))return TryExitRepairR054(op,map,navigator,now);
             if(States.TryGetValue(op,out State state) && state.Phase==2)
             {
                 if(Live(state.Barrier,map) && now-state.Started<=9000 &&

@@ -38,7 +38,7 @@ ac=(src/'NJRRescueAccessR040.cs').read_text();p=(src/'RHFRescuePlannerS41.cs').r
 assert 'f.First[id]!=null ||' in ac and 'NJRRescueExitS41.Eligible(map,ownExit,navigator,at,edgeDangerR068)' in ac
 assert 'TryExitCombatR056(op,map,navigator,corridor,first,now)' in ac and 'TurretCoversR037(gun,map,cell)' in ac
 assert 'UnsafeLineFrom(op,member,gun,cell)' in ac and 'member.CanReach(cell,PathEndMode.OnCell,Danger.Deadly)' in ac
-assert 'state.AllowExposedExitR056' in ac and 'allowExposed && op.Phase==2 && op.PodLaunchCompleted' in ac
+assert 'state.AllowExposedExitR056' in ac and 'allowExposed && FortifiedWithdrawalR075(op)' in ac and 'op.PodLaunchCompleted || AbortedFortifiedR075(op)' in ac
 assert 'FirstBlockedExitDoor(map,op,navigator)' in ac and 'NJRRescueRallyR033.NoteOnce(op,"[NJR][R056][Exit]' in ac
 post=p.split('private static bool PostLaunchCohortsR053',1)[1].split('private static void TryUnescortedExitR029',1)[0]
 assert 'action.Actors.Contains(p)' in post and 'action.Actors.Contains(soldier)' in post and 'ReachableProgress(' not in post

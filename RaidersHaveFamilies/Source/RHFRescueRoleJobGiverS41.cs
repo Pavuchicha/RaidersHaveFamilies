@@ -224,7 +224,7 @@ namespace RaidersHaveFamilies
                     if(unload!=null)return RHFPodSupplyS41.UnloadJobR063(op,pawn,order.Cell,unload);
                 }
             }
-            if(op.FortifyPrison && (op.Phase==1 || (op.Phase==2 && op.PodLaunchCompleted)) && role==RHFRoleS41.PodSupply &&
+            if(op.FortifyPrison && (op.Phase==1 || NJRRescueAccessR040.FortifiedWithdrawalR075(op)) && role==RHFRoleS41.PodSupply &&
                NJRVipDebrisR045.IsDebris(order.Objective) && order.Objective.Spawned && order.Cell.IsValid && order.Objective.Position!=order.Cell)
             {
                 JobDef move=DefDatabase<JobDef>.GetNamedSilentFail("NJR_MoveSealCargoR044");
