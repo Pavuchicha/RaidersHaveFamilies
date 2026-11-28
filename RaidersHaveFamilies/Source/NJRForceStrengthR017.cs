@@ -230,8 +230,8 @@ namespace RaidersHaveFamilies
         // Complete the actual pre-arrival list, not a second raid or a tick job.
         private static PawnKindDef SpendKindR070(RHFStrikeParty party,List<PawnKindDef> kinds,float remaining)
         {
-            if(NJRForceCompositionS42.LowTech(party.Faction) || party.Points<1500f)return kinds[0];
-            float target=kinds[0].combatPower*(1f+Math.Max(0f,party.Points-1500f)/900f);
+            if(NJRForceCompositionS42.LowTech(party.Faction))return kinds[0];
+            float target=remaining;
             for(int i=kinds.Count-1;i>=0;i--)
                 if(kinds[i].combatPower<=remaining && kinds[i].combatPower<=target)return kinds[i];
             return kinds[0];
@@ -241,7 +241,7 @@ namespace RaidersHaveFamilies
         // pawns, target identities, animals or the paid minimum assault core.
         private static void ConcentrateRosterR070(RHFOperation op,RHFStrikeParty party,List<Pawn> pawns)
         {
-            if(NJRForceCompositionS42.LowTech(party.Faction) || party.Points<3000f)return;
+            if(NJRForceCompositionS42.LowTech(party.Faction))return;
             var kinds=CombatKinds(party.Faction);if(kinds.Count<2)return;
             float budget=Math.Max(0f,party.Points-party.SupplyBudget-party.AnimalBudgetS42-party.LoadoutBudgetS42-party.PodCostR060);
             float spent=0f;int humans=0;
@@ -350,8 +350,8 @@ namespace RaidersHaveFamilies
                     {hasEngineer=true;break;}
             if(humans>=minimum && (!requiresEngineer || hasEngineer))
             {
-                ConcentrateRosterR070(op,party,pawns);
                 SpendRosterR064(party,pawns);
+                ConcentrateRosterR070(op,party,pawns);
                 BalanceGroundRescue(op,party,pawns);PreparePodRosterR041(op,party,pawns);return;
             }
             List<PawnKindDef> kinds=CombatKinds(party.Faction);
@@ -463,8 +463,8 @@ namespace RaidersHaveFamilies
                         "for funded VIP drop. Air extraction may fall back; "+
                         "check faction's native PawnKind labor tags.");
             }
-            ConcentrateRosterR070(op,party,pawns);
             SpendRosterR064(party,pawns);
+            ConcentrateRosterR070(op,party,pawns);
             BalanceGroundRescue(op,party,pawns);
             PreparePodRosterR041(op,party,pawns);
             humans=pawns.FindAll(p=>p?.Faction==party.Faction && p.RaceProps?.Humanlike==true).Count;

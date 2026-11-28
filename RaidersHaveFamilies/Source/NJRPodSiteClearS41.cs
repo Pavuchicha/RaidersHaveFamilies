@@ -26,6 +26,12 @@ namespace RaidersHaveFamilies
                        RotationFor(op.PodLauncherCell,op.PodCell)) ||
                    Contains(cell,op.PodCell,DefDatabase<ThingDef>.GetNamedSilentFail("TransportPod"),Rot4.North);
         }
+        internal static bool ServiceAccessR071(RHFOperation op,IntVec3 c)
+        {
+            if(op==null || !op.PreplannedSealsR069 || ReservedFootprint(op,c))return false;
+            for(int d=0;d<4;d++)if(ReservedFootprint(op,RHFObjectiveRouteV128.CardinalR044(c,d)))return true;
+            return false;
+        }
         private static bool SafeWall(Building b,Pawn prisoner,Map map)
         {
             return b!=null && !b.Destroyed && b.def==ThingDefOf.Wall &&

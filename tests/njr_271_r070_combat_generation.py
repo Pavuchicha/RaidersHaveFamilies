@@ -59,7 +59,7 @@ assert 'Fresh(pawn,party)' in profile and '!p.IsWorldPawn()' in profile and 'pla
 assert 'SetSkill(pawn,def,Rand.RangeInclusive(1,5))' in profile and 'r.Level=allowed' in profile and 'return r.Level' in profile
 assert 'DefDatabase<TraitDef>.AllDefsListForReading' in profile and 'ProtectedTrait(pawn,t)' in profile and 'Conflict(c.Def,old.def)' in profile
 assert 'endlessgrowth' in profile and 'insaneskills' in profile and 'Harmony.GetPatchInfo(m)' in profile
-assert 'QualityCategory.Excellent' in profile and 'if(delta>GearRemaining(party))' in profile and 'if(CombatExtended && ranged)' in gear
+assert 'QualityCategory.Excellent' in profile and 'delta>GearRemaining(party)' in profile and 'if(CombatExtended && ranged)' in gear
 assert 'RecipeDef recipe' in profile and 'fixedParts.Contains(part.def)' in profile and 'item.techLevel>party.Faction.def.techLevel' in profile
 assert 'NJRAdaptiveLoadoutsS42.Equip(op,party,member);\n            NJRCombatGenerationR070.ApplyAfterGear' in tactical
 assert 'LowTech(party.Faction)?PawnsArrivalModeDefOf.EdgeWalkIn:null' in ops

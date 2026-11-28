@@ -105,14 +105,9 @@ namespace RaidersHaveFamilies
                 p.workSettings?.EnableAndInitializeIfNotAlreadyInitialized();
                 if(p.workSettings==null)return false;
                 p.workSettings.SetPriority(WorkTypeDefOf.Construction,3);
-                // Vanilla LordToil_Siege similarly trains its assigned builders
-                // up to the actual construction prerequisite. This only
-                // applies to the mission engineer, not the entire raid.
-                ThingDef launcher=DefDatabase<ThingDef>.GetNamedSilentFail("PodLauncher");
-                ThingDef pod=DefDatabase<ThingDef>.GetNamedSilentFail("TransportPod");
-                int required=Math.Max(launcher?.constructionSkillPrerequisite ?? 0,
-                    pod?.constructionSkillPrerequisite ?? 0);
-                p.skills?.GetSkill(SkillDefOf.Construction)?.EnsureMinLevelWithMargin(required);
+                // Generation assigns specialist skills. Native WorkGivers enforce
+                // the prerequisite of the particular building, including simple walls.
+                if(p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) || p.skills?.GetSkill(SkillDefOf.Construction)==null)return false;
                 if(!p.WorkTypeIsDisabled(WorkTypeDefOf.Hauling))
                     p.workSettings.SetPriority(WorkTypeDefOf.Hauling,3);
                 return true;
@@ -465,7 +460,7 @@ namespace RaidersHaveFamilies
             foreach(IntVec3 c in GenAdj.OccupiedRect(op.PodCell,Rot4.North,podDef.size))reserved.Add(c);
             var anchors=new List<IntVec3>();
             for(int d=0;d<4;d++)anchors.Add(RHFObjectiveRouteV128.CardinalR044(op.PodCell,d));
-            if(op.Phase==3 && VipBoardSideSafeR051(op,vip,wall))
+            if(op.PreplannedSealsR069 || (op.Phase==3 && VipBoardSideSafeR051(op,vip,wall)))
                 foreach(IntVec3 tile in GenAdj.OccupiedRect(op.PodLauncherCell,
                     NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell),launcherDef.size))
                 for(int d=0;d<4;d++)anchors.Add(RHFObjectiveRouteV128.CardinalR044(tile,d));
@@ -493,6 +488,14 @@ namespace RaidersHaveFamilies
                    !(op.Phase==1 && EarlySealSafeR051(op,vip,wall,stand)) && !VipBoardSideSafeR051(op,vip,wall))continue;
                 if(!clearanceOnly && op.Phase==1 && !EarlySealSafeR051(op,vip,wall,stand))continue;
                 if(!clearanceOnly && op.Phase==3 && !seen.Contains(vip.Position) && !VipBoardSideSafeR051(op,vip,wall))continue;
+                // A prospective launcher-side seed must still connect to a real
+                // boarding side. Clearable slag is a planning obstacle, not a wall.
+                if(op.PreplannedSealsR069)
+                {
+                    bool boardSide=false;
+                    for(int d=0;d<4;d++)if(seen.Contains(RHFObjectiveRouteV128.CardinalR044(op.PodCell,d)))boardSide=true;
+                    if(!boardSide)continue;
+                }
                 bool adjacentInside=false;
                 for(int d2=0;d2<4;d2++)
                     if(seen.Contains(RHFObjectiveRouteV128.CardinalR044(wall,d2)))adjacentInside=true;
@@ -715,7 +718,7 @@ namespace RaidersHaveFamilies
                     return item;
                 }
             }
-            if(op.PodConstructionStage>=3)return null; // no new physical wall during fueling/boarding
+            if(op.PodConstructionStage>=4 || (op.PodConstructionStage>=3 && !op.PreplannedSealsR069))return null; // planned walls can still be finished before boarding
             if(!NJRVipDebrisR045.ClearableCell(op,map,target) || NJRPodSiteClearS41.ReservedFootprint(op,target))
             {op.BarricadeCell=IntVec3.Invalid;op.FortifyStartedTick=now;return null;}
             if(!CanSealR041(op,vip,target,protectedRoom,out HashSet<IntVec3> pocket) || (!op.PreplannedSealsR069 && new SealGeometryR049(op,map).Benefit(target)<=0))
@@ -942,6 +945,9 @@ namespace RaidersHaveFamilies
                 IntVec3 unload=RHFPodSupplyS41.UnloadCell(p,op,map,unloadSlots);
                 if(unload.IsValid){unloadSlots.Add(unload);AssignEarlyR052(board,p,RHFRoleS41.PodSupply,null,unload,now);used.Add(p);}
             }
+            foreach(Thing accessDebris in NJRVipDebrisR045.AccessDebrisR071(op,map))
+                if(NJRVipDebrisR045.TryMove(op,map,accessDebris,null,engineer,null,out Pawn accessMover,out IntVec3 accessDrop,unavailable:used) && wing.Contains(accessMover))
+                {AssignEarlyR052(board,accessMover,RHFRoleS41.PodSupply,accessDebris,accessDrop,now);used.Add(accessMover);break;}
             Thing priorWall=NativeWorkSiteS311(map,op.BarricadeCell,op.PodCargoOwnerFactionS311);
             Pawn wallWorker=null;foreach(Pawn p in builders)
                 if(!used.Contains(p) && !BusyProjectR055(p,priorWall) && NativePrepareEngineerS41(p))
@@ -1381,6 +1387,10 @@ namespace RaidersHaveFamilies
                 sealCargo=footprintDebris;
                 NJRVipDebrisR045.TryMove(op,map,footprintDebris,RHFPodSupplyS41.SealPocketR044(op),engineer,refueler,out sealMover,out sealDestination);
             }
+            if(footprintDebris==null && sealMover==null && active>=(refueler==null?3:4))
+                foreach(Thing chunk in NJRVipDebrisR045.AccessDebrisR071(op,map))
+                    if(NJRVipDebrisR045.TryMove(op,map,chunk,RHFPodSupplyS41.SealPocketR044(op),engineer,refueler,out Pawn moverR071,out IntVec3 destR071))
+                    {sealMover=moverR071;sealCargo=chunk;sealDestination=destR071;break;}
             if(footprintDebris==null && sealMover==null && RHFRescuePlannerS41.Enabled && op.PodConstructionStage>=1 &&
                op.PodConstructionStage<4 && op.FortifyPrison && op.BarricadesBuilt<op.SealLimitR052 &&
                engineer!=null && active>=(refueler==null?3:4))
@@ -1531,6 +1541,10 @@ namespace RaidersHaveFamilies
                 { NativeFallBackS311(op, now, "launcher absent or lacks native fuel comp"); return; }
                 if (fuel.HasFuel)
                 {
+                    // Give the funded perimeter a bounded chance to finish, never
+                    // wait indefinitely when walls were invalidated or crew lost.
+                    if(op.PreplannedSealsR069 && op.BarricadesBuilt<op.SealLimitR052 &&
+                       now-op.PodStageStartedTickS311<1800 && (parallelWall!=null || sealMover!=null || op.PlannedBarricadesR055.Count>0))return;
                     op.PodConstructionStage = 4;
                     op.PodStageStartedTickS311 = now;
                     return;

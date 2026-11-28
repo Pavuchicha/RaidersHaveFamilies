@@ -39,7 +39,7 @@ def verify(p=P,b=B,j=J,role=ROLE,t=T,o=O,x=X,w=W):
     assert 'NativeLaunchReadyS41(launch,op.PodLauncherThing,owner.Faction)' in p
     assert 'return launch.CanLaunch();' in p
     assert 'FuelingPortSource' not in p and 'fuelingPortSource' not in p
-    assert 'EnsureMinLevelWithMargin(required)' in p
+    assert 'if(p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) || p.skills?.GetSkill(SkillDefOf.Construction)==null)return false;' in p and 'EnsureMinLevelWithMargin(required)' not in p
     assert 'python3 tests/rhf_165_s41_inventory_pod_enemy_faction.py' in w
 verify()
 mutations=[
@@ -49,7 +49,7 @@ mutations=[
     ('p','site.Faction!=owner.Faction || engineer.Faction!=owner.Faction','false'),
     ('p','map, first ? NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell) : Rot4.North, owner.Faction, null','map, first ? NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell) : Rot4.North, Faction.OfPlayer, null'),
     ('p','return launch.CanLaunch();','return true;'),
-    ('p','EnsureMinLevelWithMargin(required)','EnsureMinLevelWithMargin(0)'),
+    ('p','if(p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) || p.skills?.GetSkill(SkillDefOf.Construction)==null)return false;','if(false)return false;'),
     ('b','RHFPodSupplyS41.UnloadCell(carrier,op,map,deliverySlotsR063)','IntVec3.Invalid'),
     ('b','!occupied.Contains(engineer)','true'),
     ('j','Toils_Goto.GotoCell(TargetIndex.A,PathEndMode.OnCell)','Toils_General.Wait(0)'),

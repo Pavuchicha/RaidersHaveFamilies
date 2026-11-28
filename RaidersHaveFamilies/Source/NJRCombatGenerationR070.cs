@@ -44,6 +44,13 @@ namespace RaidersHaveFamilies
             if(op==null || party?.Faction==null || pawns==null || !party.Attempted || op.Parties==null || !op.Parties.Contains(party))return;
             var fresh=pawns.FindAll(p=>Fresh(p,party) && !Profiles.TryGetValue(p,out _));
             if(fresh.Count==0)return;
+            if(!NJRForceCompositionS42.LowTech(party.Faction) && RHFMod.Settings?.RoleEquipment==true && fresh.Count==pawns.Count)
+            {
+                float spent=0f;
+                foreach(Pawn p in pawns)if(p?.Faction==party.Faction)spent+=Math.Max(0f,p.kindDef?.combatPower??0f);
+                float spare=Math.Max(0f,party.Points-party.PodCostR060-party.SupplyBudget-party.AnimalBudgetS42-party.LoadoutBudgetS42-spent);
+                if(spare>=8f){party.LoadoutBudgetS42+=spare;party.ProfileBudgetR070+=spare*0.5f;}
+            }
             if(party.Role==(int)RHFStrikeRole.Rescue && RHFMod.Settings?.RoleEquipment==true && !NJRForceCompositionS42.LowTech(party.Faction))
             {
                 int desired=pawns.Count>=12?2:1;
@@ -64,11 +71,20 @@ namespace RaidersHaveFamilies
             var engineers=fresh.FindAll(p=>!RHFTactical.IsBreachAxe(p) && Engineer(p));
             engineers.Sort((a,b)=>Skill(b,SkillDefOf.Construction).CompareTo(Skill(a,SkillDefOf.Construction)));
             int n=(party.Drop && op.TryPod && party.Role==(int)RHFStrikeRole.Rescue || party.Siege)?Math.Min(engineers.Count,pawns.Count>=7?3:2):0;
-            float share=ProfileRemaining(party)/fresh.Count;
-            foreach(Pawn p in fresh)
+            // Allocate WHOLE affordable training steps before splitting the reserve.
+            // With 80 points / 12 soldiers, ten soldiers get one paid step,
+            // rather than twelve impossible quotas of 6.67.
+            float pool=ProfileRemaining(party);
+            int steps=Mathf.FloorToInt(pool/8f),each=steps/fresh.Count,extraSteps=steps%fresh.Count;
+            int order=0;
+            var prioritized=new List<Pawn>();
+            for(int i=0;i<n;i++)prioritized.Add(engineers[i]);
+            foreach(Pawn p in fresh)if(!prioritized.Contains(p))prioritized.Add(p);
+            foreach(Pawn p in prioritized)
             {
                 int index=engineers.IndexOf(p);
-                Profiles.Add(p,new Profile{Engineer=index>=0 && index<n,Quota=share});
+                float quota=8f*(each+(order++<extraSteps?1:0));
+                Profiles.Add(p,new Profile{Engineer=index>=0 && index<n,Quota=quota});
             }
             Log.Message("[NJR][R070][Profiles] new="+fresh.Count+" engineers="+n+" profileReserve="+party.ProfileBudgetR070.ToString("F1"));
         }
@@ -251,7 +267,7 @@ namespace RaidersHaveFamilies
                 for(int i=1;i<args.Length;i++)args[i]=remove.GetParameters()[i].HasDefaultValue?remove.GetParameters()[i].DefaultValue:false;
                 remove.Invoke(set,args);if(!set.allTraits.Contains(t))free++;
             }
-            int target=Math.Max(kept,Math.Min(2,kept+free)); // no extra free slots beyond native roster
+            int target=Math.Max(kept,Math.Max(1,Math.Min(2,kept+free))); // no extra free slots beyond native roster
             var choices=Candidates(ranged,plan.Engineer);
             int extra=0;
             foreach(Candidate c in choices)
@@ -278,15 +294,20 @@ namespace RaidersHaveFamilies
             foreach(ThingWithComps item in items)
             {
                 var quality=item.GetComp<CompQuality>();if(quality==null)continue;
-                QualityCategory before=quality.Quality;
-                QualityCategory desired=party.Points>=8000f?QualityCategory.Excellent:QualityCategory.Good;
-                if(before>=desired)continue;
-                float previous=item.MarketValue;
-                // Native quality owns the real stat changes, including CE.
-                quality.SetQuality(desired,ArtGenerationContext.Outsider);
-                float delta=Math.Max(0f,item.MarketValue-previous);
-                if(delta>GearRemaining(party)){quality.SetQuality(before,ArtGenerationContext.Outsider);continue;}
-                party.LoadoutSpentS42+=delta;
+                QualityCategory ceiling=party.Points>=8000f?QualityCategory.Excellent:QualityCategory.Good;
+                while(quality.Quality<ceiling && GearRemaining(party)>0f)
+                {
+                    QualityCategory before=quality.Quality;
+                    QualityCategory desired=(QualityCategory)((int)before+1);
+                    float previous=item.MarketValue;
+                    // Native quality owns the real stat changes, including CE.
+                    quality.SetQuality(desired,ArtGenerationContext.Outsider);
+                    float delta=Math.Max(0f,item.MarketValue-previous);
+                    if(quality.Quality!=desired || delta>GearRemaining(party)){quality.SetQuality(before,ArtGenerationContext.Outsider);break;}
+                    party.LoadoutSpentS42+=delta;
+                    Log.Message("[NJR][R071][Quality] "+pawn.LabelShortCap+" "+item.def.defName+" "+before+" -> "+desired+" paid="+delta.ToString("F1"));
+                    if(party.Points<4500f)break;
+                }
             }
         }
         internal static void ApplyAfterGear(RHFOperation op,RHFStrikeParty party,Pawn pawn)
@@ -296,7 +317,7 @@ namespace RaidersHaveFamilies
             try
             {
                 bool ranged=pawn.equipment?.Primary?.def?.IsRangedWeapon==true && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(pawn.equipment.Primary.def);
-                if(party.Points>=4500f && !NJRForceCompositionS42.LowTech(party.Faction))
+                if(!NJRForceCompositionS42.LowTech(party.Faction) && GearRemaining(party)>0f)
                     ImproveGearR070(pawn,party);
                 SkillDef main=ranged?SkillDefOf.Shooting:SkillDefOf.Melee;
                 bool primitive=NJRForceCompositionS42.LowTech(party.Faction);
@@ -318,7 +339,7 @@ namespace RaidersHaveFamilies
                 if(plan.Engineer && !primitive)
                 {
                     int construction=Skill(pawn,SkillDefOf.Construction);
-                    int extra=Math.Min(Math.Max(0,ceiling-construction),Mathf.FloorToInt(Math.Min(plan.Quota,ProfileRemaining(party))/16f));
+                    int extra=Math.Min(Math.Max(0,ceiling-construction),Mathf.FloorToInt(Math.Min(plan.Quota,ProfileRemaining(party))/8f));
                     if(extra>0)
                     {
                         int trained=SetSkill(pawn,SkillDefOf.Construction,construction+extra);
@@ -332,6 +353,10 @@ namespace RaidersHaveFamilies
                     int actual=SetSkill(pawn,main,current+gain);
                     Charge(party,plan,Math.Min(gain,Math.Max(0,actual-current))*8f);
                 }
+                Log.Message("[NJR][R071][Actual] pawn="+pawn.LabelShortCap+" kind="+pawn.kindDef.defName+
+                    " gun="+(pawn.equipment?.Primary?.def?.defName??"none")+" traits="+
+                    string.Join(",",pawn.story?.traits?.allTraits?.Select(t=>t.def.defName+":"+Number(Read(t,"Degree")??Read(t,"degree"))).ToArray()??Array.Empty<string>())+
+                    " quotaLeft="+plan.Quota.ToString("F1")+" loadoutSpent="+party.LoadoutSpentS42.ToString("F1"));
                 Log.Message("[NJR][R070][Profile] pawn="+pawn.LabelShortCap+" ranged="+ranged+" shooting="+Skill(pawn,SkillDefOf.Shooting)+" melee="+Skill(pawn,SkillDefOf.Melee)+" construction="+Skill(pawn,SkillDefOf.Construction)+" extendedDetected="+ExtendedSkills()+" profileSpent="+party.ProfileSpentR070.ToString("F1"));
             }
             catch(Exception ex){Log.Warning("[NJR][R070][Profile] "+pawn.LabelShortCap+": "+ex.Message);}

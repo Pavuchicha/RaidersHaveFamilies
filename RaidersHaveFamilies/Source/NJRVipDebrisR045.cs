@@ -28,7 +28,7 @@ namespace RaidersHaveFamilies
             if(op.PodConstructionStage<1 || op.PodConstructionStage>4)return false;
             RHFOrderS41 order=op.BoardS41?.For(worker,false);
             return order!=null && order.Role==(int)RHFRoleS41.PodSupply && order.Objective==thing &&
-                order.Cell.IsValid && (thing.Position==op.BarricadeCell || thing.Position==op.DeferredSealClearR057 || NJRPodSiteClearS41.ReservedFootprint(op,thing.Position));
+                order.Cell.IsValid && (thing.Position==op.BarricadeCell || thing.Position==op.DeferredSealClearR057 || NJRPodSiteClearS41.ReservedFootprint(op,thing.Position) || NJRPodSiteClearS41.ServiceAccessR071(op,thing.Position));
         }
         // A loose chunk is a recoverable obstruction, not a permanent wall.
         // Reject actual terrain/buildings and all non-debris impassable things.
@@ -50,6 +50,27 @@ namespace RaidersHaveFamilies
             foreach(Thing item in map.thingGrid.ThingsListAt(cell))
                 if(IsDebris(item) && item.Spawned && !item.Destroyed)return item;
             return null;
+        }
+        // Drop pods create new slag AFTER the pre-arrival geometry proof.
+        // Clear real access tiles as well as the equipment footprint.
+        internal static IEnumerable<Thing> AccessDebrisR071(RHFOperation op,Map map)
+        {
+            if(op==null || !op.PreplannedSealsR069 || !op.PodCell.IsValid || op.PodConstructionStage<1 || op.PodConstructionStage>=4)yield break;
+            var seen=new HashSet<Thing>();
+            for(int d=0;d<4;d++)
+            {
+                IntVec3 c=RHFObjectiveRouteV128.CardinalR044(op.PodCell,d);
+                if(!NJRPodSiteClearS41.ReservedFootprint(op,c) && !op.ReservedSealR069(c))
+                {Thing chunk=DebrisAt(map,c);if(chunk!=null && seen.Add(chunk))yield return chunk;}
+            }
+            ThingDef launcher=DefDatabase<ThingDef>.GetNamedSilentFail("PodLauncher");
+            if(launcher!=null)foreach(IntVec3 tile in GenAdj.OccupiedRect(op.PodLauncherCell,NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell),launcher.size))
+            for(int d=0;d<4;d++)
+            {
+                IntVec3 c=RHFObjectiveRouteV128.CardinalR044(tile,d);
+                if(!NJRPodSiteClearS41.ReservedFootprint(op,c) && !op.ReservedSealR069(c))
+                {Thing chunk=DebrisAt(map,c);if(chunk!=null && seen.Add(chunk))yield return chunk;}
+            }
         }
         internal static Thing FootprintDebris(RHFOperation op,Map map)
         {
@@ -140,7 +161,7 @@ namespace RaidersHaveFamilies
             HashSet<IntVec3> pocket=op.Phase==3?RHFPodSupplyS41.SealPocketR044(op):null;
             if(!cell.IsValid || !cell.InBounds(map) || !cell.Standable(map) || cell.GetFirstBuilding(map)!=null ||
                (pocket!=null && !pocket.Contains(cell)) ||
-               op.ReservedSealR069(cell) || (cell==op.BarricadeCell || cell==op.DeferredSealClearR057 || op.PlannedBarricadesR055.Contains(cell)) || NJRPodSiteClearS41.ReservedFootprint(op,cell) ||
+               op.ReservedSealR069(cell) || NJRPodSiteClearS41.ServiceAccessR071(op,cell) || (cell==op.BarricadeCell || cell==op.DeferredSealClearR057 || op.PlannedBarricadesR055.Contains(cell)) || NJRPodSiteClearS41.ReservedFootprint(op,cell) ||
                (cell.GetFirstPawn(map)!=null && cell.GetFirstPawn(map)!=worker) ||
                (op.Vip!=null && op.Vip.Spawned && (cell-op.Vip.Position).LengthHorizontalSquared<4) ||
                RHFObjectiveRouteV128.StagingExposedToTurret(map,cell))return false;

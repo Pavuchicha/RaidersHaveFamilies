@@ -164,16 +164,34 @@ namespace RaidersHaveFamilies
             if(!ConnectedR069(pocket))return false;
             if(proveWithoutEquipmentR070 && !equipmentR070.IsSubsetOf(pocket))return false;
             // Require a contiguous actual work pocket with the machines installed, too.
-            if(proveWithoutEquipmentR070 && !ConnectedWorkR070(pocket))return false;
+            if(proveWithoutEquipmentR070 && (!ConnectedWorkR070(pocket) || !WallWorkR071(pocket,cut)))return false;
             var ordered=new List<IntVec3>(cut);
             ordered.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.z.CompareTo(b.z));
             foreach(IntVec3 c in ordered)
             {
                 cut.Remove(c);
                 if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket) ||
-                    (proveWithoutEquipmentR070 && (!equipmentR070.IsSubsetOf(pocket) || !ConnectedWorkR070(pocket))))cut.Add(c);
+                    (proveWithoutEquipmentR070 && (!equipmentR070.IsSubsetOf(pocket) || !ConnectedWorkR070(pocket) || !WallWorkR071(pocket,cut))))cut.Add(c);
             }
             foreach(IntVec3 c in ordered)if(cut.Contains(c))plan.Add(c);
+            return true;
+        }
+        private bool WallWorkR071(HashSet<IntVec3> pocket,HashSet<IntVec3> cut)
+        {
+            var walk=new HashSet<IntVec3>(pocket);walk.ExceptWith(equipmentR070);
+            var seen=new HashSet<IntVec3>();var queue=new Queue<IntVec3>();
+            foreach(IntVec3 seed in seeds)if(walk.Contains(seed)){seen.Add(seed);queue.Enqueue(seed);break;}
+            while(queue.Count>0)
+            {
+                IntVec3 at=queue.Dequeue();
+                for(int d=0;d<4;d++){IntVec3 c=RHFObjectiveRouteV128.CardinalR044(at,d);if(walk.Contains(c) && seen.Add(c))queue.Enqueue(c);}
+            }
+            foreach(IntVec3 wall in cut)
+            {
+                bool usable=false;
+                for(int d=0;d<4;d++)if(seen.Contains(RHFObjectiveRouteV128.CardinalR044(wall,d)))usable=true;
+                if(!usable)return false;
+            }
             return true;
         }
         private bool ConnectedWorkR070(HashSet<IntVec3> pocket)

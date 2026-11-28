@@ -1,0 +1,5 @@
+NJR R071 — накопление изменений относительно R070.
+Распаковать GitHub Desktop ZIP в корень репозитория с заменой файлов.
+Summary: R071: Clear extraction work access and spend combat training budgets
+Commit -> Push -> GitHub Actions -> скачать установочный ZIP.
+CI: 127 предсборочных команд на предварительном варианте, 6 профильных повторно после последнего уточнения. DLL/игра не проверены.
