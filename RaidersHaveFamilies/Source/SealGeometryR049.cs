@@ -163,16 +163,23 @@ namespace RaidersHaveFamilies
             // All retained work anchors must be in one connected pocket.
             if(!ConnectedR069(pocket))return false;
             if(proveWithoutEquipmentR070 && !equipmentR070.IsSubsetOf(pocket))return false;
-            // Require a contiguous actual work pocket with the machines installed, too.
-            if(proveWithoutEquipmentR070 && (!ConnectedWorkR070(pocket) || !WallWorkR071(pocket,cut)))return false;
+            // R072: the initial cut can include a gate behind another planned
+            // wall. It need not be buildable from the final pocket: first prune
+            // redundant cells using ONLY the equipment-independent enclosure.
+            // Work access is a property of the FINAL cut, not this superset.
             var ordered=new List<IntVec3>(cut);
             ordered.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.z.CompareTo(b.z));
             foreach(IntVec3 c in ordered)
             {
                 cut.Remove(c);
                 if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket) ||
-                    (proveWithoutEquipmentR070 && (!equipmentR070.IsSubsetOf(pocket) || !ConnectedWorkR070(pocket) || !WallWorkR071(pocket,cut))))cut.Add(c);
+                    (proveWithoutEquipmentR070 && !equipmentR070.IsSubsetOf(pocket)))cut.Add(c);
             }
+            // Recompute after the last tentative removal: pocket can otherwise
+            // describe a rejected trial rather than the retained wall set.
+            if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket))return false;
+            if(proveWithoutEquipmentR070 && (!equipmentR070.IsSubsetOf(pocket) ||
+                !ConnectedWorkR070(pocket) || !WallWorkR071(pocket,cut)))return false;
             foreach(IntVec3 c in ordered)if(cut.Contains(c))plan.Add(c);
             return true;
         }

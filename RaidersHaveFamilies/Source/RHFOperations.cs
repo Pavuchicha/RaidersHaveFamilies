@@ -907,17 +907,19 @@ namespace RaidersHaveFamilies
                                 " budget="+effectivePoints.ToString("F1")+" minimumCrew="+core.ToString("F1")+
                                 " launcherPodFuel="+(cost-op.SealCostR052).ToString("F1")+
                                 " seals="+op.SealCostR052.ToString("F1")+" required="+required.ToString("F1")+
-                                " sealsAffordable="+sealFunded+" debug="+op.DebugForced);
+                                " sealsAffordable="+sealFunded+" sitePlanned="+sitePlanned+" debug="+op.DebugForced);
                             op.SealCostR052=0f;op.SealCountR052=0;op.SealUnitsR052=0;op.SealStuffR052=null;
                             op.PreplannedSealsR069=false;op.SealTargetsR069.Clear();op.PlannedDropR069=IntVec3.Invalid;
                             op.PodLauncherCell=op.PodCell=IntVec3.Invalid;
                             if(op.DebugForced)
                             {
                                 budgetRejected=true;
-                                Messages.Message("NJR: тест капсульной эвакуации не запущен: бюджет "+
+                                Messages.Message(!sitePlanned ?
+                                    "NJR: тест капсульной эвакуации не запущен: не найден доступный и оплачиваемый полный периметр. Причины в журнале PodSite (perimeterRejected/fundingRejected)." :
+                                    "NJR: тест капсульной эвакуации не запущен: бюджет "+
                                     effectivePoints.ToString("F0")+", минимальный состав и установка "+required.ToString("F0")+
                                     (sealFunded?".":"; дополнительно нужны оплаченные баррикады.")+
-                                    " Увеличьте реальные очки угрозы; журнал R061 содержит расчёт.",MessageTypeDefOf.NeutralEvent,false);
+                                    " Проверьте бюджет и доступность комплекта; журнал PodRejected содержит расчёт.",MessageTypeDefOf.NeutralEvent,false);
                                 continue;
                             }
                             op.TryPod=false;op.FortifyPrison=false;

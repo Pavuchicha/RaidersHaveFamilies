@@ -359,7 +359,7 @@ namespace RaidersHaveFamilies
             var roomTiers=new Dictionary<Room,int>();
             var exposure=RHFObjectiveRouteV128.AccessExposureR040(map,vip.Position);
             var riskCache=new Dictionary<IntVec3,int>();
-            int checkedPads=0,validPads=0,blockedFootprint=0,roomMismatch=0,noSlots=0,noWorker=0,noLane=0;
+            int checkedPads=0,validPads=0,blockedFootprint=0,roomMismatch=0,noSlots=0,noWorker=0,noLane=0,noPerimeter=0,noFunding=0;
             int Risk(IntVec3 c)
             {
                 if(!riskCache.TryGetValue(c,out int risk))riskCache[c]=risk=exposure(c);
@@ -454,12 +454,12 @@ namespace RaidersHaveFamilies
                     try
                     {
                         op.PodLauncherCell=cell;op.PodCell=vehicle;
-                        if(!new SealGeometryR049(op,map,proveWithoutEquipment:true).TryFullPlanR069(op,map,out perimeter))continue;
+                        if(!new SealGeometryR049(op,map,proveWithoutEquipment:true).TryFullPlanR069(op,map,out perimeter)){noPerimeter++;continue;}
                     }
                     finally{op.PodLauncherCell=oldLaunch;op.PodCell=oldPod;}
                     if(!quotesR069.TryGetValue(perimeter.Count,out bool affordable))
                         quotesR069[perimeter.Count]=affordable=NJRSealBudgetR052.Plan(op,prePartyR069,fixedCostR069,availableR069,perimeter.Count,true);
-                    if(!affordable)continue;
+                    if(!affordable){noFunding++;continue;}
                     score+=perimeter.Count*1000L;
                     if(tier==tierBest && score>=scoreBest)continue;
                     op.SealTargetsR069=perimeter;op.PlannedDropR069=preDrop;
@@ -470,7 +470,8 @@ namespace RaidersHaveFamilies
             Log.Message("[NJR][R041][PodSite] checked="+checkedPads+" valid="+validPads+
                 " launcher="+goal+" pod="+podGoal+" barrier="+(best?.LabelShortCap.ToString()??"none")+
                 " tier="+tierBest+" score="+scoreBest+" footprintRejected="+blockedFootprint+" roomRejected="+roomMismatch+
-                " slotsRejected="+noSlots+" workerRejected="+noWorker+" laneRejected="+noLane);
+                " slotsRejected="+noSlots+" workerRejected="+noWorker+" laneRejected="+noLane+
+                " perimeterRejected="+noPerimeter+" fundingRejected="+noFunding);
             return best;
         }
         internal static bool TryPreplanR069(RHFOperation op,Map map,Pawn vip,ThingDef launcher,ThingDef pod,Dictionary<Room,IntVec3> centers,RHFStrikeParty party,float fixedCost,float available)

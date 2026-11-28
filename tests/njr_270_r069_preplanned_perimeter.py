@@ -39,7 +39,7 @@ assert quote(7,5,1,35,7) and not quote(7,5,1,34,7) and not quote(7,5,1,35,6)
 ops=(s/'RHFOperations.cs').read_text();access=(s/'NJRRescueAccessR040.cs').read_text();v=(s/'RHFVipEvacS311.cs').read_text();b=(s/'NJRSealBudgetR052.cs').read_text();g=(s/'SealGeometryR049.cs').read_text();t=(s/'RHFTactical.cs').read_text()
 assert ops.index('TryPreplanR069(op,map,op.Vip')<ops.index('bool sealFunded=')
 assert 'Scribe_Collections.Look(ref SealTargetsR069' in ops and 'op.PreplannedSealsR069 ? op.PlannedDropR069' in ops
-assert 'TryFullPlanR069(op,map,out perimeter)' in access and 'quotesR069[perimeter.Count]' in access and 'if(!affordable)continue;' in access
+assert 'TryFullPlanR069(op,map,out perimeter)' in access and 'quotesR069[perimeter.Count]' in access and 'if(!affordable){noFunding++;continue;}' in access
 assert 'GatesR069(cut,out var pocket).Count!=0' in g and '!ConnectedR069(pocket)' in g
 assert 'if(count<(exact?desired:2))' in b and 'if(previewR069)return true;' in b and 'weight>candidateMass' in b
 assert 'op.PreplannedSealsR069 && !op.ReservedSealR069(cell)' in v and 'op.PodLaunchCompleted || op.PodConstructionStage>=4' in v

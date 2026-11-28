@@ -1,0 +1,4 @@
+NJR R072 — обновление поверх R071, распаковать в корень репозитория с заменой файлов.
+Summary: R072: Prune redundant seals before validating work access
+Commit -> Push -> GitHub Actions -> установить собранную версию.
+128/128 предсборочных проверок прошли, DLL и игровая проверка не подтверждены.
