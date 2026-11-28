@@ -24,7 +24,7 @@ def reachable(blocked):
 assert reachable({(2,0)}) and reachable({(2,2)}) and not reachable({(2,0),(2,2)})
 read=lambda n:(s/n).read_text(); v=read('RHFVipEvacS311.cs'); o=read('RHFOperations.cs'); w=read('NJREarlyWingR053.cs'); g=read('SealGeometryR049.cs'); ac=read('NJRRescueAccessR040.cs')
 assert 'n=="FinishFrame"' in v and 'n=="HaulToContainer"' in v and 'BusyProjectR055(candidate,site)' in v
-assert 'now-op.EarlyPadProbeTickR052<=240' in v and 'RHFPodSupplyS41.Unload(op,p)' in v and 'now-op.EarlyPadProbeTickR052<=240' in w
+assert 'now-op.EarlyPadProbeTickR052<=240' in v and 'AssignEarlyR052(board,p,RHFRoleS41.PodSupply,null,unload,now)' in v and 'now-op.EarlyPadProbeTickR052<=240' in w
 assert 'op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052' in v and 'Scribe_Collections.Look(ref PlannedBarricadesR055' in o
 assert 'op.PlannedBarricadesR055.Contains(c)' in g and 'c==wall || op.PlannedBarricadesR055.Contains(c)' in v
 assert 'op.PlannedBarricadesR055.Contains(wall.Position)' in ac and 'ReconcileSealsR055' in v

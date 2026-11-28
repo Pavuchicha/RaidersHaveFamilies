@@ -243,7 +243,7 @@ namespace RaidersHaveFamilies
                 {
                     // A zero-action geometric route is not a repair plan. In
                     // particular it must not hide a real route via another door.
-                    if(!clearDebris || f.First[id]!=null || NJRRescueExitS41.Eligible(map,ownExit,navigator,at,Danger.Deadly))
+                    if((!clearDebris && ownExit==null) || f.First[id]!=null || NJRRescueExitS41.Eligible(map,ownExit,navigator,at,Danger.Deadly))
                     {f.Exit=at;break;}
                 }
                 for(int direction=0;direction<4;direction++)
@@ -688,8 +688,22 @@ namespace RaidersHaveFamilies
         private sealed class ExitRetryR054
         {
             internal readonly Dictionary<Pawn,int> Until=new Dictionary<Pawn,int>();
+            internal readonly Dictionary<Thing,int> Rejected=new Dictionary<Thing,int>();
         }
         private static readonly ConditionalWeakTable<RHFOperation,ExitRetryR054> ExitRetriesR054=new ConditionalWeakTable<RHFOperation,ExitRetryR054>();
+        internal static void RejectExitActionR065(RHFOperation op,Thing target,int now)
+        {
+            if(target==null)return;
+            var retry=ExitRetriesR054.GetValue(op,_=>new ExitRetryR054());
+            retry.Rejected[target]=now+900;
+            retry.Until.Clear();
+            Clear(op);
+        }
+        private static bool RejectedExitR065(RHFOperation op,Thing target,int now)
+        {
+            return target!=null && ExitRetriesR054.TryGetValue(op,out var state) &&
+                state.Rejected.TryGetValue(target,out int until) && until>now;
+        }
         // R056: assign an actual reachable firing/strike position on a turret
         // covering the proved exit corridor, not an arbitrary map-wide target.
         private static bool TryExitCombatR056(RHFOperation op,Map map,Pawn navigator,Field corridor,Thing first,int now)
@@ -701,7 +715,7 @@ namespace RaidersHaveFamilies
             Building target=null;Pawn fighter=null;IntVec3 fire=IntVec3.Invalid;int best=int.MaxValue;
             foreach(Building gun in map.listerBuildings.allBuildingsColonist)
             {
-                if(!RHFCombatPlannerV125.IsTurret(gun) || (gun.Position-navigator.Position).LengthHorizontalSquared>900)continue;
+                if(!RHFCombatPlannerV125.IsTurret(gun) || RejectedExitR065(op,gun,now) || (gun.Position-navigator.Position).LengthHorizontalSquared>900)continue;
                 bool relevant=gun==first;
                 foreach(IntVec3 cell in local)if(!relevant && RHFObjectiveRouteV128.TurretCoversR037(gun,map,cell)){relevant=true;break;}
                 if(!relevant)continue;
@@ -768,16 +782,24 @@ namespace RaidersHaveFamilies
             {
                 if(!Active(member,map))continue;
                 RHFOrderS41 order=board.For(member,false);Job job=member.jobs?.curJob;
-                if(order==null || job==null)continue;
-                if(job.def?.defName=="NJR_ReopenOwnSealR051" && IsOwnExitStructureR054(op,order.Objective))return true;
-                if(job.def?.defName=="NJR_MoveSealCargoR044" && NJRVipDebrisR045.IsDebris(order.Objective) &&
-                   (order.Objective.Spawned && order.Objective.Position!=order.Cell || member.carryTracker?.CarriedThing!=null))return true;
+                if(order==null || job==null || order.Objective==null || RejectedExitR065(op,order.Objective,now))continue;
+                // A job on another isolated component is not evidence of progress here.
+                if(!navigator.CanReach(member.Position,PathEndMode.OnCell,Danger.Deadly) &&
+                   !(order.Objective.Spawned && navigator.CanReach(order.Objective,PathEndMode.Touch,Danger.Deadly)))continue;
+                if(job.def?.defName=="NJR_ReopenOwnSealR051" && job.targetA.Thing==order.Objective && IsOwnExitStructureR054(op,order.Objective))return true;
+                if(job.def?.defName=="NJR_MoveSealCargoR044" && job.targetA.Thing==order.Objective && NJRVipDebrisR045.IsDebris(order.Objective) &&
+                   (order.Objective.Spawned && order.Objective.Position!=order.Cell || member.carryTracker?.CarriedThing==order.Objective))return true;
             }
             if(States.TryGetValue(op,out State state) && state.Phase==2 && Live(state.Barrier,map) &&
+               !RejectedExitR065(op,state.Barrier,now) && navigator.CanReach(state.Barrier,PathEndMode.Touch,Danger.Deadly) &&
                now-state.Started<9000 && Assign(op,map,navigator,state,now))return true;
             var retry=ExitRetriesR054.GetValue(op,_=>new ExitRetryR054());
             if(retry.Until.TryGetValue(navigator,out int until) && now<until)return false;
             var excluded=new HashSet<Thing>();
+            var expired=new List<Thing>();
+            foreach(var pair in retry.Rejected)
+                if(pair.Key.Destroyed || pair.Value<=now)expired.Add(pair.Key);else excluded.Add(pair.Key);
+            foreach(Thing target in expired)retry.Rejected.Remove(target);
             var contested=new List<Field>();
             // Try multiple distinct first actions, door routes before structural
             // alternatives. Do not let an exposed strike square veto all exits.
@@ -820,7 +842,7 @@ namespace RaidersHaveFamilies
             }
             // Independent established door-only edge proof as a final fallback.
             Building_Door proved=NJRRescueExitS41.FirstBlockedExitDoor(map,op,navigator);
-            if(proved!=null && CanWork(op,map,proved,true))
+            if(proved!=null && !RejectedExitR065(op,proved,now) && CanWork(op,map,proved,true))
             {
                 State independent=Set(op,proved,IntVec3.Invalid,now);independent.AllowExposedExitR056=true;
                 if(Assign(op,map,navigator,independent,now))return true;
@@ -847,7 +869,7 @@ namespace RaidersHaveFamilies
                 {
                     IntVec3 c=at+dir;
                     if(!c.InBounds(map) || (c-isolated.Position).LengthHorizontalSquared>144 || pocket.Contains(c))continue;
-                    if(NJRVipDebrisR045.DebrisAt(map,c)!=null || IsOwnSealR043(op,c.GetEdifice(map)))
+                    if(NJRVipDebrisR045.DebrisAt(map,c)!=null || ExitOwnedAtR054(op,map,c)!=null)
                     {boundary.Add(c);continue;}
                     if(c.Standable(map) && isolated.CanReach(c,PathEndMode.OnCell,Danger.Deadly) && pocket.Add(c))queue.Enqueue(c);
                 }
@@ -862,13 +884,13 @@ namespace RaidersHaveFamilies
                 }
                 if(!joins)continue;
                 Thing chunk=NJRVipDebrisR045.DebrisAt(map,c);
-                if(chunk!=null)
+                if(chunk!=null && !RejectedExitR065(op,chunk,now))
                 {
                     var forbidden=new HashSet<IntVec3>(pocket){c};foreach(IntVec3 dir in GenAdj.CardinalDirections)forbidden.Add(c+dir);
                     if(NJRVipDebrisR045.TryMove(op,map,chunk,null,null,null,out Pawn mover,out IntVec3 dst,forbidden))
                     {Log.Message("[NJR][R053][Exit] reconnect isolated pocket via debris "+c);return AssignExitDebrisR053(op,map,mover,chunk,dst,now);}
                 }
-                Thing wall=c.GetEdifice(map);if(IsOwnSealR043(op,wall) && AssignOwnExitR043(op,map,isolated,wall,now))return true;
+                Thing wall=ExitOwnedAtR054(op,map,c);if(wall!=null && !RejectedExitR065(op,wall,now) && AssignOwnExitR043(op,map,isolated,wall,now))return true;
             }
             return false;
         }
@@ -880,7 +902,7 @@ namespace RaidersHaveFamilies
                    (!op.FortifyPrison || state.Barrier is Building_Door ||
                     state.Barrier.HitPoints<state.Barrier.MaxHitPoints || now<state.NextSearch) &&
                    Assign(op,map,navigator,state,now))return true;
-                if(state.Barrier==null && now<state.NextSearch && (!op.FortifyPrison || state.NavigatorId==navigator.thingIDNumber))return false;
+                if(state.Barrier==null && now<state.NextSearch && state.NavigatorId==navigator.thingIDNumber)return false;
             }
             // The same complete door-only access search precedes destructive fallback
             // after VIP launch or an unavoidable land extraction.
@@ -913,7 +935,12 @@ namespace RaidersHaveFamilies
                 retry.ExitDoorFailureR044=-1;
             }
             if(f==null || !f.Exit.IsValid)
-                f=Search(map,navigator,0,true,op.FortifyPrison,false,op.FortifyPrison?op:null);
+            {
+                var rejected=new HashSet<Thing>();
+                if(ExitRetriesR054.TryGetValue(op,out var retries))
+                    foreach(var pair in retries.Rejected)if(pair.Value>now)rejected.Add(pair.Key);
+                f=Search(map,navigator,0,true,op.FortifyPrison,false,op,false,rejected);
+            }
             Thing barrier=f!=null && f.Exit.IsValid?f.BarrierAt(f.Exit):null;
             if(IsOwnSealR043(op,barrier))return AssignOwnExitR043(op,map,navigator,barrier,now);
             if(!CanWork(op,map,barrier)){Set(op,null,IntVec3.Invalid,now).NavigatorId=navigator.thingIDNumber;return false;}
@@ -966,12 +993,11 @@ namespace RaidersHaveFamilies
                 if(op==null || op.Finished || !op.Deployed || op.Type!=(int)RHFOperationType.Rescue ||
                    op.Phase>3)continue;
                 bool soldier=op.Squad?.Contains(pawn)==true;
-                bool beast=op.FortifyPrison && op.NativeAnimalsS41?.Contains(pawn)==true;
-                bool freed=op.FortifyPrison && op.Freed?.Contains(pawn)==true;
+                bool beast=op.NativeAnimalsS41?.Contains(pawn)==true;
+                bool freed=op.Freed?.Contains(pawn)==true;
                 if(!soldier && !beast && !freed)continue;
                 if(other!=null)
                 {
-                    if(!op.FortifyPrison)return;
                     // Actual recent damage authorizes a bounded melee response, even
                     // when the prisoner immediately goes back to a Wander job.
                     if(soldier && !freed && NJRPrisonerDefenseR047.MayDefend(op,pawn,other))

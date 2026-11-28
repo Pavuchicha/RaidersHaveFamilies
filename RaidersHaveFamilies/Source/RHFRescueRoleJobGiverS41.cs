@@ -128,7 +128,7 @@ namespace RaidersHaveFamilies
                            (op.PodCargoStacksS41.Contains(cargo) || NJRVipDebrisR045.IsAssigned(op,pawn,cargo)) && phase3.Cell.IsValid && cargo.Position!=phase3.Cell)
                         {
                             JobDef move=DefDatabase<JobDef>.GetNamedSilentFail("NJR_MoveSealCargoR044");
-                            if(move==null)return null;
+                            if(move==null || !RHFPodSupplyS41.MoveAllowedR065(op,pawn,cargo,phase3.Cell))return null;
                             Job haul=JobMaker.MakeJob(move,cargo,phase3.Cell);
                             haul.count=cargo.stackCount;
                             return haul;
@@ -137,7 +137,7 @@ namespace RaidersHaveFamilies
                             "RHF_UnloadPodCargoS41");
                         if(unload==null || !phase3.Cell.IsValid ||
                            !RHFPodSupplyS41.HasCargo(op,pawn))return null;
-                        return JobMaker.MakeJob(unload,phase3.Cell);
+                        return RHFPodSupplyS41.UnloadJobR063(op,pawn,phase3.Cell,unload);
                     }
                     case RHFRoleS41.Engineer:
                         return RHFPodPlannerS41.WorkJob(pawn,phase3.Objective);
@@ -210,19 +210,19 @@ namespace RaidersHaveFamilies
                    (op.PodCargoStacksS41.Contains(order.Objective) || NJRVipDebrisR045.IsAssigned(op,pawn,order.Objective)))
                 {
                     JobDef move=DefDatabase<JobDef>.GetNamedSilentFail("NJR_MoveSealCargoR044");
-                    if(move!=null){Job haul=JobMaker.MakeJob(move,order.Objective,order.Cell);haul.count=order.Objective.stackCount;return haul;}
+                    if(move!=null && RHFPodSupplyS41.MoveAllowedR065(op,pawn,order.Objective,order.Cell)){Job haul=JobMaker.MakeJob(move,order.Objective,order.Cell);haul.count=order.Objective.stackCount;return haul;}
                 }
                 if(role==RHFRoleS41.PodSupply && RHFPodSupplyS41.HasCargo(op,pawn) && order.Cell.IsValid)
                 {
                     JobDef unload=DefDatabase<JobDef>.GetNamedSilentFail("RHF_UnloadPodCargoS41");
-                    if(unload!=null)return JobMaker.MakeJob(unload,order.Cell);
+                    if(unload!=null)return RHFPodSupplyS41.UnloadJobR063(op,pawn,order.Cell,unload);
                 }
             }
             if(op.FortifyPrison && (op.Phase==1 || (op.Phase==2 && op.PodLaunchCompleted)) && role==RHFRoleS41.PodSupply &&
                NJRVipDebrisR045.IsDebris(order.Objective) && order.Objective.Spawned && order.Cell.IsValid && order.Objective.Position!=order.Cell)
             {
                 JobDef move=DefDatabase<JobDef>.GetNamedSilentFail("NJR_MoveSealCargoR044");
-                if(move==null)return null;
+                if(move==null || !RHFPodSupplyS41.MoveAllowedR065(op,pawn,order.Objective,order.Cell))return null;
                 Job haul=JobMaker.MakeJob(move,order.Objective,order.Cell);haul.count=order.Objective.stackCount;return haul;
             }
             if(op.Phase==2 && role==RHFRoleS41.Engineer && (NJRRescueAccessR040.IsOwnSealR043(op,order.Objective) || NJRRescueAccessR040.IsOwnExitStructureR054(op,order.Objective)))
@@ -234,7 +234,7 @@ namespace RaidersHaveFamilies
             }
             if(NJRRescueFirebreakR034.Controls(op,pawn))
                 return NJRRescueFirebreakR034.CombatJob(op,pawn,order);
-            if(op.Freed==null || !op.Freed.Contains(pawn))
+            if((op.Freed==null || !op.Freed.Contains(pawn)) && !(pawn.carryTracker?.CarriedThing is Pawn))
             {
                 bool maneuver=(op.Phase==1 && !NJRRescueRallyR033.IsGathering(op)) ||
                     (role==RHFRoleS41.Screen && !NJRRescueRallyR033.IsGathering(op));
@@ -243,7 +243,8 @@ namespace RaidersHaveFamilies
                     pursuer.Position : order.Cell.IsValid?order.Cell:
                     order.Objective!=null?order.Objective.Position:op.ExitCell;
                 Job contact=NJRCombatContactS44.Respond(pawn,op,anchor,maneuver,
-                    op.Phase==2?15:26);
+                    op.Phase==2?15:26,op.Phase==2 &&
+                    (role==RHFRoleS41.Withdraw || role==RHFRoleS41.Escort));
                 if(contact!=null)return contact;
             }
             switch(role)

@@ -115,7 +115,7 @@ namespace RaidersHaveFamilies
             int best=int.MaxValue;
             foreach(Pawn candidate in op.Squad)
             {
-                if(candidate==engineer || candidate==refueler || (unavailable!=null && unavailable.Contains(candidate)) || NJREarlyWingR053.IsAssault(op,candidate) || !RHFRescuePlannerS41.ActiveForRoleS41(candidate,map) ||
+                if(candidate==engineer || candidate==refueler || ((op.Phase==1 || op.Phase==3) && RHFOperationController.BusyProjectR055(candidate)) || (unavailable!=null && unavailable.Contains(candidate)) || NJREarlyWingR053.IsAssault(op,candidate) || !RHFRescuePlannerS41.ActiveForRoleS41(candidate,map) ||
                    candidate.Faction!=op.PodCargoOwnerFactionS311 || candidate.InMentalState || candidate.carryTracker==null ||
                    candidate.carryTracker.CarriedThing!=null || (op.Phase==3 && RHFPodSupplyS41.HasCargo(op,candidate)) ||
                    RHFCombatPlannerV125.IsCombatEmergencyJob(candidate) || candidate.WorkTypeIsDisabled(WorkTypeDefOf.Hauling) ||
@@ -125,7 +125,7 @@ namespace RaidersHaveFamilies
                 {
                     IntVec3 c=chunk.Position+new IntVec3(dx,0,dz);
                     if(dx*dx+dz*dz<4 || (forbidden!=null && forbidden.Contains(c)) || (pocket!=null && !pocket.Contains(c)) ||
-                       !SafeDrop(op,map,c,candidate) || !candidate.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
+                       !RHFPodSupplyS41.MoveAllowedR065(op,candidate,chunk,c) || !SafeDrop(op,map,c,candidate) || !candidate.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
                     int score=(candidate.Position-chunk.Position).LengthHorizontalSquared+dx*dx+dz*dz+
                         (candidate.skills?.GetSkill(SkillDefOf.Construction)?.Level??0)*40+
                         (op.PodCell.IsValid && op.PodCell.Roofed(map) && !c.Roofed(map)?10000:0);
@@ -178,7 +178,7 @@ namespace RaidersHaveFamilies
                     {
                         IntVec3 cell=chunk.Position+new IntVec3(dx,0,dz);
                         if(dx*dx+dz*dz<9 || (cell-vip.Position).LengthHorizontalSquared<16 ||
-                           !SafeDrop(op,map,cell,candidate) ||
+                           !RHFPodSupplyS41.MoveAllowedR065(op,candidate,chunk,cell) || !SafeDrop(op,map,cell,candidate) ||
                            !candidate.CanReach(cell,PathEndMode.OnCell,Danger.Deadly))continue;
                         int free=0;
                         for(int i=0;i<4;i++)

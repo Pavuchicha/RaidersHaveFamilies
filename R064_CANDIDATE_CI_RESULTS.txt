@@ -1,0 +1,505 @@
+tests/validate.py: 0
+PASS: mod metadata, XML, RimWorld 1.7, Harmony 3, source interfaces, CI contracts.
+
+
+tests/performance_contract.py: 0
+PASS: bounded scheduled operations, no global tick Harmony hooks, bounded world pawn and batch generation.
+
+
+tests/operations_contract.py: 0
+PASS: rescuer/diversion wings, coalition sponsorship, all rescue phases, metadata.
+
+
+tests/debug_actions_031.py: 0
+PASS: immediate test raids, rescue/diversion roles, multi-sponsor coalition, hostage rank toolmap.
+
+
+tests/wce_manifest.py: 0
+PASS: 60 WCE2 recipe defs mapped; 20 non-abusive/reversal recipes excluded; optional guarded surgical hooks.
+
+
+tests/rhf_040_contracts.py: 0
+PASS: 0.4.0 rank UI (3 surfaces), provenanced family edits, load/save, bounded event generation, debug tools
+
+
+tests/rhf_050_diplomacy.py: 0
+PASS: 0.5 source contracts (vanilla radio, dialogue, evidence, reputation, pod reward, debug ranks).
+
+
+tests/precept_notes_032.py: 0
+RHF v0.3.2 precept tooltip contract: PASS
+
+
+tests/csharp_lexical_050.py: 0
+PASS: C# structural delimiters in all source files. Does not compile/check API.
+
+
+tests/rhf_060_coalitions.py: 0
+PASS: 0.6 immediate spawn, 1..4 sponsors, hire, 5 strike parties max, save/load, all prior UI files.
+
+
+tests/rhf_061_compile_contract.py: 0
+PASS: RimWorld 1.7 StatWorker v0.6.1 compatibility guard
+
+
+tests/rhf_070_regressions.py: 0
+PASS: rank, family, medical, WCE2, single raid notification, and updated dialogs
+
+
+tests/rhf_080_mercy_and_drops.py: 0
+PASS: 0.8 mercy/charity, sale vs ransom, physical ransom pods, prison-side rescue drop, diagnostics.
+
+
+tests/rhf_090_tactical.py: 0
+PASS: RHF v0.9 role records, bounded tactical controller, physical equipment, downed evacuation and CI packaging.
+
+
+tests/rhf_091_guest_api.py: 0
+PASS: WCE2 mutilation evidence uses compatible guarded interaction API, not removed guest field
+
+
+tests/rhf_092_psychological_cruelty.py: 0
+PASS: disclosure, mood, and rank-dependent remote-family dialog
+
+
+tests/rhf_100_death_and_reprisals.py: 0
+PASS: dead hostage dialogue, exclusive resolution, cannibal proof, and remote family communication
+
+
+tests/rhf_101_native_precept_mood.py: 0
+PASS: RHF precept components are native Mood entries backed by real one-off memories
+
+
+tests/rhf_110_family_escort_dialogue.py: 0
+PASS: v0.11 family persistence/load backfill, escort extraction, medical, rank, ideology and dialogue contracts.
+
+
+tests/rhf_120_conversion_campaigns.py: 0
+PASS: actual conversion/recruitment hooks, mood reporting, slave drop, real pod cargo, phased mission orders and debug diagnostics
+PASS: full 82-item requirements audit and tactical-doctrine design preserved
+PASS: dual-objective VIP retribution includes active settlement destruction
+
+
+tests/rhf_121_coherent_ops.py: 0
+PASS: v0.12.1 mission persistence retained; v0.12.6 CI packaging contract
+
+
+tests/rhf_123_rescue_control.py: 0
+PASS: v0.12.3 mission ownership, bounded rescue pursuit, safe exit & diagnostics structural contract
+
+
+tests/rhf_124_rescue_command.py: 0
+PASS: v0.12.4 persistent Lord, group extraction, safe escort, job stability, bounded access scans & CI packaging
+
+
+tests/rhf_125_combat_planner.py: 0
+PASS: v0.12.5 bounded threat assessment, live covering fire, deliberate route/breach, anti-furniture and coordinated exit
+
+
+tests/rhf_126_smart_routes_and_cover.py: 0
+PASS: v0.12.6 bounded weighted wall/door route and persistent ranged cover contracts
+
+
+tests/rhf_127_faction_and_strength.py: 0
+PASS: modded faction PawnKind, random dev selection / explicit pinning, VIP rank, industrial mercenaries, universal actual-HP path cost
+
+
+tests/rhf_128_route_control.py: 0
+PASS: control integration, no nearest-wall fallback, 3-door corridor, avoid turret killfield, universal HP behavior
+
+
+tests/rhf_129_firebreak.py: 0
+PASS R024 fire/structural path model and source contracts (NOT gameplay)
+
+
+tests/rhf_130_mission_integrity.py: 0
+PASS: mission letters, vanilla VIP buildings, paid supplies, safe drops, mission friendlies, group exit safeguards, CI metadata
+
+
+tests/rhf_131_vip_job_recovery.py: 0
+PASS: VIP mission authority, prevented ExitMap job storm, auto-recovery, construction visibility, WCE2 positional hooks, CI label
+
+
+tests/rhf_132_mission_authority.py: 0
+PASS: one direct rescue controller, real progress, no arbitrary structural targets, explicit diversion, diagnostic
+
+
+tests/rhf_133_arrival_and_lord.py: 0
+PASS: one RHF native arrival letter, no scheduled duplicate, direct mission Lord, bounded newly-spawned attribution
+
+
+tests/rhf_134_owner_integrity.py: 0
+PASS: stripped-comment single Lord owner guards, multiline Harmony detection, negative mutations, rebind ordering
+
+
+tests/rhf_135_s1_rescue_contracts.py: 0
+PASS: case-keyed target finding, single infiltrate, physically carried authorized exit, single scheduled letter; four negative mutations
+
+
+tests/rhf_136_tactical_playtest_contracts.py: 0
+PASS: long bounded movement, cautious 3-lane formation, CE suppression isolation, hostage-safe mission targets, recovered drop pawns, finite turret stalemate; 5 negative mutations
+
+
+tests/rhf_137_harmony_hotfix_contracts.py: 0
+PASS: optional exit hook isolation, patch-per-class, defensive turret/animal/mech engagement, CE prone guard, safe lanes, cumulative drop capture, six negative mutations
+
+
+tests/rhf_138_air_only_pod_gate.py: 0
+PASS: land pods forbidden, air-rescue-only field kits, industrial field-pod debug 04, successful air crew required to build; 4 negative mutations
+
+
+tests/rhf_139_assembly_breach_fortify.py: 0
+PASS: 4 mission contracts, 4 negative mutations; not a game test
+
+
+tests/rhf_140_s221_engineer_door_contact.py: 0
+PASS: 3 S2.2.1 control contracts + 5 negative mutations; NOT C# / RimWorld test
+
+
+tests/rhf_144_s311_vip_native.py: 0
+PASS: S3.1.1 static native-work, cargo, faction, rollback and guard contracts; 10 mutations. NOT gameplay.
+
+
+tests/rhf_151_s41_rescue_single_writer.py: 0
+PASS: S4.1-A/B rescue single-writer, board persistence, release/exit guard, 7 negative mutations; NOT a gameplay test
+
+
+tests/rhf_152_s41_agent_review_fixes.py: 0
+PASS: S4.1 A/C seven audit defects, 10 mutation guards (STATIC ONLY)
+
+
+tests/rhf_153_s41_agent3_combat_and_escort.py: 0
+PASS: S4.1-A/D static checks; 14 negative mutations; no gameplay claim
+
+
+tests/rhf_154_s41_phase3_native_roles.py: 0
+PASS S4.1-A/E phase3 native roles: 14 negative mutants; STATIC ONLY
+
+
+tests/rhf_155_s41_airflight.py: 0
+PASS S4.1-A/F airlift: 24 negative contract mutations; STATIC ONLY
+
+
+tests/rhf_156_s41_offense_single_writer.py: 0
+PASS: S4.1-A/G offense tactical state, native siege/animal preservation, role jobs, save/load; 14 negative mutations
+NOT CHECKED: C# compilation, CE runtime, tactical quality or full 18-scenario behavior
+
+
+tests/rhf_157_s41_native_lords.py: 0
+PASS: S4.1-A/H native-siege / animal Lord partition, save/load, reserve support, 9 negative mutations
+NOT CHECKED: C# 1.7 compilation or gameplay with siege/CE/animals
+
+
+tests/rhf_158_s41_beast_incident_and_flank.py: 0
+PASS: incident-specific native beasts, isolated Lords, visible threat, reachable flank, friendly-fire scope; 7 negative mutations
+NOT CHECKED: RimWorld runtime / Beast Lord pathing / CE / 1.7 C# compilation
+
+
+tests/rhf_159_s41_native_lord_identity.py: 0
+PASS S4.1-A/J: per-Lord state persistence, same-faction isolation,
+nearest active siege/beast support, stale/wrong-stage rejection, 10 mutation contracts
+NOT TESTED: RimWorld C# compilation / real Lord refs after SaveLoad / CE TPS
+
+
+tests/rhf_160_s41_multivip_downed_single_writer.py: 0
+PASS S4.1-A/K: strict one-to-one escort, downed ThinkTree carrier,
+safe alternative when no free carrier, escort-first exit and count guard; 17 contract mutations
+NOT CHECKED: C# compile, RimWorld 1.7 jobs, engine ExitMap, Combat Extended
+
+
+tests/rhf_161_s41_air_vip_lifetime_and_exit_recovery.py: 0
+PASS S4.1-A/L: world-pawn lifetime, boarding jobs, reachable mobile extraction anchor,
+10 static negative mutants; C# compiler/game not tested
+
+
+tests/rhf_162_s41_fuel_reachable_destination.py: 0
+PASS AP: reachable direct and remote relay, no premature VIP success (STATIC ONLY)
+
+
+tests/rhf_163_s41_offense_missing_breacher.py: 0
+PASS S4.1-A/N: no-sapper structural assault has no null dereference, guarded support, eight policy cases (STATIC ONLY)
+
+
+tests/rhf_164_s41_field_breach_pod_entry.py: 0
+PASS: no kit/explosion, physical vanilla axes, incident-specific safe entry, native engineer job rotation, 15 negative mutations; STATIC ONLY
+
+
+tests/rhf_165_s41_inventory_pod_enemy_faction.py: 0
+PASS: physical cargo in pawn inventories, owner-bound construction, native launch check, 12 negative mutations (STATIC ONLY)
+
+
+tests/rhf_166_s41_spawn_and_barricade.py: 0
+PASS AP: verified ground rescue entry and physical enemy-owned barricades (STATIC ONLY)
+
+
+tests/rhf_167_s41_prepared_relay.py: 0
+PASS AP: physical flight to first tile, real serialized world VIP, prepared relay routing and briefing; STATIC ONLY
+
+
+tests/njr_200_integrity_audit.py: 0
+PASS NJR: 66 C# sources, 14 XML, 30 unique defNames, 14 keyed strings/localization, 18 raid scenarios, 120 CI static checks and save-compatibility invariants (STATIC ONLY).
+
+
+tests/njr_202_field_ops_regressions.py: 0
+PASS NJR v0.16.0-beta1: 8 integrated subsystems / 30 static anchors and negative mutations; NOT game runtime
+
+
+tests/njr_203_p0_rescue_entry_pod_site.py: 0
+PASS NJR S4.1 P0: safe entry, active rally, non-destructive pod, stable guards and real corridor checks (STATIC ONLY).
+
+
+tests/njr_204_real_playtest_failures.py: 0
+PASS NJR 204: physical edge, turret/doors, convoy, door-adjacent walls, named install folder (STATIC)
+
+
+tests/njr_206_world_kin_reuse.py: 0
+PASS V15 bounded existing world-pawn reuse contracts (STATIC)
+
+
+tests/njr_207_group_ransom_contract.py: 0
+PASS V15/V16 grouped ransom physical exit gate and delivery idempotency (STATIC)
+
+
+tests/njr_208_conversion_privacy.py: 0
+PASS V15 explicit-conversion-disclosure intelligence contract (STATIC)
+
+
+tests/njr_209_group_selection_dispatch.py: 0
+PASS R002 selectable group contracts and guarded delivery request (STATIC ONLY)
+
+
+tests/njr_210_offense_tactics.py: 0
+PASS NJR 210: observed turrets, risk-aware breaching, safe positions, private hunt sightings, native Lords, 18 labels (STATIC + independent model)
+NOT VERIFIED: actual C# runtime, CE pathfinding, tactical wins or game-save compatibility
+
+
+tests/njr_211_tech_budget_route_office_passive.py: 0
+PASS NJR R004: technology restrictions, budgeted beasts and specialized kits, weighted route semantics, faction offices, event cleanup and Scribe contracts (STATIC ONLY).
+
+
+tests/njr_212_random_debug_factions_and_audit.py: 0
+PASS NJR R005: true random dev factions, anti-repeat, explicit pinned override, modded pawnGroupMakers and unchanged save identity (STATIC/MODEL).
+
+
+tests/njr_213_global_forensic_regressions.py: 0
+PASS R006 global source forensic checks: 18 scenarios, XML+save IDs, group-ransom persistence, diplomacy-toggle isolation, no free raid points, tech limits and low-TPS cadence (STATIC/MODEL ONLY)
+
+
+tests/njr_214_compatibility_and_passive_cache.py: 0
+PASS R007 compatibility and passive audit: transient event index, no leaking released pawns, hash arrivals, native outfit protection, actual-value billing, mod faction animal cache (STATIC + MODEL ONLY)
+
+
+tests/njr_216_unbounded_combat_doctrine.py: 0
+PASS R019: full squad semantics retained, bounded expensive search; STATIC ONLY
+
+
+tests/njr_217_contact_pursuit_recovery.py: 0
+PASS R011: source contracts, classification model; NOT game/compile proof
+
+
+tests/njr_218_combat_combinations.py: 0
+PASS R012: source contracts, independent safe-first/risk-fallback, pursuit, engineer and blast models
+NOT VERIFIED: actual C# build, RimWorld pathing/Lords, Combat Extended ammo or gameplay
+
+
+tests/njr_219_community_ai_manual_review.py: 0
+PASS R013 source review contracts and independent pursuit/door models; NOT GAME PASS
+
+
+tests/njr_220_mission_intelligence_r014.py: 0
+PASS R014 mission sight memory, faction isolation, replan guards, and nonviolent operators (SOURCE ONLY)
+
+
+tests/njr_221_route_execution_r015.py: 0
+PASS R015 source contracts and separate safe-route model; DLL/JobDriver still unverified
+
+
+tests/njr_222_ground_rescue_actual_arrival_r016.py: 0
+PASS R016: scoped vanilla entry validation, individual no-cave/no-water spawn, objective-near approach (STATIC ONLY)
+
+
+tests/njr_223_force_strength_coordinated_breach_r017.py: 0
+PASS R017 source contracts, squad budget arithmetic, coordinated door-first breach model; game runtime UNVERIFIED
+
+
+tests/njr_224_r019_ai_regression_gate.py: 0
+PASS R019 source gate and deterministic policy oracles; NOT a live-game pass
+
+
+tests/njr_225_r020_command_stability.py: 0
+PASS R021 leaderless route sources, CPU-budget no-demolition, native demolition abort (STATIC+ORACLE)
+
+
+tests/njr_226_r021_leaderless_multisource.py: 0
+PASS R021 source contracts and multi-source door-before-wall model (not in-game)
+
+
+tests/njr_227_r023_rescue_priority_spawn_authority.py: 0
+PASS R023: contact / demolition permission / native path priority / varied safe entry (STATIC + MODELS; no runtime)
+
+
+tests/njr_228_r024_old_beta2_weighted_rescue.py: 0
+PASS R024: one wall + door beats three walls; turret-covered attack proceeds; generators are impassable, unrelated turret targets are suppressed. Source+graph test; not game runtime.
+
+
+tests/njr_229_r025_end_to_end_rescue_regressions.py: 0
+PASS R025: doors over walls, all-turret route, no generators; contact, escort, demolition, spawn and threat priority contracts. NOT gameplay.
+
+
+tests/njr_230_r026_real_rescue_anti_stall.py: 0
+PASS R026: actionable breach, native-access override, alternate route, dispersed debug entry, on-map diagnostics (not gameplay)
+
+
+tests/njr_231_r028_log_repro.py: 0
+PASS R028: 40 reverse-vs-forward oracle grids, 250x250 synthetic case, resumable search, unique prisoner ownership and Goto job guard. NOT gameplay.
+
+
+tests/njr_232_r029_single_rescue_extraction.py: 0
+PASS R029 single-operation extraction policy/source contracts; not runtime.
+
+
+tests/njr_233_r030_diagnostic_recorder.py: 0
+PASS R030: isolated recorder contracts + real multi-segment ZIP reader fixture. C# / RimWorld NOT tested.
+
+
+tests/njr_234_r031_runtime_trace.py: 0
+PASS R031: three actual log extracts, watchdog replay and job/route source constraints; NOT gameplay.
+
+
+tests/njr_235_r032_formation_and_breach.py: 0
+PASS R032: 3 recorded traces; distinct-cell, equipment priority, same-barrier and narrow-slot model. NOT gameplay.
+
+
+tests/njr_236_r033_rally_and_laggards.py: 0
+PASS R033: three real R032 trace extracts, recovery/diagonal/rally/quiet-note contracts and policy models; NOT gameplay.
+
+
+tests/njr_237_r034_firebreak.py: 0
+PASS R034: 13 observed cover/retry sequences; normal exit, rally, CE recovery and window-trace contracts. No game execution.
+
+
+tests/njr_238_r035_firewing.py: 1
+Traceback (most recent call last):
+  File "/tmp/njr064/PROJECT/tests/njr_238_r035_firewing.py", line 15, in <module>
+    assert 'if(humans>=minimum && (!requiresEngineer || hasEngineer))\n            {BalanceGroundRescue(op,party,pawns);PreparePodRosterR041(op,party,pawns);return;}' in force
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+
+tests/njr_239_r037_rally_deadlock.py: 0
+PASS R037: R036 trace (actual roster/stall/20 incoming casts/console), recorded terrain approach, synthetic hazard and timeout policy, source contracts. Not C# or RimWorld/CE execution.
+
+
+tests/njr_240_r038_reversible_suppression.py: 0
+PASS R038: real 6338-event trace, 8 distinct raider cast starts, 7 cover entries, nine frozen snapshots; reversible recovery and bounded retry policy model. No C#/CE execution.
+
+
+tests/njr_241_r039_local_engagement.py: 0
+PASS R039: 8986 recorded events, 5/6 rally, 3 recovered, 5 idle, 7 late hits; local coordinated movement and fire policy model. No game execution.
+
+
+tests/njr_242_r040_vip_access_trace.py: 0
+Recorded-map model: ingress 616 [(119, 150), (118, 150), (117, 150), (116, 150), (115, 150), (114, 150), (114, 151), (114, 152), (115, 152), (116, 152), (117, 152)] exit 2452 nodes 25907 doors [(124, 149), (127, 145)]
+PASS R040: shared structural costs, scoped handoff, access routes and parallel native work source contracts; no runtime proof.
+
+
+tests/njr_243_r041_vip_parallel_trace.py: 0
+Recorded geometry: door route 566 [(116, 150), (115, 150), (114, 150), (114, 151), (114, 152), (115, 152)]
+PASS R041: recorded sequence and geometry; parallel jobs, specialists, protected access and actual footprints (STATIC ONLY)
+
+
+tests/njr_244_r042_vip_recovery.py: 0
+R042 recorded geometry: door-only path cost 656 [(122, 150), (121, 150), (120, 150), (119, 150), (118, 150), (117, 150), (116, 150), (115, 150), (114, 150), (114, 151), (114, 152), (115, 152), (116, 152), (117, 152), (118, 152)]
+PASS R042 evidence/model and source contracts, NOT runtime
+
+
+tests/njr_245_r043_sealed_vip.py: 0
+PASS R043 recorded map: door-only geometry cost 616 roofed geometric candidate count 34 (not a runtime or CE test)
+
+
+tests/njr_246_r044_vip_door_and_seal.py: 0
+PASS R044 geometry: entry 606 [(121, 150), (120, 150), (119, 150), (118, 150), (117, 150), (116, 150), (115, 150), (114, 150), (114, 151), (114, 152)] exit 2402 doors [(124, 149), (127, 145)] cargo to relocate [(118, 152), (118, 153), (119, 152), (120, 154), (121, 154)] candidate cells 25
+
+
+tests/njr_247_r045_vip_debris.py: 0
+PASS R045 trace, traversal/placement split, bounded physical debris and VIP combat gate
+
+
+tests/njr_248_r046_seal_debris.py: 0
+PASS R046: stage 1-4 physical seal clearance, protected roles, footprint recovery (source/model only)
+
+
+tests/njr_249_r047_vip_postlaunch.py: 0
+PASS R047: real trace, prospective seal + physical staging, bounded defence and post-launch recovery (source/model)
+R046 recorded geometry: proposed wall can separate old VIP position from boarding side; move VIP first (ignores live debris, native reservations, CE).
+
+
+tests/njr_250_r048_vip_entry_seals.py: 0
+PASS R048: actual R047 geometry rejects both old seal cells, blocks exterior door at 124,150; native jobs still require playtest.
+
+
+tests/njr_251_r049_vip_seal_geometry.py: 0
+PASS R049: fresh R048 geometry, full launcher footprint (both origins), actual exterior gate at 124,149 blocked by 124,150; no useless R047 cells; native safety remains untested.
+
+
+tests/njr_252_r050_roofless_seal_and_assist.py: 0
+PASS R050: actual R049 roofless boarding tile and meaningful seal, first damage order, bounded shared melee response contracts.
+
+
+tests/njr_253_r051_parallel_fortify_assist_exit.py: 0
+PASS R051: recorded failure facts, internal gate model and source contracts
+
+
+tests/njr_254_r052_early_seal_budget.py: 0
+PASS R052: recorded timing, rank-before-filter regression, synthetic budget/material model and source contracts
+
+
+tests/njr_255_r053_engineering_and_exit.py: 0
+PASS R053: actual trapped 3-cell pocket reconnected by moving the recorded chunk; dynamic split and physical recovery source contracts
+
+
+tests/njr_256_r054_parallel_and_postlaunch.py: 0
+PASS R054: recorded one-cell trap, owned launcher reconnection geometry, parallel job and verified edge contracts
+
+
+tests/njr_257_r055_engineering_dispatch.py: 0
+PASS R055: recorded delayed cargo, actual job names, five exits, combined-cut model, parallel wall source contracts
+
+
+tests/njr_258_r056_exit_contact.py: 0
+PASS R056: recorded 159 deadlock plans, geometric next-door corridor, exit combat/physical access source contracts; no engine execution
+
+
+tests/njr_259_r057_sapper_and_deferred_seal.py: 0
+PASS R057: recorded gunner breach, delayed second wall, all five exits; sapper priority and deferred clearance source contracts
+
+
+tests/njr_260_r058_engineering_logistics.py: 0
+PASS R058: 586 repeated cargo moves, delayed launcher and wall; no-op, staging, boarding cancellation source contracts
+
+
+tests/njr_261_r059_wealth_budget.py: 0
+PASS R059: recorded equal budget, strict allocation, affordable roster and engineering supplies; native runtime UNVERIFIED
+
+
+tests/njr_262_r060_faction_budget.py: 0
+PASS R060: one budget per faction, independent hired wings, same-faction split, live captives, protected roster, actual kit payer; native execution UNVERIFIED
+
+
+tests/njr_263_r061_fresh_wealth_and_kit_priority.py: 0
+PASS R061: logged equal vanilla baseline, fresh wealth before allocation, mandatory kit before gear, explicit rejected test, native arrival costs; game execution UNVERIFIED
+
+
+tests/njr_264_r063_cargo_contract.py: 0
+PASS R063 source contracts and abstract retry model; recorded R062 no-op storm: 59078 events. C# / game NOT run.
+
+
+tests/njr_265_r064_roster_seal_scaling.py: 0
+PASS R064: recorded residual example, synthetic paid roster and wall scaling [3, 4, 7, 21, 48, 102, 444] ; C#/game UNVERIFIED
+
+
+RERUN AFTER TEST CONTRACT UPDATE (no C# change):
+tests/njr_238_r035_firewing.py: 0
+PASS R035: real roster, suppression and premature retry trace; source policy checks; no runtime proof
+
+Final aggregate: 120/120 workflow Python commands successful; 119 initial, 1 rerun.

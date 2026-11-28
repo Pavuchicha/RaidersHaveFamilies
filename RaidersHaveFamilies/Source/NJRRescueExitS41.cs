@@ -121,7 +121,7 @@ namespace RaidersHaveFamilies
                     else if(block!=null &&
                         block.def?.passability==Traversability.Impassable)
                         continue;
-                    else if(!nextPos.Standable(map))continue;
+                    else if(!nextPos.Walkable(map))continue;
                     int next=nz*width+nx;
                     if(costs[cell]>int.MaxValue-step ||
                        costs[cell]+step>=costs[next])continue;
@@ -217,8 +217,13 @@ namespace RaidersHaveFamilies
             return safe.IsValid ? safe : FindEdge(map,op,navigator,Danger.Deadly);
         }
 
+        internal static IntVec3 ChooseAlternateR065(Map map,RHFOperation op,Pawn navigator,IntVec3 excluded)
+        {
+            IntVec3 safe=FindEdge(map,op,navigator,Danger.Some,excluded);
+            return safe.IsValid?safe:FindEdge(map,op,navigator,Danger.Deadly,excluded);
+        }
         private static IntVec3 FindEdge(Map map,RHFOperation op,Pawn navigator,
-            Danger allowedDanger)
+            Danger allowedDanger,IntVec3? excluded=null)
         {
             if(map==null || navigator==null)return IntVec3.Invalid;
             IntVec3 best=IntVec3.Invalid;
@@ -226,13 +231,13 @@ namespace RaidersHaveFamilies
             for(int side=0;side<4;side++)
             {
                 int span=side<2?map.Size.z:map.Size.x;
-                for(int offset=3;offset<span-3;offset++)
+                for(int offset=0;offset<span;offset++)
                 {
                     IntVec3 c=side==0?new IntVec3(0,0,offset):
                         side==1?new IntVec3(map.Size.x-1,0,offset):
                         side==2?new IntVec3(offset,0,0):
                                 new IntVec3(offset,0,map.Size.z-1);
-                    if(!Eligible(map,op,navigator,c,allowedDanger))continue;
+                    if((excluded.HasValue && (c-excluded.Value).LengthHorizontalSquared<36) || !Eligible(map,op,navigator,c,allowedDanger))continue;
                     int danger=0;
                     // Score the *approach*, not only the map-edge endpoint.
                     // Every cell of the projected approach corridor is checked at phase transition.

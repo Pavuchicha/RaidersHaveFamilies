@@ -9,7 +9,7 @@ assert 'Searches.TryGetValue(holder,out search)' in r and 'Searches.Add(holder,s
 assert 'while(heap.Count>0 && expanded<MaxRouteExpansionsR024)' in r
 assert 'plan.SearchPending=heap.Count>0;' in r and '!prior.SearchPending' in r
 assert 'if(!plan.SearchPending)Searches.Remove(holder);' in r
-assert 'search.Roots.Contains(cell)' in r and 'step+=hazard[at]' in r
+assert 'liveRoots.Contains(cell)' in r and 'step+=hazard[at]' in r
 assert 'if(cell==search.Goal)break;' in r and 'plan.From=reverse[0]' in r
 assert 'R028 route invalidated by changed terrain; retry' in r
 assert 'if(owner!=op)return;' in c and 'if(captive.GetLord()!=null)return;' in c

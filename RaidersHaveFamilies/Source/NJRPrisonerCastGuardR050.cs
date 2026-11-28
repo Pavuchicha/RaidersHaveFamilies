@@ -27,7 +27,7 @@ namespace RaidersHaveFamilies
             Pawn pawn=CasterProperty?.GetValue(__instance) as Pawn;
             if(pawn?.Spawned!=true || !(pawn.GetLord()?.LordJob is RHFRescueLordJobV124))return true;
             RHFOperation op=RHFRescuePlannerS41.MissionFor(pawn.Map,pawn);
-            if(op?.FortifyPrison!=true || op.Phase>3)return true;
+            if(op==null || op.Phase>3)return true;
             // Restrict response to melee only. No shot through a captive or
             // unprovoked automatic melee attack from a movement/hold job.
             if(__instance.verbProps?.IsMeleeAttack==true &&

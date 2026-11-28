@@ -38,7 +38,7 @@ def holds_hostages(s,x,c):
         assert token in s
     assert 'RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,enemy)' in c
     assert 'RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,defender)' in s
-    assert 'map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)' in s
+    assert 'NJRContactIndexR067.For(map)' in s and 'map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)' in (S/'NJRContactIndexR067.cs').read_text()
     assert 'RHFCombatPlannerV125.IsTurret(turret)' in s
 
 def holds_drop(o):

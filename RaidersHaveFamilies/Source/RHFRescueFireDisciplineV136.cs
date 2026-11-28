@@ -27,7 +27,7 @@ namespace RaidersHaveFamilies
             return null;
         }
 
-        private static bool IsProtected(RHFOperation op,Pawn pawn)
+        internal static bool IsProtected(RHFOperation op,Pawn pawn)
         {
             return pawn!=null && op!=null &&
                 ((op.Squad!=null && op.Squad.Contains(pawn)) ||
@@ -143,6 +143,19 @@ namespace RaidersHaveFamilies
                RHFRescueRoleJobGiverS41.HasActivePodGuard(op,pawn))return null;
             // The coordinated firebreak is the sole issuer for its members.
             if(NJRRescueFirebreakR034.Controls(op,pawn))return null;
+            // This node runs BEFORE the role giver. Critical workers and
+            // withdrawing fighters must use the role's narrower contact policy,
+            // otherwise generic in-range fire silently overrides that policy.
+            RHFOrderS41 order=op.BoardS41?.For(pawn,false);
+            if(pawn.carryTracker?.CarriedThing is Pawn)return null;
+            if(order!=null)
+            {
+                RHFRoleS41 role=(RHFRoleS41)order.Role;
+                if(role==RHFRoleS41.Engineer || role==RHFRoleS41.PodSupply ||
+                   role==RHFRoleS41.Breach || role==RHFRoleS41.Withdraw ||
+                   role==RHFRoleS41.BoardPod || role==RHFRoleS41.PodAssembly ||
+                   role==RHFRoleS41.FollowEscort || (op.Phase==2 && role==RHFRoleS41.Escort))return null;
+            }
             Map map=pawn.Map;
             float range=RHFCombatPlannerV125.WeaponRange(pawn);
             float safeRange=range>0f?range:2f;
@@ -151,10 +164,11 @@ namespace RaidersHaveFamilies
             float best=float.MaxValue;
             // All player-owned defenders: colonists, Biotech mechanoids,
             // trained combat animals. Never fire at RHF-protected captives.
-            foreach(Pawn defender in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            var candidates=NJRContactIndexR067.For(map);
+            foreach(Pawn defender in candidates.Pawns)
             {
                 if(defender==null || !defender.Spawned || defender.Dead ||
-                   defender.Downed || defender==pawn || defender.Map!=map)continue;
+                   defender.Downed || defender.Faction!=Faction.OfPlayer || defender==pawn || defender.Map!=map)continue;
                 float dist=(defender.Position-pawn.Position).LengthHorizontalSquared;
                 if(dist>limit || dist>=best ||
                    !GenSight.LineOfSight(pawn.Position,defender.Position,map) ||
@@ -163,9 +177,9 @@ namespace RaidersHaveFamilies
             }
             // Turrets are lethal defensive combatants, not ordinary structures.
             // Do not turn this into a generic attack on colony buildings.
-            foreach(Building turret in map.listerBuildings.allBuildingsColonist)
+            foreach(Building turret in candidates.Turrets)
             {
-                if(!RHFCombatPlannerV125.IsTurret(turret))continue;
+                if(!RHFCombatPlannerV125.IsTurret(turret) || turret.Map!=map)continue;
                 float dist=(turret.Position-pawn.Position).LengthHorizontalSquared;
                 if(dist>limit || dist>=best ||
                    !GenSight.LineOfSight(pawn.Position,turret.Position,map) ||

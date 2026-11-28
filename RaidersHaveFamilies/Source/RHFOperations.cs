@@ -870,7 +870,7 @@ namespace RaidersHaveFamilies
                         // Reserve a viable human core; if supplies cannot be paid
                         // from this actual wing budget, use ground extraction.
                         float core=NJRForceStrengthR017.HumanCoreFloor(party);
-                        bool sealFunded=!op.FortifyPrison || NJRSealBudgetR052.Plan(op,party.Points,
+                        bool sealFunded=!op.FortifyPrison || NJRSealBudgetR052.Plan(op,party,cost,
                             Math.Max(0f,effectivePoints-cost-core));
                         cost+=op.SealCostR052;
                         float required=cost+core;
@@ -903,7 +903,7 @@ namespace RaidersHaveFamilies
                     // Buy optional medicine, weapons and animals after the complete
                     // field kit. Never subtract those points twice or consume the core.
                     party.SupplyBudget = RHFMod.Settings?.RoleEquipment == true ?
-                        Mathf.Min(300f, Mathf.Max(0f, party.Points * 0.12f)) : 0f;
+                        Mathf.Min(300f, Mathf.Max(0f, (party.Points-party.PodCostR060) * 0.12f)) : 0f;
                     party.SupplyBudget=Mathf.Min(party.SupplyBudget,Mathf.Max(0f,party.Points-rosterFloor-party.PodCostR060));
                     NJRForceCompositionS42.Reserve(op,party);
                     effectivePoints = party.Points - party.SupplyBudget - party.AnimalBudgetS42 -

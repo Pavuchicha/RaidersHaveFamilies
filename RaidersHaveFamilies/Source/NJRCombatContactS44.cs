@@ -37,7 +37,7 @@ namespace RaidersHaveFamilies
         }
 
         internal static Thing VisibleContact(Pawn soldier,RHFOperation op,
-            IntVec3 objective,int radius)
+            IntVec3 objective,int radius,bool withdrawing=false,bool preferActionable=false)
         {
             Map map=soldier?.Map;
             if(map==null || op==null)return null;
@@ -46,9 +46,10 @@ namespace RaidersHaveFamilies
             int maxSq=maxRadius*maxRadius;
             Thing best=null;
             int bestScore=int.MaxValue;
-            foreach(Pawn enemy in map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer))
+            var candidates=NJRContactIndexR067.For(map);
+            foreach(Pawn enemy in candidates.Pawns)
             {
-                if(!Active(enemy,map) || Protected(op,enemy) || enemy==soldier)continue;
+                if(!Active(enemy,map) || enemy.Faction!=Faction.OfPlayer || Protected(op,enemy) || enemy==soldier)continue;
                 int distance=(soldier.Position-enemy.Position).LengthHorizontalSquared;
                 if(distance>maxSq ||
                    !GenSight.LineOfSight(soldier.Position,enemy.Position,map))continue;
@@ -60,14 +61,16 @@ namespace RaidersHaveFamilies
                 Job enemyJob=enemy.jobs?.curJob;
                 bool targetingUs=enemyJob!=null &&
                     enemyJob.targetA.Thing==soldier;
+                if(withdrawing && !onCourse && !targetingUs && distance>16)continue;
                 if(!onCourse && !targetingUs && distance>144 &&
                    distance>range*range)continue;
-                int score=distance-(onCourse?120:0)-250;
+                int score=distance-(onCourse?120:0)-250-(targetingUs?300:0);
+                if(preferActionable && CanFireNow(soldier,op,enemy,range,distance))score-=maxSq+1000;
                 if(score<bestScore){best=enemy;bestScore=score;}
             }
-            foreach(Building gun in map.listerBuildings.allBuildingsColonist)
+            foreach(Building gun in candidates.Turrets)
             {
-                if(!RHFCombatPlannerV125.IsTurret(gun))continue;
+                if(!RHFCombatPlannerV125.IsTurret(gun) || gun.Map!=map)continue;
                 int distance=(soldier.Position-gun.Position).LengthHorizontalSquared;
                 if(distance>maxSq ||
                    !GenSight.LineOfSight(soldier.Position,gun.Position,map))continue;
@@ -75,11 +78,19 @@ namespace RaidersHaveFamilies
                 // Do not chase a distant, unrelated turret during the rescue.
                 // A turret with a direct line of sight in weapon range is
                 // still a legitimate immediate defensive target.
+                if(withdrawing && !onCourse && distance>36)continue;
                 if(!onCourse && distance>225 && distance>range*range)continue;
                 int score=distance-(onCourse?180:0)-220;
+                if(preferActionable && CanFireNow(soldier,op,gun,range,distance))score-=maxSq+1000;
                 if(score<bestScore){best=gun;bestScore=score;}
             }
             return best;
+        }
+
+        private static bool CanFireNow(Pawn soldier,RHFOperation op,Thing enemy,float range,int distance)
+        {
+            return range>0f && distance<=range*range &&
+                !RHFRescueFireDisciplineV136.UnsafeLine(op,soldier,enemy);
         }
 
         private static Job Order(JobDef def,LocalTargetInfo target,int duration)
@@ -94,7 +105,7 @@ namespace RaidersHaveFamilies
         // A guard may manoeuvre to a reachable firing position, but does not
         // chase a target beyond the operation's immediate contact perimeter.
         internal static Job Respond(Pawn soldier,RHFOperation op,IntVec3 anchor,
-            bool mayManeuver,int radius=22)
+            bool mayManeuver,int radius=22,bool withdrawing=false)
         {
             if(soldier==null || op==null || soldier.Map==null ||
                soldier.WorkTagIsDisabled(WorkTags.Violent) ||
@@ -102,15 +113,15 @@ namespace RaidersHaveFamilies
                Protected(op,soldier) && op.Freed?.Contains(soldier)==true)
                 return null;
             Map map=soldier.Map;
-            Thing enemy=VisibleContact(soldier,op,anchor,radius);
+            Thing enemy=VisibleContact(soldier,op,anchor,radius,withdrawing,true);
             if(enemy==null)return null;
             int distance=(soldier.Position-enemy.Position).LengthHorizontalSquared;
             float weaponRange=RHFCombatPlannerV125.WeaponRange(soldier);
-            if(weaponRange>3f && distance<=weaponRange*weaponRange &&
+            if(weaponRange>0f && distance<=weaponRange*weaponRange &&
                GenSight.LineOfSight(soldier.Position,enemy.Position,map) &&
                !RHFRescueFireDisciplineV136.UnsafeLine(op,soldier,enemy))
                 return Order(JobDefOf.AttackStatic,enemy,150);
-            if(weaponRange<=3f)
+            if(weaponRange<=0f)
             {
                 if((mayManeuver || distance<=9) &&
                    soldier.CanReach(enemy,PathEndMode.Touch,Danger.Deadly))
@@ -133,11 +144,11 @@ namespace RaidersHaveFamilies
                 IntVec3 cell=new IntVec3(x,0,z);
                 int move=(cell-soldier.Position).LengthHorizontalSquared;
                 int shot=(cell-enemy.Position).LengthHorizontalSquared;
-                if(move>bound*bound || shot>weaponRange*weaponRange || shot<9 ||
+                if(move>bound*bound || shot>weaponRange*weaponRange || shot<(weaponRange>=3f?9:1) ||
                    cell==soldier.Position || !cell.Standable(map) ||
                    cell.GetEdifice(map)!=null ||
                    !GenSight.LineOfSight(cell,enemy.Position,map) ||
-                   !FriendlyFiringLane(op,soldier,enemy,cell))continue;
+                   RHFRescueFireDisciplineV136.UnsafeLineFrom(op,soldier,enemy,cell))continue;
                 int slot=0;
                 while(slot<scores.Count && scores[slot]<=move)slot++;
                 if(slot>=20)continue;
@@ -148,35 +159,6 @@ namespace RaidersHaveFamilies
                 if(soldier.CanReach(cells[i],PathEndMode.OnCell,Danger.Deadly))
                     return Order(JobDefOf.Goto,cells[i],180);
             return null;
-        }
-
-        // Cheap prospective friendly-fire check for a candidate firing tile.
-        // The actual shot is always rechecked through UnsafeLine from the
-        // soldier's real position before an AttackStatic job is issued.
-        private static bool FriendlyFiringLane(RHFOperation op,Pawn soldier,
-            Thing enemy,IntVec3 from)
-        {
-            if(op==null || enemy==null)return false;
-            long dx=enemy.Position.x-from.x, dz=enemy.Position.z-from.z;
-            long len=dx*dx+dz*dz;
-            if(len<=0)return false;
-            var groups=new System.Collections.Generic.List<Pawn>[] {
-                op.Squad,op.Diversion,op.Targets,op.Freed,op.NativeAnimalsS41};
-            foreach(var allies in groups)
-            {
-                if(allies==null)continue;
-                foreach(Pawn friend in allies)
-                {
-                    if(friend==null || friend==soldier || friend==enemy ||
-                       !friend.Spawned || friend.Dead || friend.Map!=soldier.Map)continue;
-                    long px=friend.Position.x-from.x,pz=friend.Position.z-from.z;
-                    long dot=px*dx+pz*dz;
-                    if(dot<=0 || dot>=len)continue;
-                    long cross=px*dz-pz*dx;
-                    if(cross*cross<=4L*len)return false;
-                }
-            }
-            return true;
         }
 
         // When there is no open way through a hostile perimeter, find a REAL

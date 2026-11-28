@@ -88,11 +88,35 @@ namespace RaidersHaveFamilies
             foreach(string part in BeamNames)if(n.Contains(part))return true;
             return false;
         }
+        private static readonly Dictionary<ThingDef,bool> UtilityCacheR066=new Dictionary<ThingDef,bool>();
+        internal static bool UtilityWeaponR066(ThingDef def)
+        {
+            if(def?.IsRangedWeapon!=true)return false;
+            if(UtilityCacheR066.TryGetValue(def,out bool result))return result;
+            result=ClassifyUtilityR066(def);UtilityCacheR066[def]=result;return result;
+        }
+        private static bool ClassifyUtilityR066(ThingDef def)
+        {
+            string name=def.defName??"";
+            // Explicit known utility defs, not every gun containing "flare".
+            if(name=="CE_FlareGun" || name=="Gun_SmokeLauncher")return true;
+            bool known=false, damaging=false;
+            if(def.Verbs!=null)foreach(VerbProperties verb in def.Verbs)
+            {
+                if(verb==null || verb.IsMeleeAttack || verb.defaultProjectile?.projectile?.damageDef==null)continue;
+                known=true;
+                string damage=verb.defaultProjectile.projectile.damageDef.defName??"";
+                if(damage!="Smoke" && damage!="Flare" && damage!="Extinguish" && damage!="Foam" && damage!="Firefoam")damaging=true;
+            }
+            // Unknown CE dynamic ammo is not assumed non-damaging; CE still
+            // controls real verbs, magazines, reload and ammo availability.
+            return known && !damaging;
+        }
         private static bool Accessible(ThingDef def,Faction faction,Pawn pawn,
             bool primitive,bool special)
         {
             if(def==null || (!def.IsRangedWeapon && !def.IsMeleeWeapon) ||
-               def.BaseMarketValue<=0f || faction?.def==null)return false;
+               def.BaseMarketValue<=0f || faction?.def==null || UtilityWeaponR066(def))return false;
             TechLevel tech=faction.def.techLevel;
             // A faction with industrial manufacture can field occasional
             // imported spacer weapons only at elevated storyteller budgets.

@@ -25,12 +25,13 @@ namespace RaidersHaveFamilies
             // No hard-coded inflation for small colonies, no extra raid points.
             party.AnimalBudgetS42 = 0f;
             party.LoadoutBudgetS42 = 0f;
+            float fieldRemainder=Mathf.Max(0f,party.Points-party.PodCostR060);
             if(LowTech(party.Faction) && op!=null &&
                (op.Type==(int)RHFOperationType.Vengeance ||
                 party.Role==(int)RHFStrikeRole.Diversion) && party.Points>=450f)
-                party.AnimalBudgetS42 = Mathf.Min(party.Points*0.42f,5500f);
+                party.AnimalBudgetS42 = Mathf.Min(fieldRemainder*0.42f,5500f);
             if(RHFMod.Settings?.RoleEquipment == true && party.Points>=650f)
-                party.LoadoutBudgetS42 = Mathf.Min(party.Points*0.23f,3600f);
+                party.LoadoutBudgetS42 = Mathf.Min(fieldRemainder*0.23f,3600f);
             // Protect a meaningful vanilla attacking core and the earlier
             // separate tool/medical budget. This clamp is symmetric across tech.
             float core=party.Role==(int)RHFStrikeRole.Rescue ?

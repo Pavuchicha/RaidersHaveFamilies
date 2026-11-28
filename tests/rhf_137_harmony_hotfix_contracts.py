@@ -22,7 +22,7 @@ def mandatory(g,b):
     assert 'RHFControlledFreedExitJobV131.Install(harmony);' in b
 
 def combat_responses(d,c):
-    assert 'map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)' in d
+    assert 'NJRContactIndexR067.For(map)' in d and 'map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)' in (S/'NJRContactIndexR067.cs').read_text()
     assert 'RHFCombatPlannerV125.IsTurret(turret)' in d
     assert 'job.expiryInterval=240;' in d and 'job.checkOverrideOnExpire=true;' in d
     assert 'UnsafeLine(op,pawn,defender)' in d and 'UnsafeLine(op,pawn,turret)' in d
@@ -40,7 +40,7 @@ assert 'tests/rhf_137_harmony_hotfix_contracts.py' in wf
 for check,args in [
     (lambda g:mandatory(g,boot),(exit_guard.replace('internal static int Install(Harmony harmony)','internal static int InstallDisabled(Harmony harmony)',1),)),
     (lambda b:mandatory(exit_guard,b),(boot.replace('harmony.CreateClassProcessor(type).Patch();','harmony.PatchAll(typeof(RHFPatchInit).Assembly);',1),)),
-    (lambda d:combat_responses(d,combat),(defence.replace('map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer)','map.mapPawns.FreeColonistsSpawned',1),)),
+    (lambda d:combat_responses(d,combat),(defence.replace('NJRContactIndexR067.For(map)','map.mapPawns.FreeColonistsSpawned',1),)),
     (lambda c:combat_responses(defence,c),(combat.replace('pawn.GetPosture()!=PawnPosture.Standing','false',1),)),
     (lambda r:routes_and_drop(r,ops),(route.replace('!CrossesKnownFire(route,soldier.Position,lane,map)','true',1),)),
     (lambda o:routes_and_drop(route,o),(ops.replace('recorded.UnionWith(presentBeforeRaid)','recorded.Clear()',1),)),

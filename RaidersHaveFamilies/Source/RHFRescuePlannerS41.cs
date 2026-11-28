@@ -1226,7 +1226,7 @@ namespace RaidersHaveFamilies
             // door search must not authorize an unrelated structural attack.
             if(op.FortifyPrison && op.PodLaunchCompleted && op.Squad.Exists(p=>Active(p,map) && p.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044") &&
                NJRRescueAccessR040.TryExitDebrisR047(op,map,navigator,now))return;
-            if(op.FortifyPrison && NJRRescueAccessR040.TryExitAccess(op,map,navigator,now))return;
+            if(NJRRescueAccessR040.TryExitAccess(op,map,navigator,now))return;
             if(op.FortifyPrison && op.PodLaunchCompleted && op.Squad.Count>1)
             {
                 for(int offset=0;offset<op.Squad.Count;offset++)
@@ -1267,11 +1267,13 @@ namespace RaidersHaveFamilies
                     }
                     board.Assign(captive,RHFRoleS41.Hold,null,captive.Position,now);
                 }
+            // Fallback ground door proof also prefers the actual sapper.
+            Pawn fallbackBreacher=barrier!=null?RHFCombatPlannerV125.SelectBreachOperator(op,map,barrier,reserved):null;
             bool assigned=false;
             foreach(Pawn soldier in op.Squad)
             {
                 if(!Active(soldier,map) || reserved.Contains(soldier))continue;
-                if(!assigned && barrier!=null &&
+                if(!assigned && barrier!=null && soldier==fallbackBreacher &&
                    soldier.CanReach(barrier.Position,PathEndMode.Touch,Danger.Deadly))
                 {
                     board.Breacher=soldier;
@@ -1285,8 +1287,13 @@ namespace RaidersHaveFamilies
                     if(slot.IsValid){fallbackSlotsR047.Add(slot);board.Assign(soldier,RHFRoleS41.Screen,null,slot,now);}
                     else {fallbackSlotsR047.Add(soldier.Position);board.Assign(soldier,RHFRoleS41.Hold,null,soldier.Position,now);}
                 }
-                else board.Assign(soldier,RHFRoleS41.Withdraw,null,
-                    progress.IsValid?progress:anchor.Position,now);
+                else
+                {
+                    IntVec3 point=progress.IsValid?progress:soldier.Position;
+                    IntVec3 slot=NJRRescueFormationR032.SpreadNear(soldier,point,map,fallbackSlotsR047,0,5,true);
+                    if(slot.IsValid){fallbackSlotsR047.Add(slot);board.Assign(soldier,RHFRoleS41.Screen,null,slot,now);}
+                    else board.Assign(soldier,RHFRoleS41.Hold,null,soldier.Position,now);
+                }
             }
             board.NextReplanTick=now+PlanCadence;
         }
@@ -1308,7 +1315,11 @@ namespace RaidersHaveFamilies
                 // Advance/Goto-to-contact tasks from the assault must not
                 // persist through the withdrawal handoff.
                 foreach(Pawn soldier in op.Squad)
-                    if(Active(soldier,map) && soldier.jobs.curJob?.def==JobDefOf.Goto)
+                    if(Active(soldier,map) && soldier.jobs?.curJob!=null &&
+                       !RHFCombatPlannerV125.IsCombatEmergencyJob(soldier) &&
+                       (soldier.jobs.curJob.def==JobDefOf.Goto || soldier.jobs.curJob.def==JobDefOf.Wait ||
+                        (soldier.jobs.curJob.def==JobDefOf.AttackMelee && soldier.jobs.curJob.targetA.Thing is Building oldBarrier &&
+                         RHFObjectiveRouteV128.IsRescueStructuralBarrier(oldBarrier))))
                         soldier.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
             }
             if(op.FortifyPrison && op.Freed!=null)
@@ -1352,6 +1363,11 @@ namespace RaidersHaveFamilies
             {board.Decision="evacuation stalled: no mobile rescuer to carry VIP";return true;}
             if(op.FortifyPrison && op.PodLaunchCompleted &&
                (op.Freed==null || !op.Freed.Exists(p=>p!=null && p!=op.Vip && !p.Dead && p.MapHeld==map)))
+                return PostLaunchCohortsR053(op,map,board,now);
+            // A ground rescue with no remaining captive must not keep all
+            // survivors tied to the first trapped pawn's exit.
+            if(!op.FortifyPrison && !op.AssaultAfterObjective &&
+               (op.Freed==null || !op.Freed.Exists(p=>p!=null && !p.Dead && p.MapHeld==map)))
                 return PostLaunchCohortsR053(op,map,board,now);
 
             if(enteringWithdrawal ||
@@ -1547,6 +1563,113 @@ namespace RaidersHaveFamilies
         // The VIP is already off-map. A trapped pocket must not hold all other
         // raiders hostage to one unreachable navigator. Keep real repair workers
         // on their tasks; everyone with a proved exit proceeds independently.
+        private sealed class ExitActionR065
+        {
+            internal Pawn Anchor;
+            internal Thing Target;
+            internal int HP, BestDistance, LastProgress;
+            internal IntVec3 Position;
+            internal bool Carried;
+            internal readonly HashSet<Pawn> Actors=new HashSet<Pawn>();
+            internal readonly Dictionary<Pawn,ExitTravelR065> Travel=new Dictionary<Pawn,ExitTravelR065>();
+        }
+        private sealed class ExitTravelR065
+        {
+            internal IntVec3 Goal=IntVec3.Invalid;
+            internal int LastProgress;
+            internal readonly HashSet<IntVec3> Visited=new HashSet<IntVec3>();
+        }
+        private static IntVec3 CheckTravelR065(RHFOperation op,Map map,Pawn p,IntVec3 goal,ExitActionR065 action,int now)
+        {
+            if(!action.Travel.TryGetValue(p,out ExitTravelR065 state))
+                action.Travel.Add(p,state=new ExitTravelR065());
+            if(state.Goal!=goal)
+            {state.Goal=goal;state.Visited.Clear();state.LastProgress=now;}
+            if(state.Visited.Add(p.Position))
+            {state.LastProgress=now;if(state.Visited.Count>256){state.Visited.Clear();state.Visited.Add(p.Position);}}
+            if(RHFCombatPlannerV125.IsCombatEmergencyJob(p) || p.jobs?.curJob?.def==JobDefOf.AttackMelee || p.jobs?.curJob?.def==JobDefOf.AttackStatic)
+            {state.LastProgress=now;return goal;}
+            if(now-state.LastProgress<900)return goal;
+            IntVec3 alternative=NJRRescueExitS41.ChooseAlternateR065(map,op,p,goal);
+            state.LastProgress=now;
+            Log.Message("[NJR][R065][Exit] travel stalled: pawn="+p.LabelShortCap+" goal="+goal+" alternative="+alternative);
+            if(!alternative.IsValid)return goal;
+            state.Goal=alternative;state.Visited.Clear();state.Visited.Add(p.Position);
+            return alternative;
+        }
+        private static readonly ConditionalWeakTable<RHFOperation,ExitActionR065> ExitActionsR065=new ConditionalWeakTable<RHFOperation,ExitActionR065>();
+        private static bool RecoveryOrderR065(RHFOperation op,Map map,Pawn p,RHFOrderS41 order)
+        {
+            if(!Active(p,map) || order?.Objective==null || order.Objective.Destroyed)return false;
+            Thing target=order.Objective;
+            if(order.Role==(int)RHFRoleS41.Breach)
+                return target.Spawned && target.Map==map && NJRRescueAccessR040.PermitsExit(op,target) &&
+                    order.Cell.IsValid && p.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly);
+            if(order.Role==(int)RHFRoleS41.Engineer)
+                return NJRRescueAccessR040.IsOwnExitStructureR054(op,target) && p.CanReach(target,PathEndMode.Touch,Danger.Deadly);
+            if(order.Role==(int)RHFRoleS41.PodSupply)
+                return NJRVipDebrisR045.IsDebris(target) && order.Cell.IsValid && p.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly) &&
+                    ((target.Spawned && target.Map==map && target.Position!=order.Cell && p.CanReach(target,PathEndMode.Touch,Danger.Deadly)) ||
+                     p.carryTracker?.CarriedThing==target);
+            return order.Role==(int)RHFRoleS41.SuppressTurret && target.Spawned && target.Map==map &&
+                target is Building gun && RHFCombatPlannerV125.IsTurret(gun) && order.Cell.IsValid && p.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly);
+        }
+        private static bool ExitActionCarriedR065(ExitActionR065 action)
+        {
+            foreach(Pawn p in action.Actors)if(p.carryTracker?.CarriedThing==action.Target)return true;
+            return false;
+        }
+        private static int ExitActionDistanceR065(RHFOperation op,ExitActionR065 action)
+        {
+            int best=int.MaxValue;
+            foreach(Pawn p in action.Actors)
+            {
+                RHFOrderS41 order=op.BoardS41.For(p,false);
+                if(order==null)continue;
+                IntVec3 goal=order.Role==(int)RHFRoleS41.Engineer?action.Target.Position:
+                    order.Role==(int)RHFRoleS41.PodSupply && action.Target.Spawned?action.Target.Position:order.Cell;
+                if(goal.IsValid)best=Math.Min(best,(p.Position-goal).LengthHorizontalSquared);
+            }
+            return best;
+        }
+        private static bool ContinueExitActionR065(RHFOperation op,Map map,List<Pawn> trapped,ExitActionR065 action,int now)
+        {
+            if(action.Target==null || action.Target.Destroyed || !trapped.Contains(action.Anchor))return false;
+            action.Actors.RemoveWhere(p=>!RecoveryOrderR065(op,map,p,op.BoardS41.For(p,false)) || op.BoardS41.For(p,false).Objective!=action.Target);
+            if(action.Actors.Count==0)return false;
+            int distance=ExitActionDistanceR065(op,action);
+            int hp=action.Target.HitPoints;IntVec3 position=action.Target.PositionHeld;
+            bool carried=!action.Target.Spawned && ExitActionCarriedR065(action);
+            // Pickup is a real transition; oscillating with a carried chunk is not.
+            if(hp<action.HP || distance<action.BestDistance || carried!=action.Carried ||
+               (!carried && position!=action.Position))
+            {action.LastProgress=now;action.HP=hp;action.BestDistance=distance;action.Position=position;action.Carried=carried;}
+            if(now-action.LastProgress<1200)return true;
+            Log.Warning("[NJR][R065][Exit] no physical progress: target="+action.Target+" anchor="+action.Anchor.LabelShortCap);
+            NJRRescueAccessR040.RejectExitActionR065(op,action.Target,now);
+            foreach(Pawn p in action.Actors)
+                if(p.jobs?.curJob!=null && !RHFCombatPlannerV125.IsCombatEmergencyJob(p))p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+            return false;
+        }
+        private static bool CaptureExitActionR065(RHFOperation op,Map map,Pawn anchor,ExitActionR065 action,int now)
+        {
+            action.Actors.Clear();action.Anchor=anchor;action.Target=null;
+            foreach(Pawn p in op.Squad)
+            {
+                RHFOrderS41 order=op.BoardS41.For(p,false);
+                if(!RecoveryOrderR065(op,map,p,order))continue;
+                if(!anchor.CanReach(p.Position,PathEndMode.OnCell,Danger.Deadly) &&
+                   !(order.Objective.Spawned && anchor.CanReach(order.Objective,PathEndMode.Touch,Danger.Deadly)))continue;
+                if(action.Target==null)action.Target=order.Objective;
+                if(order.Objective==action.Target)action.Actors.Add(p);
+            }
+            if(action.Target==null || action.Actors.Count==0)return false;
+            action.LastProgress=now;action.HP=action.Target.HitPoints;
+            action.BestDistance=ExitActionDistanceR065(op,action);action.Position=action.Target.PositionHeld;action.Carried=ExitActionCarriedR065(action);
+            Log.Message("[NJR][R065][Exit] physical recovery: anchor="+anchor.LabelShortCap+" target="+action.Target+" workers="+action.Actors.Count);
+            return true;
+        }
+
         private static bool PostLaunchCohortsR053(RHFOperation op,Map map,RHFTacticalBoardS41 board,int now)
         {
             var exits=new Dictionary<Pawn,IntVec3>();var trapped=new List<Pawn>();
@@ -1573,24 +1696,31 @@ namespace RaidersHaveFamilies
             }
             if(known.Count>0)op.ExitCell=known[0];
             bool working=false;
+            var action=ExitActionsR065.GetValue(op,_=>new ExitActionR065());
             if(trapped.Count>0)
             {
                 // Search once per mutually reachable component, at the existing strategic cadence.
                 // Never march toward a geometric near-edge waypoint that is NOT an actual edge.
-                Pawn isolated=trapped[(now/PlanCadence)%trapped.Count];
-                working=NJRRescueAccessR040.TryExitRepairR054(op,map,isolated,now) ||
-                    NJRRescueAccessR040.TryLocalPocketR053(op,map,isolated,now);
-                if(!working && tested.Count>1)
+                working=ContinueExitActionR065(op,map,trapped,action,now);
+                if(!working)
                 {
-                    Pawn alternate=tested[(now/PlanCadence)%tested.Count];
-                    if(alternate!=isolated)working=NJRRescueAccessR040.TryExitRepairR054(op,map,alternate,now);
+                    action.Actors.Clear();action.Target=null;
+                    // Round-robin failed native components, not individual pawns
+                    // in a single pocket. At most one full repair search per pulse.
+                    Pawn isolated=tested.Count>0?tested[(now/PlanCadence)%tested.Count]:trapped[(now/PlanCadence)%trapped.Count];
+                    // Reconnect to a genuinely open cohort first, otherwise prove a full repair route.
+                    bool assigned=op.FortifyPrison && op.PodLaunchCompleted ?
+                        NJRRescueAccessR040.TryLocalPocketR053(op,map,isolated,now) ||
+                        NJRRescueAccessR040.TryExitRepairR054(op,map,isolated,now) :
+                        NJRRescueAccessR040.TryExitAccess(op,map,isolated,now);
+                    working=assigned && CaptureExitActionR065(op,map,isolated,action,now);
+                    if(!working)NJRRescueAccessR040.Clear(op);
                 }
                 var occupied=new HashSet<IntVec3>();
                 foreach(Pawn p in trapped)
                 {
                     RHFOrderS41 order=board.For(p,false);
-                    if(working && order!=null && order.Objective!=null &&
-                       (order.Role==(int)RHFRoleS41.Breach || order.Role==(int)RHFRoleS41.Engineer || order.Role==(int)RHFRoleS41.PodSupply || order.Role==(int)RHFRoleS41.SuppressTurret))
+                    if(working && action.Actors.Contains(p) && order!=null && order.Objective==action.Target)
                     {if(order.Cell.IsValid)occupied.Add(order.Cell);continue;}
                     IntVec3 cell=p.Position;
                     if(occupied.Contains(cell))
@@ -1605,12 +1735,13 @@ namespace RaidersHaveFamilies
                         p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
                 }
             }
-            else {NJRRescueAccessR040.Clear(op);board.Barrier=null;board.Breacher=null;board.Threat=null;}
+            else {action.Actors.Clear();action.Target=null;NJRRescueAccessR040.Clear(op);board.Barrier=null;board.Breacher=null;board.Threat=null;}
             foreach(var pair in exits)
             {
                 Pawn soldier=pair.Key;IntVec3 destination=pair.Value;
                 RHFOrderS41 order=board.For(soldier,false);
-                if(working && order!=null && order.Objective!=null && (order.Role==(int)RHFRoleS41.Breach || order.Role==(int)RHFRoleS41.Engineer || order.Role==(int)RHFRoleS41.PodSupply || order.Role==(int)RHFRoleS41.SuppressTurret))continue;
+                if(working && action.Actors.Contains(soldier) && order!=null && order.Objective==action.Target)continue;
+                destination=CheckTravelR065(op,map,soldier,destination,action,now);
                 bool changed=order==null || order.Role!=(int)RHFRoleS41.Withdraw || order.Cell!=destination;
                 board.Assign(soldier,RHFRoleS41.Withdraw,null,destination,now);
                 if(changed && soldier.jobs?.curJob!=null && !RHFCombatPlannerV125.IsCombatEmergencyJob(soldier) &&

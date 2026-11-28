@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RimWorld;
 using Verse;
 using UnityEngine;
@@ -8,54 +9,108 @@ namespace RaidersHaveFamilies
     internal static class NJRSealBudgetR052
     {
         private static bool Finite(float value)=>!float.IsNaN(value) && !float.IsInfinity(value) && value>0f;
-        // Mandatory two seals at the existing minimum mission size. More are
-        // bought as raid strength grows; keep at most eight per local site.
-        internal static int DesiredCount(float points)=>Mathf.Clamp(2+Mathf.FloorToInt(points/1500f),2,8);
-        internal static bool Plan(RHFOperation op,float points,float available)
+        private sealed class Material
+        {
+            public ThingDef Stuff;
+            public int Units,Count;
+            public float Cost,Mass,Score;
+        }
+        // Forecast regular fighter equivalents after the launcher/pod/fuel
+        // expense. This is a procurement estimate, not a forced roster size.
+        // Two seals minimum; one per two projected carriers, no eight-wall cap.
+        internal static int DesiredCount(int projectedCrew)=>Math.Max(2,projectedCrew/2+projectedCrew%2);
+        internal static bool Plan(RHFOperation op,RHFStrikeParty party,float fixedKitCost,float available)
         {
             ThingDef wall=ThingDefOf.Wall;
-            if(wall==null || !wall.MadeFromStuff || wall.CostStuffCount<=0 || wall.stuffCategories==null)return false;
+            if(party?.Faction?.def==null || wall==null || !wall.MadeFromStuff || wall.CostStuffCount<=0 || wall.stuffCategories==null)return false;
+            float points=party.Points;
             float discretionary=Math.Min(points*0.10f,available);
-            float maxMass=Mathf.Clamp(18f+points*0.002f,18f,42f);
-            for(int count=DesiredCount(points);count>=2;count--)
+            if(!Finite(discretionary))return false;
+            float ordinary=NJRForceStrengthR017.RegularCombatCost(party.Faction);
+            int projectedCrew=Math.Max(NJRForceStrengthR017.RequiredMembers(party),
+                Mathf.FloorToInt(Math.Max(0f,points-fixedKitCost-discretionary)/ordinary));
+            int desired=DesiredCount(projectedCrew);
+            // Provisional wall cargo allowance scales with expected manpower.
+            // NativeIssueSupplies still validates actual MassUtility capacity.
+            float maxMass=3f*projectedCrew;
+            var choices=new List<Material>();
+            int rejectedTech=0,rejectedRecipe=0,rejectedBudget=0,maxCount=0;
+            foreach(ThingDef stuff in DefDatabase<ThingDef>.AllDefsListForReading)
             {
-                ThingDef best=null;float bestScore=float.MinValue,bestCost=0f;
-                int bestUnits=0;
-                foreach(ThingDef stuff in DefDatabase<ThingDef>.AllDefsListForReading)
+                if(stuff==null || !stuff.IsStuff || stuff.category!=ThingCategory.Item || stuff.stackLimit<=0 ||
+                   stuff.stuffProps?.categories==null || stuff.MadeFromStuff)continue;
+                if(!stuff.stuffProps.categories.Exists(c=>wall.stuffCategories.Contains(c)))continue;
+                // A declared technology above the faction's level is ineligible.
+                // Unspecified tech is not proof of scarcity or unavailability.
+                if(stuff.techLevel>party.Faction.def.techLevel){rejectedTech++;continue;}
+                try
                 {
-                    if(stuff==null || !stuff.IsStuff || stuff.category!=ThingCategory.Item || stuff.stackLimit<=0 ||
-                       stuff.stuffProps?.categories==null || stuff.MadeFromStuff)continue;
-                    if(!stuff.stuffProps.categories.Exists(c=>wall.stuffCategories.Contains(c)))continue;
-                    try
+                    float unitCost=0f,unitMass=0f;int units=0;bool valid=true;
+                    foreach(ThingDefCountClass item in wall.CostListAdjusted(stuff,errorOnNullStuff:false))
                     {
-                        // Native adjusted recipe includes modded material volume,
-                        // fixed ingredients and any material-specific cost changes.
-                        float cost=0f,weight=0f;int units=0;bool valid=true;
-                        foreach(ThingDefCountClass item in wall.CostListAdjusted(stuff,errorOnNullStuff:false))
-                        {
-                            if(item?.thingDef==null || item.count<=0 || item.thingDef.stackLimit<=0 || item.thingDef.MadeFromStuff)
-                            {valid=false;break;}
-                            float price=item.thingDef.BaseMarketValue,mass=item.thingDef.GetStatValueAbstract(StatDefOf.Mass);
-                            if(!Finite(price) || !Finite(mass)){valid=false;break;}
-                            cost+=count*item.count*price;weight+=count*item.count*mass;
-                            if(item.thingDef==stuff)units+=item.count;
-                        }
-                        if(!valid || units<=0 || !Finite(cost) || !Finite(weight) || weight>maxMass)continue;
-                        float hp=wall.GetStatValueAbstract(StatDefOf.MaxHitPoints,stuff);
-                        float work=wall.GetStatValueAbstract(StatDefOf.WorkToBuild,stuff);
-                        if(!Finite(hp) || !Finite(work))continue;
-                        if(cost>discretionary)continue;
-                        // Strong walls, fast deployment, low carried mass and reasonable price.
-                        float score=hp/(Mathf.Pow(Math.Max(1f,work),0.35f)*Mathf.Pow(Math.Max(1f,cost),0.25f)*Mathf.Pow(Math.Max(1f,weight),0.15f));
-                        if(score>bestScore){best=stuff;bestCost=cost;bestUnits=units;bestScore=score;}
+                        if(item?.thingDef==null || item.count<=0 || item.thingDef.stackLimit<=0 || item.thingDef.MadeFromStuff ||
+                           item.thingDef.techLevel>party.Faction.def.techLevel)
+                        {valid=false;break;}
+                        float price=item.thingDef.BaseMarketValue,mass=item.thingDef.GetStatValueAbstract(StatDefOf.Mass);
+                        if(!Finite(price) || !Finite(mass)){valid=false;break;}
+                        unitCost+=item.count*price;unitMass+=item.count*mass;
+                        if(item.thingDef==stuff)units+=item.count;
                     }
-                    catch(Exception){continue;} // a malformed optional mod def is not a mission failure
+                    float hp=wall.GetStatValueAbstract(StatDefOf.MaxHitPoints,stuff);
+                    float work=wall.GetStatValueAbstract(StatDefOf.WorkToBuild,stuff);
+                    if(!valid || units<=0 || !Finite(unitCost) || !Finite(unitMass) || !Finite(hp) || !Finite(work))
+                    {rejectedRecipe++;continue;}
+                    // Compute affordable count in O(1) for each def rather than
+                    // rescanning every mod material for every potential wall.
+                    int count=Math.Min(desired,Mathf.FloorToInt(Math.Min(discretionary/unitCost,maxMass/unitMass)));
+                    if(count<2){rejectedBudget++;continue;}
+                    float cost=count*unitCost,weight=count*unitMass;
+                    if(cost>discretionary || weight>maxMass){rejectedBudget++;continue;}
+                    // Prefer strong, quick walls; the same score no longer
+                    // deterministically selects one def in every operation.
+                    float score=hp/(Mathf.Pow(Math.Max(1f,work),0.35f)*Mathf.Pow(Math.Max(1f,unitCost),0.25f)*Mathf.Pow(Math.Max(1f,unitMass),0.15f));
+                    if(!Finite(score)){rejectedRecipe++;continue;}
+                    maxCount=Math.Max(maxCount,count);
+                    choices.Add(new Material{Stuff=stuff,Units=units,Count=count,Cost=cost,Mass=weight,Score=score});
                 }
-                if(best==null)continue;
-                op.SealStuffR052=best;op.SealCountR052=count;op.SealUnitsR052=bestUnits;op.SealCostR052=bestCost;
-                return true;
+                catch(Exception){rejectedRecipe++;} // malformed optional mod definition
             }
-            return false;
+            // Quantity remains important, but do not force a cheap material
+            // when a comparable stronger alternative can equip most of the crew.
+            int minCount=Math.Max(2,Mathf.CeilToInt(maxCount*0.80f));
+            choices.RemoveAll(x=>x.Count<minCount);
+            foreach(Material m in choices)m.Score*=m.Count/(float)maxCount;
+            choices.Sort((a,b)=>b.Score.CompareTo(a.Score));
+            if(choices.Count==0)
+            {
+                Log.Warning("[NJR][R064][SealPlan] no funded material faction="+party.Faction.Name+
+                    " requested="+desired+" allowance="+discretionary+" tech="+rejectedTech+
+                    " recipe="+rejectedRecipe+" budgetOrMass="+rejectedBudget);
+                return false;
+            }
+            // Only near-optimal candidates compete. No blacklist of Bioferrite,
+            // no requirement to select objectively bad material for variety.
+            float best=choices[0].Score,total=0f;
+            foreach(Material m in choices)if(m.Score>=best*0.65f)total+=Mathf.Pow(m.Score/best,2f);
+            float pick=Rand.Value*total;
+            Material chosen=choices[0];
+            foreach(Material m in choices)
+            {
+                if(m.Score<best*0.65f)break;
+                chosen=m;pick-=Mathf.Pow(m.Score/best,2f);if(pick<=0f)break;
+            }
+            op.SealStuffR052=chosen.Stuff;op.SealCountR052=chosen.Count;
+            op.SealUnitsR052=chosen.Units;op.SealCostR052=chosen.Cost;
+            var top=new List<string>();
+            for(int i=0;i<Math.Min(8,choices.Count);i++)
+                top.Add(choices[i].Stuff.defName+":"+choices[i].Score.ToString("F2")+":"+choices[i].Cost.ToString("F1"));
+            Log.Message("[NJR][R064][SealPlan] faction="+party.Faction.Name+" projectedCrew="+projectedCrew+
+                " requested="+desired+" bought="+chosen.Count+" stuff="+chosen.Stuff.defName+
+                " unitsPerWall="+chosen.Units+" cost="+chosen.Cost.ToString("F1")+" mass="+chosen.Mass.ToString("F1")+
+                " allowance="+discretionary.ToString("F1")+" massLimit="+maxMass.ToString("F1")+
+                " rejectedTech="+rejectedTech+" rejectedRecipe="+rejectedRecipe+" rejectedBudgetOrMass="+rejectedBudget+
+                " alternatives="+string.Join(",",top));
+            return true;
         }
     }
 }

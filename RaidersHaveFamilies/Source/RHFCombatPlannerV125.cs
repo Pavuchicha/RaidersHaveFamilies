@@ -310,8 +310,7 @@ namespace RaidersHaveFamilies
         private static bool PlayerFighter(Pawn pawn, Map map)
         {
             return Active(pawn, map) && pawn.Faction == Faction.OfPlayer &&
-                pawn.RaceProps != null && pawn.RaceProps.Humanlike &&
-                (pawn.equipment?.Primary != null || pawn.RaceProps.ToolUser);
+                pawn.RaceProps != null; // include player-owned mechs and animals
         }
 
         private static bool RelevantThreat(Thing candidate, RHFOperation op, Map map,
@@ -344,7 +343,7 @@ namespace RaidersHaveFamilies
             foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
             {
                 state.ScannedPawns++;
-                if (PlayerFighter(pawn, map) && RelevantThreat(pawn, op, map, captive, fighters))
+                if (PlayerFighter(pawn, map) && !RHFRescueFireDisciplineV136.IsProtected(op,pawn) && RelevantThreat(pawn, op, map, captive, fighters))
                 { state.Threats.Add(pawn); }
             }
             // Vanilla and CE turret buildings; do not misidentify generators as combat targets.
@@ -358,7 +357,8 @@ namespace RaidersHaveFamilies
 
         internal static float WeaponRange(Pawn pawn)
         {
-            if (pawn?.equipment?.Primary?.def?.IsRangedWeapon != true) return 0f;
+            if (pawn?.equipment?.Primary?.def?.IsRangedWeapon != true ||
+                NJRAdaptiveLoadoutsS42.UtilityWeaponR066(pawn.equipment.Primary.def)) return 0f;
             List<VerbProperties> verbs = pawn.equipment.Primary.def.Verbs;
             float range = 0f;
             if (verbs != null)
@@ -434,7 +434,8 @@ namespace RaidersHaveFamilies
             {
                 pawn.jobs.TryTakeOrderedJob(JobMaker.MakeJob(job,target));
                 state.LastCombatOrder[pawn.thingIDNumber] = now;
-                return pawn.jobs.curJob?.def == job;
+                Job accepted=pawn.jobs.curJob;
+                return accepted?.def==job && (target.Thing!=null?accepted.targetA.Thing==target.Thing:accepted.targetA.Cell==target.Cell);
             }
             catch (Exception e)
             {
@@ -483,7 +484,7 @@ namespace RaidersHaveFamilies
             return exposedSamples>4 && steps>12;
         }
         private static IntVec3 FlankCell(Pawn fighter, Thing enemy, Map map,
-            RHFCombatStateV125 state)
+            RHFCombatStateV125 state,RHFOperation op)
         {
             if (fighter == null || enemy == null) return IntVec3.Invalid;
             float range = WeaponRange(fighter);
@@ -494,19 +495,16 @@ namespace RaidersHaveFamilies
             IntVec3 best = IntVec3.Invalid;
             float bestScore = float.MaxValue;
             // Exhaustively search feasible firing rings out to weapon range.
-            for(int radius=desired;radius>=3;radius--)
+            for(int radius=desired;radius>=(range>0f && range<3f?1:3);radius--)
             for(int dx=-radius;dx<=radius;dx++)
-            for(int dz=-radius;dz<=radius;dz++)
+            for(int dz=-radius;dz<=radius;dz+=Math.Abs(dx)==radius?1:2*radius)
             {
-                if(Math.Max(Math.Abs(dx),Math.Abs(dz))!=radius)continue;
                 IntVec3 c = new IntVec3(enemy.Position.x+dx,0,enemy.Position.z+dz);
-                if (!c.InBounds(map) || !c.Standable(map) ||
-                    !fighter.CanReach(c,PathEndMode.OnCell,Danger.Deadly)) continue;
+                if (!c.InBounds(map) || !c.Standable(map)) continue;
                 bool targetVisible = GenSight.LineOfSight(c,enemy.Position,map);
                 if (range>0f && !targetVisible) continue;
                 if(range>0f && (c-enemy.Position).LengthHorizontalSquared>range*range)
                     continue; // a visual position is not necessarily in firing range
-                if(UnsafeCombatApproach(map,fighter.Position,c,state))continue;
                 int otherThreats = 0;
                 for (int t = 0; t < state.Threats.Count; t++)
                 {
@@ -522,7 +520,11 @@ namespace RaidersHaveFamilies
                     (c-enemy.Position).LengthHorizontalSquared * 0.08f;
                 if(range>0f && (c-enemy.Position).LengthHorizontalSquared<
                     range*range*0.45f)score+=450f; // reject needlessly close positions
-                if (score < bestScore) {bestScore=score;best=c;}
+                if(score>=bestScore)continue;
+                if(range>0f && RHFRescueFireDisciplineV136.UnsafeLineFrom(op,fighter,enemy,c))continue;
+                if(UnsafeCombatApproach(map,fighter.Position,c,state) ||
+                   !fighter.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
+                bestScore=score;best=c;
             }
             return best;
         }
@@ -600,7 +602,7 @@ namespace RaidersHaveFamilies
             for(int i=0;i<fighters.Count && state.Engaged.Count<maxSupport;i++)
             {
                 Pawn pawn=fighters[i];
-                if(!Active(pawn,map))continue;
+                if(!Active(pawn,map) || state.Engaged.Contains(pawn))continue;
                 int id=pawn.thingIDNumber;
                 if(!state.CoverTarget.TryGetValue(id,out Thing assigned) ||
                     assigned==null || assigned.Destroyed || !assigned.Spawned ||
@@ -612,6 +614,7 @@ namespace RaidersHaveFamilies
                 {
                     JobDef def=WeaponRange(pawn)>0f?JobDefOf.AttackStatic:JobDefOf.AttackMelee;
                     if(GiveCombat(pawn,def,assigned,state,now))state.ShotsOrdered++;
+                    else {state.CoverTarget.Remove(id);state.CoverWaypoint.Remove(id);continue;}
                     state.Engaged.Add(pawn);
                 }
                 else if(state.CoverWaypoint.TryGetValue(id,out IntVec3 point) &&
@@ -628,7 +631,8 @@ namespace RaidersHaveFamilies
                         state.CoverWaypoint.Remove(id);
                         continue;
                     }
-                    GiveCombat(pawn,JobDefOf.Goto,point,state,now);
+                    if(!GiveCombat(pawn,JobDefOf.Goto,point,state,now))
+                    {state.CoverTarget.Remove(id);state.CoverWaypoint.Remove(id);continue;}
                     state.Engaged.Add(pawn);
                 }
                 else
@@ -646,13 +650,16 @@ namespace RaidersHaveFamilies
                 if((pass==0)!=specialist)continue;
                 if(WeaponRange(fighter)<=0f && pass==0)continue;
                 if(extraction && AssignedEscort(op,fighter,map))continue;
-                Thing best=null;int score=int.MinValue;
+                Thing best=null;int score=int.MinValue;bool bestActionable=false;
                 for(int j=0;j<state.Threats.Count;j++)
                 {
                     Thing threat=state.Threats[j];
                     if(threat==null || !threat.Spawned || threat.Destroyed)continue;
+                    if(threat is Pawn protectedPawn && RHFRescueFireDisciplineV136.IsProtected(op,protectedPawn))continue;
                     int candidate=ThreatScore(threat,fighter,captive,map,assignments);
-                    if(candidate>score){score=candidate;best=threat;}
+                    bool actionable=SafelyEngage(fighter,threat,map,captive,op);
+                    if(best==null || (actionable && !bestActionable) || (actionable==bestActionable && candidate>score))
+                    {score=candidate;best=threat;bestActionable=actionable;}
                 }
                 if(best==null)continue;
                 bool ordered=false;
@@ -666,7 +673,7 @@ namespace RaidersHaveFamilies
                         (!state.LastFlankPerPawn.TryGetValue(fighter.thingIDNumber,out int lastFlank) ||
                           now-lastFlank>=FlankRefreshTicks))
                 {
-                    IntVec3 flank=FlankCell(fighter,best,map,state);
+                    IntVec3 flank=FlankCell(fighter,best,map,state,op);
                     if(flank.IsValid)
                     {
                         ordered=GiveCombat(fighter,JobDefOf.Goto,flank,state,now);
@@ -829,7 +836,7 @@ namespace RaidersHaveFamilies
                 bool melee=weapon==null || weapon.IsMeleeWeapon;
                 // Never ask a grenade-only fighter to attack a wall with the
                 // grenade as a melee weapon. If nothing is safe, hold position.
-                bool safeRifle=weapon?.IsRangedWeapon==true &&
+                bool safeRifle=weapon?.IsRangedWeapon==true && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(weapon) &&
                     weapon.defName.IndexOf("Grenade",StringComparison.OrdinalIgnoreCase)<0 &&
                     weapon.defName.IndexOf("Launcher",StringComparison.OrdinalIgnoreCase)<0 &&
                     weapon.defName.IndexOf("Rocket",StringComparison.OrdinalIgnoreCase)<0 &&
@@ -855,7 +862,7 @@ namespace RaidersHaveFamilies
             if(pawn==null || pawn.WorkTagIsDisabled(WorkTags.Violent))return null;
             ThingDef weapon=pawn.equipment?.Primary?.def;
             if(weapon==null || weapon.IsMeleeWeapon)return JobDefOf.AttackMelee;
-            if(weapon.IsRangedWeapon &&
+            if(weapon.IsRangedWeapon && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(weapon) &&
                 weapon.defName.IndexOf("Grenade",StringComparison.OrdinalIgnoreCase)<0 &&
                 weapon.defName.IndexOf("Launcher",StringComparison.OrdinalIgnoreCase)<0 &&
                 weapon.defName.IndexOf("Rocket",StringComparison.OrdinalIgnoreCase)<0)

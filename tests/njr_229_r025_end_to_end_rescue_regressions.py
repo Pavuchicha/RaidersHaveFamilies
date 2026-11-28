@@ -32,7 +32,7 @@ assert 'board.Barrier=null;board.Breacher=null;' in rescue
 assert 'FirstBlockedExitDoor(Map map,\n            RHFOperation op,Pawn navigator)' in (S/'NJRRescueExitS41.cs').read_text()
 assert 'distance>range*range' in combat
 assert 'enemyJob.targetA.Thing==soldier' in combat
-assert 'FriendlyFiringLane(op,soldier,enemy,cell)' in combat
+assert 'UnsafeLineFrom(op,soldier,enemy,cell)' in combat
 assert '!RHFRescueFireDisciplineV136.UnsafeLine(op,soldier,enemy)' in combat
 assert 'int scoreCeiling=valid[0].Score+Math.Max(40000,valid[0].Score/2);' in entry
 assert '(c.Center-history.Last).LengthHorizontalSquared>=225' in entry

@@ -8,6 +8,7 @@ using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Verse.AI;
 
 namespace RaidersHaveFamilies
 {
@@ -307,6 +308,14 @@ namespace RaidersHaveFamilies
                 // those waiting at the construction site.
                 op.Phase=2;
                 op.PhaseStartTick=Find.TickManager.TicksGame;
+                foreach(Pawn p in op.Squad)
+                {
+                    if(p==null || !p.Spawned || p.Map!=origin || p.jobs?.curJob==null || RHFCombatPlannerV125.IsCombatEmergencyJob(p))continue;
+                    string jobName=p.jobs.curJob.def?.defName;
+                    if(RHFPodPlannerS41.ProjectJobNameR065(jobName) || jobName=="RHF_UnloadPodCargoS41" ||
+                       jobName=="NJR_MoveSealCargoR044" || jobName=="NJR_RemovePodRoofS41")
+                        p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+                }
                 if(op.BoardS41!=null)
                 {
                     op.BoardS41.Orders.Clear();

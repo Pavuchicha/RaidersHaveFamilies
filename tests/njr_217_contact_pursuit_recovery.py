@@ -16,7 +16,7 @@ combat=(s/'RHFCombatPlannerV125.cs').read_text()
 workflow=(s.parents[1]/'.github/workflows/build.yml').read_text()
 
 assert 'NJRCombatContactS44.Respond' in rescue and 'NJRCombatContactS44.Respond' in offense
-assert 'SpawnedPawnsInFaction(Faction.OfPlayer)' in contact
+assert 'NJRContactIndexR067.For(map)' in contact and 'SpawnedPawnsInFaction(Faction.OfPlayer)' in (s/'NJRContactIndexR067.cs').read_text()
 assert 'RHFCombatPlannerV125.IsTurret(gun)' in contact
 assert 'GenSight.LineOfSight' in contact
 assert 'RHFRescueFireDisciplineV136.UnsafeLine' in contact

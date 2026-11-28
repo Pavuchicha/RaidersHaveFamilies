@@ -20,7 +20,9 @@ condition=guard.group(1)
 assert re.search(r'\(\s*cell==op\.BarricadeCell\s*\|\|\s*cell==op\.DeferredSealClearR057\s*\|\|\s*op\.PlannedBarricadesR055\.Contains\(cell\)\s*\)\s*\|\|\s*NJRPodSiteClearS41\.ReservedFootprint\(op,cell\)',condition), 'SafeDrop must reject every reserved wall and pod footprint'
 assert 'pocket!=null && !pocket.Contains(cell)' in d and 'LocalBypass(op,map,cell)' in d
 assert 'NJRVipDebrisR045.IsAssigned(op,pawn,cargo)' in j and 'Toils_Haul.StartCarryThing' in driver
-assert 'if(debris && !NJRVipDebrisR045.SafeDrop' in driver and 'if(op==null || carried==null || debris)return;' in driver
+# R065 retains the same rejection inside the combined physical-delivery guard.
+assert '(debris && !NJRVipDebrisR045.SafeDrop(op,pawn.Map,job.targetB.Cell,pawn))' in driver and 'if(op==null || carried==null || debris)return;' in driver
+assert 'EndJobWith(JobCondition.Incompletable)' in driver[driver.index('public sealed class JobDriver_NJRMoveSealCargoR044'):]
 assert 'sealMover!=engineer && sealMover!=refueler' in p
 assert 'footprintDebris==null && sealMover==null' in v and 'footprint debris could not be physically relocated' in v
 # State model: at all construction stages, untracked slag blocks seal until

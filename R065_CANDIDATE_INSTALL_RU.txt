@@ -1,0 +1,4 @@
+NJR R065 CANDIDATE — накопительно R063 + R064 + R065, только поверх исходной базы R061.
+Не накладывать поверх неизвестного R062 Codex. Для сохранения работы — отдельная ветка/копия R061.
+Summary: R065: Preserve engineering jobs and track physical exit recovery
+Компиляция и игра НЕ проверены. 121 предсборочная Python-команда: 120 первый прогон, 1 legacy guard повторно успешно. Подробности docs/NJR_R065_ENGINEERING_EXIT_RU.md.

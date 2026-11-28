@@ -1,0 +1,217 @@
+{
+  "revision": "R065-candidate",
+  "base": "R061 5ad747b88048e10e59de88100606586b85b1f3cd",
+  "contains": "R063 + R064 + R065 cumulative",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "7930910d3ead4f94f69c4eda23619e3c3f88b01505d44f0e6099919187aa1eaa",
+      "bytes": 8889
+    },
+    {
+      "path": "R063_CANDIDATE_CI_RESULTS.txt",
+      "sha256": "03d91824119f73d2a45d79ab6f79ce5d77fe84112274ba7dd12e84c1fa6f63f9",
+      "bytes": 20285
+    },
+    {
+      "path": "R063_CANDIDATE_INSTALL_RU.txt",
+      "sha256": "7214296720dc0a8fc41ea4829352dd18361159b522b0b162b542113d620ea1d2",
+      "bytes": 602
+    },
+    {
+      "path": "R063_CANDIDATE_SHA256.json",
+      "sha256": "40dd4af250d4987dcd521fa201a30b7ac7421aeaf18550a59e75a45497c78fe0",
+      "bytes": 2738
+    },
+    {
+      "path": "R064_CANDIDATE_CI_RESULTS.txt",
+      "sha256": "8f14ac67d8a4049bddde65154ff2b34de414700d918d693df750520d6f0484da",
+      "bytes": 21112
+    },
+    {
+      "path": "R064_CANDIDATE_INSTALL_RU.txt",
+      "sha256": "8c075d3dd9b952b87d75fe625e7acd648939c3f525948dda1f830a5d94d90047",
+      "bytes": 718
+    },
+    {
+      "path": "R064_CANDIDATE_SHA256.json",
+      "sha256": "7a9b06ab8926f55a4a8e7c5f2639d51e70b3855816d25223ef19e1f6858d9aa7",
+      "bytes": 5388
+    },
+    {
+      "path": "R065_CANDIDATE_CI_RESULTS.txt",
+      "sha256": "651c650142b2a6565e873b9e10767981b2e13bbc3002730328b899b991996850",
+      "bytes": 21223
+    },
+    {
+      "path": "R065_CANDIDATE_INSTALL_RU.txt",
+      "sha256": "a5d957f17362dba738631b2e46d22b16ff8e0fc1a992c54a09179f8168c35532",
+      "bytes": 622
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/Diagnostics/NJRTestRecorderR030.cs",
+      "sha256": "9cd99915bc077d6652fe96ec58250ab72580cab30f6de18d737b8004afa60ea3",
+      "bytes": 41721
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/JobDriver_RHFPodCargoS41.cs",
+      "sha256": "a274915bfb534560d0d05aed47ec359579903359fe3dacdfda3356082b9e1d89",
+      "bytes": 20678
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRForceCompositionS42.cs",
+      "sha256": "298b19d455106a3c5f09f4ce8d4e379e011f204389c2fc49808c90bb5ec4aa8a",
+      "bytes": 8212
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRForceStrengthR017.cs",
+      "sha256": "7373b33528db83912b27b128a3c1c7338e1103d5e54cc8294793023013349b70",
+      "bytes": 29720
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRRescueAccessR040.cs",
+      "sha256": "ff64762237c9e8172fd2f9d6cbf3fcc4fff37ce64e49635ee05548daa9204355",
+      "bytes": 65760
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRRescueExitS41.cs",
+      "sha256": "a29f3c1643673d295a17731490b516f2f47e0fa47a2307385198bb4f79ddb4d8",
+      "bytes": 12609
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRSealBudgetR052.cs",
+      "sha256": "8e13a1cc9d71b05f3d8f1c910db2455e5b56baf9283a093cef4fdc742db35a74",
+      "bytes": 7292
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRThreatBudgetS41.cs",
+      "sha256": "1e94c8fedf39a70eac85dc08f6402317ffd70d8c2dfd4f2db68e7212703dc9fc",
+      "bytes": 8031
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/NJRVipDebrisR045.cs",
+      "sha256": "6b5ebb9eb8e5d5e824db28d23a974101096840449053508e4d9a4caf01aff8b4",
+      "bytes": 12702
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFEnemyPodLaunchS41.cs",
+      "sha256": "2fd99e78253fcbdfaa10fca3c04a7980a1f28a283e027fa97633c1b4cdaacbe8",
+      "bytes": 18766
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFOperations.cs",
+      "sha256": "bbb547e74afd1785c61db38c383db4fda6ce471e66619ae16e02a4fb6a6e1c2e",
+      "bytes": 144970
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFPodPlannerS41.cs",
+      "sha256": "9a6469660bba404bed95ebaa5a2b01f50c7f5577456275ca5a7555c594211264",
+      "bytes": 26833
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFRescuePlannerS41.cs",
+      "sha256": "cb951d2ac4f02f1af41724201179d7a500e52a5a5420efe3f0b4dd8b41f5a741",
+      "bytes": 100532
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFRescueRoleJobGiverS41.cs",
+      "sha256": "4a311626a7cc6650a4bbf476db6d0c669ec93a001976d14182d89dd865174c51",
+      "bytes": 34271
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFVipEvacS311.cs",
+      "sha256": "37ff1305ebd547c9ddd5b97279f4b006498733ef98368921d2eea2626e69eb7e",
+      "bytes": 99228
+    },
+    {
+      "path": "docs/NJR_R063_CANDIDATE_CARGO_RU.md",
+      "sha256": "2969c1486ec14083880d1f250ba6cb1c6808074c952a3797841b64a9089c367d",
+      "bytes": 5827
+    },
+    {
+      "path": "docs/NJR_R064_CANDIDATE_BUDGET_RU.md",
+      "sha256": "eba09c95c3ae26b6a838d526775fc8d8b9eb477255f440c5644eac3c0706b958",
+      "bytes": 9106
+    },
+    {
+      "path": "docs/NJR_R065_ENGINEERING_EXIT_RU.md",
+      "sha256": "22b409eaced99813a3d20c31d3777e12e5356fb6a86a211678d1cca7a582e97a",
+      "bytes": 8241
+    },
+    {
+      "path": "tests/fixtures/r062_cargo_loop.json",
+      "sha256": "b7bf760fa87d4fa8df3ffe0a0345fd43b85da77909839f61dd5eea9bf39ffd27",
+      "bytes": 103
+    },
+    {
+      "path": "tests/njr_237_r034_firebreak.py",
+      "sha256": "9e94e4398c104b8afddfc462c80c43d4029da2fd82ebca706cd631c84c173f26",
+      "bytes": 3433
+    },
+    {
+      "path": "tests/njr_238_r035_firewing.py",
+      "sha256": "a0399f65dee996d001534b25833dc8f82d0ca8c58fdb376ddd5b3a6bde4016ba",
+      "bytes": 2658
+    },
+    {
+      "path": "tests/njr_239_r037_rally_deadlock.py",
+      "sha256": "96dcca4e9c0a4264946054e18550aac1ebf260270225ef607b41a5e7fb26c221",
+      "bytes": 4846
+    },
+    {
+      "path": "tests/njr_240_r038_reversible_suppression.py",
+      "sha256": "434afed264e52b21932ea07faab74c54347a9d90bc3c945a418b5f91d88a18fa",
+      "bytes": 4490
+    },
+    {
+      "path": "tests/njr_242_r040_vip_access_trace.py",
+      "sha256": "95aa37ebaa00a87245fbc7fca9db78614321237efd7a4c41386909e1f1d3da5b",
+      "bytes": 3372
+    },
+    {
+      "path": "tests/njr_248_r046_seal_debris.py",
+      "sha256": "e6e3cd2c564464721aaf832e48fa5b1427f67b58b878399d601d56277ba26f0d",
+      "bytes": 3523
+    },
+    {
+      "path": "tests/njr_257_r055_engineering_dispatch.py",
+      "sha256": "318cf15520d51ca39c3c38b37f77c69b6aa3527d4e565b639a82cc33e117b1f3",
+      "bytes": 2575
+    },
+    {
+      "path": "tests/njr_258_r056_exit_contact.py",
+      "sha256": "e297714c65e985459a9c6468dbd92931a123c1bab3a66b6d15630ecc3ac2597f",
+      "bytes": 3551
+    },
+    {
+      "path": "tests/njr_261_r059_wealth_budget.py",
+      "sha256": "508b510e088766fbb90f396839a466fb221c830b4828bedf11d4662831a1475f",
+      "bytes": 2860
+    },
+    {
+      "path": "tests/njr_264_r063_cargo_contract.py",
+      "sha256": "b3828d1042e3c9997560759f87b760a9757076b7a82d7a22c4ff6c869bddf79e",
+      "bytes": 2232
+    },
+    {
+      "path": "tests/njr_265_r064_roster_seal_scaling.py",
+      "sha256": "2951804281814223dd29414939c4b7f899524e16b77a0e8a893120e8b50c6ee8",
+      "bytes": 4448
+    },
+    {
+      "path": "tests/njr_266_r065_engineering_exit_contract.py",
+      "sha256": "c3dbc224e22cb59ea3c2284b127f7d42499e5fabff4fde342c79098c4cffe097",
+      "bytes": 3231
+    },
+    {
+      "path": "tests/rhf_090_tactical.py",
+      "sha256": "cf28b5e9b6ad1fc61368c6c629f7fbdc0c0f27f6ec100984c0049b2ab6b05515",
+      "bytes": 3093
+    },
+    {
+      "path": "tests/rhf_165_s41_inventory_pod_enemy_faction.py",
+      "sha256": "cfdcdf503c1cd053cb61fa7ac322f6b4d87a0b1706dca215f3f0571f5400bd8b",
+      "bytes": 4192
+    }
+  ]
+}

@@ -306,6 +306,12 @@ namespace RaidersHaveFamilies
         {
             obstacle=null;
             Building building=cell.GetEdifice(map);
+            // A modded door can be absent from the edifice grid. Resolve it
+            // through the cell's actual things for both ground and pod rescue.
+            if(!(building is Building_Door))
+                foreach(Thing item in map.thingGrid.ThingsListAt(cell))
+                    if(item is Building_Door door && !door.Destroyed)
+                    {building=door;break;}
             if(building!=null && !building.Destroyed)
             {
                 if(building is Building_Door openDoor && openDoor.Open)return 10;
@@ -320,8 +326,10 @@ namespace RaidersHaveFamilies
                 }
                 if(building.def?.passability==Traversability.Impassable)return -1;
             }
-            if(!cell.Standable(map))return -1;
-            return 10;
+            // Standable is a valid destination test, not a transit test.
+            // A captive can occupy a pass-through bed/furniture tile.
+            if(!cell.Walkable(map))return -1;
+            return cell.Standable(map)?10:14;
         }
         // VIP insertion prioritizes existing doorways over shortcuts through
         // intact prison walls. A long exposed detour can still justify a wall.
@@ -568,6 +576,7 @@ namespace RaidersHaveFamilies
             List<Emitter> threats=search.Threats;
             List<HeapItem> heap=search.Heap;
             int expanded=0,finish=-1;
+            var liveRoots=new HashSet<IntVec3>(origins);
             while(heap.Count>0 && expanded<MaxRouteExpansionsR024)
             {
                 HeapItem current=Pop(heap);
@@ -575,7 +584,9 @@ namespace RaidersHaveFamilies
                 if(current.Priority!=costs[at]+RootHeuristic(search,at,cx,cz))continue;
                 expanded++;search.Expanded++;
                 IntVec3 cell=new IntVec3(cx,0,cz);
-                if(search.Roots.Contains(cell)){finish=at;break;}
+                // A saved frontier may outlive a moving assault wing. Never
+                // accept a root abandoned by every current source.
+                if(liveRoots.Contains(cell)){finish=at;break;}
                 Thing obstacle;
                 // Reverse edge u<-v pays the FORWARD cost of entering u.
                 int step=search.Steps[at];
@@ -722,7 +733,7 @@ namespace RaidersHaveFamilies
                     Pawn p=squad[i];
                     if(p==null || !p.Spawned || p.Dead || p.Downed || p.InMentalState ||
                        p.Map!=map || (reserved!=null && reserved.Contains(p)))continue;
-                    if(p.Position.Standable(map) && !starts.Contains(p.Position))
+                    if(p.Position.Walkable(map) && !starts.Contains(p.Position))
                         starts.Add(p.Position);
                 }
             return ResolveFromSources(op,map,starts,captive,now);
@@ -866,6 +877,14 @@ namespace RaidersHaveFamilies
                 if(choose)fresh=alternative;
                 else if(fresh.Valid && fresh.Walls>0)DoorGridR044(map,fresh.From,captive.Position,"entry wall fallback");
                 holder.WallProofStartedR044=-1;
+            }
+            // Independent native proof for a FAILED ground search, too. A
+            // slice with an unfinished frontier is not yet a failed route.
+            if(!holder.PreferVipDoors && !fresh.Valid && !fresh.SearchPending)
+            {
+                RHFRoutePlanV128 native=NativeDoorProofR044(op,map,origins,captive,
+                    new HashSet<Thing>(holder.UnworkableBarriers.Keys),now);
+                if(native!=null)fresh=native;
             }
             if(!fresh.Valid && RHFMod.Settings?.VerboseLogging==true)
                 Log.Warning("[RHF][RouteV128] " +fresh.Explanation+

@@ -20,7 +20,7 @@ def verify(p=P,b=B,j=J,role=ROLE,t=T,o=O,x=X,w=W):
     assert 'op.PodSuppliesIssued = true;' in p
     assert 'Scribe_Collections.Look(ref PodCargoStacksS41' in o
     assert 'op.PodCargoStacksS41.Count>0' in o
-    assert 'RHFPodSupplyS41.UnloadCell(carrier,op,map)' in b
+    assert 'RHFPodSupplyS41.UnloadCell(carrier,op,map,deliverySlotsR063)' in b
     assert 'board.Assign(carrier,RHFRoleS41.PodSupply,null,unload,now)' in b
     assert '!occupied.Contains(engineer)' in b
     assert 'RHFPodSupplyS41.HasCargo(op,pawn)' in role
@@ -28,8 +28,8 @@ def verify(p=P,b=B,j=J,role=ROLE,t=T,o=O,x=X,w=W):
     assert 'RHFRoleS41.PodSupply' in role and 'PodSupply = 17' in t
     assert 'Toils_Goto.GotoCell(TargetIndex.A,PathEndMode.OnCell)' in j
     assert 'inventory.TryDrop(item,carrier.Position,carrier.Map,' in j
-    assert 'carrier.Faction!=op.PodCargoOwnerFactionS311' in j
-    assert 'RHFPodSupplyS41.Unload(op,pawn);' in j
+    assert 'pawn.Faction==op.PodCargoOwnerFactionS311' in j
+    assert 'RHFPodSupplyS41.Unload(op,pawn)' in j and 'EndJobWith(JobCondition.Incompletable)' in j
     assert '<driverClass>RaidersHaveFamilies.JobDriver_RHFPodCargoS41</driverClass>' in x
     assert ET.fromstring(x).find('.//JobDef/defName').text=='RHF_UnloadPodCargoS41'
     assert 'owner.Faction==Faction.OfPlayer' in p
@@ -50,10 +50,10 @@ mutations=[
     ('p','map, first ? NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell) : Rot4.North, owner.Faction, null','map, first ? NJRPodSiteClearS41.RotationFor(op.PodLauncherCell,op.PodCell) : Rot4.North, Faction.OfPlayer, null'),
     ('p','return launch.CanLaunch();','return true;'),
     ('p','EnsureMinLevelWithMargin(required)','EnsureMinLevelWithMargin(0)'),
-    ('b','RHFPodSupplyS41.UnloadCell(carrier,op,map)','IntVec3.Invalid'),
+    ('b','RHFPodSupplyS41.UnloadCell(carrier,op,map,deliverySlotsR063)','IntVec3.Invalid'),
     ('b','!occupied.Contains(engineer)','true'),
     ('j','Toils_Goto.GotoCell(TargetIndex.A,PathEndMode.OnCell)','Toils_General.Wait(0)'),
-    ('j','carrier.Faction!=op.PodCargoOwnerFactionS311','false'),
+    ('j','pawn.Faction==op.PodCargoOwnerFactionS311','false'),
     ('x','RaidersHaveFamilies.JobDriver_RHFPodCargoS41','Verse.AI.JobDriver_Wait'),
 ]
 orig=dict(p=P,b=B,j=J,role=ROLE,t=T,o=O,x=X,w=W)

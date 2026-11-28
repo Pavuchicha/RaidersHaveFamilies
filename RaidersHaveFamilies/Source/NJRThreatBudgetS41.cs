@@ -66,6 +66,11 @@ namespace RaidersHaveFamilies
                 if(mode!=null)independent=Convert.ToString(mode.GetValue(difficulty));
                 if(factor!=null)scale=Convert.ToString(factor.GetValue(difficulty),System.Globalization.CultureInfo.InvariantCulture);
             }
+            int colonists=0,standing=0;
+            foreach(Pawn p in map.mapPawns.FreeColonistsSpawned)
+            {colonists++;if(!p.Dead && !p.Downed)standing++;}
+            Log.Message("[NJR][R064][Population] spawnedFreeColonists="+colonists+" standing="+standing+
+                " wealth="+wealthAfter.ToString("F1")+" vanillaThreat="+after.ToString("F2"));
             Log.Message("[NJR][R061][Wealth] map="+System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(map)+
                 " tick="+Find.TickManager.TicksGame+" wealthBefore="+wealthBefore.ToString("F1")+
                 " wealthAfter="+wealthAfter.ToString("F1")+" storytellerWealth="+map.PlayerWealthForStoryteller.ToString("F1")+

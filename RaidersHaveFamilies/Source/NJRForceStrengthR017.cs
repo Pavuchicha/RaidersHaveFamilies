@@ -47,6 +47,7 @@ namespace RaidersHaveFamilies
                     {
                         PawnKindDef kind=option?.kind;
                         if(kind?.race?.race?.Humanlike!=true || kind.combatPower<=0f ||
+                           float.IsNaN(kind.combatPower) || float.IsInfinity(kind.combatPower) ||
                            result.Contains(kind))continue;
                         result.Add(kind);
                     }
@@ -54,7 +55,8 @@ namespace RaidersHaveFamilies
             if(result.Count==0)
             {
                 PawnKindDef basic=faction.def.basicMemberKind;
-                if(basic?.race?.race?.Humanlike==true && basic.combatPower>0f)
+                if(basic?.race?.race?.Humanlike==true && basic.combatPower>0f &&
+                   !float.IsNaN(basic.combatPower) && !float.IsInfinity(basic.combatPower))
                     result.Add(basic);
             }
             result.Sort((a,b)=>a.combatPower.CompareTo(b.combatPower));
@@ -62,7 +64,7 @@ namespace RaidersHaveFamilies
             return result;
         }
 
-        private static float RegularCombatCost(Faction faction)
+        internal static float RegularCombatCost(Faction faction)
         {
             List<PawnKindDef> kinds=CombatKinds(faction);
             if(kinds.Count==0)return 100f;
@@ -223,6 +225,55 @@ namespace RaidersHaveFamilies
             Log.Message("[NJR][R035][Roster] direct fire="+guns+"/"+humans+" target="+desired+" range24="+support+"/"+desiredSupport+" attempts="+attempts);
         }
 
+        // The mission owns the allocated roster budget. Native generation may
+        // leave points unused (especially the center-drop arrival multiplier).
+        // Complete the actual pre-arrival list, not a second raid or a tick job.
+        private static void SpendRosterR064(RHFStrikeParty party,List<Pawn> pawns)
+        {
+            List<PawnKindDef> kinds=CombatKinds(party.Faction);
+            if(kinds.Count==0)return;
+            float budget=Mathf.Max(0f,party.Points-party.SupplyBudget-party.AnimalBudgetS42-
+                party.LoadoutBudgetS42-party.PodCostR060);
+            float spent=0f;
+            foreach(Pawn pawn in pawns)
+                if(pawn?.Faction==party.Faction)spent+=Mathf.Max(0f,pawn.kindDef?.combatPower??0f);
+            int added=0;
+            float cheapest=kinds[0].combatPower;
+            if(float.IsNaN(cheapest) || float.IsInfinity(cheapest) || cheapest<=0f)return;
+            string stop="no affordable native combat kind";
+            // Every successful iteration consumes positive combatPower. No
+            // five-pawn cap; no loop retry on failed generation or invalid kind.
+            while(budget-spent>=cheapest)
+            {
+                Pawn soldier=null;
+                try
+                {
+                    soldier=PawnGenerator.GeneratePawn(kinds[0],party.Faction);
+                    float cost=soldier?.kindDef?.combatPower??0f;
+                    if(soldier==null || soldier.Faction!=party.Faction || soldier.RaceProps?.Humanlike!=true ||
+                       soldier.Spawned || soldier.IsWorldPawn() || pawns.Contains(soldier) ||
+                       cost<=0f || float.IsNaN(cost) || float.IsInfinity(cost) || cost>budget-spent)
+                    {
+                        if(soldier!=null && !soldier.Spawned && !soldier.IsWorldPawn() && !pawns.Contains(soldier))
+                            Find.WorldPawns.PassToWorld(soldier);
+                        stop="native candidate invalid or unaffordable";break;
+                    }
+                    pawns.Add(soldier);spent+=cost;added++;
+                }
+                catch(Exception e)
+                {
+                    if(soldier!=null && !soldier.Spawned && !soldier.IsWorldPawn() && !pawns.Contains(soldier))
+                        Find.WorldPawns.PassToWorld(soldier);
+                    stop="generation refused: "+e.Message;break;
+                }
+            }
+            if(spent>budget+0.01f)stop="native roster already exceeded allocation; no supplement";
+            Log.Message("[NJR][R064][RosterSpend] faction="+party.Faction.Name+
+                " budget="+budget.ToString("F2")+" spent="+spent.ToString("F2")+
+                " remaining="+(budget-spent).ToString("F2")+" cheapest="+cheapest.ToString("F2")+
+                " added="+added+" count="+pawns.Count+" stop="+stop);
+        }
+
         // Called at the native Arrive(List<Pawn>, IncidentParms) boundary,
         // AFTER the native PawnGroupMaker made its choices and BEFORE either
         // spawning or native MakeLords. This is the authoritative roster gate:
@@ -250,7 +301,10 @@ namespace RaidersHaveFamilies
                     if(QualifiedPodEngineer(pawn,party.Faction))
                     {hasEngineer=true;break;}
             if(humans>=minimum && (!requiresEngineer || hasEngineer))
-            {BalanceGroundRescue(op,party,pawns);PreparePodRosterR041(op,party,pawns);return;}
+            {
+                SpendRosterR064(party,pawns);
+                BalanceGroundRescue(op,party,pawns);PreparePodRosterR041(op,party,pawns);return;
+            }
             List<PawnKindDef> kinds=CombatKinds(party.Faction);
             if(kinds.Count==0)
             {
@@ -360,8 +414,10 @@ namespace RaidersHaveFamilies
                         "for funded VIP drop. Air extraction may fall back; "+
                         "check faction's native PawnKind labor tags.");
             }
+            SpendRosterR064(party,pawns);
             BalanceGroundRescue(op,party,pawns);
             PreparePodRosterR041(op,party,pawns);
+            humans=pawns.FindAll(p=>p?.Faction==party.Faction && p.RaceProps?.Humanlike==true).Count;
             Log.Message("[NJR][ForceR017] Native list before arrival: "+
                 party.Faction.Name+", required="+minimum+", actual="+humans+
                 ", native supplements="+added+", point commitment="+

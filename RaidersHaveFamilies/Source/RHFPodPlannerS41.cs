@@ -37,6 +37,75 @@ namespace RaidersHaveFamilies
                 op.BoardS41.PodEngineerS41=engineer;
         }
 
+        // R065: recover leases from the actual job, not a stale role or nominal
+        // engineer. Both the pre-release and post-release dispatchers use this.
+        // Only tasks on this mission's sites qualify; combat remains native.
+        internal static bool ProjectJobNameR065(string name)
+        {
+            return name!=null && (name.Contains("Construct") || name=="FinishFrame" ||
+                name=="HaulToContainer" || name=="Refuel");
+        }
+        internal static void KeepActiveEngineeringR065(RHFOperation op,Map map,
+            RHFTacticalBoardS41 board,IEnumerable<Pawn> crew,HashSet<Pawn> used,
+            HashSet<IntVec3> deliverySlots,int now,Func<Pawn,Thing,bool> wallSafe=null)
+        {
+            if(crew==null || op.PodLaunchCompleted || op.PodConstructionStage<1 || op.PodConstructionStage>3)return;
+            var claimed=new HashSet<Thing>();
+            foreach(Pawn p in crew)
+            {
+                if(used.Contains(p) || !RHFRescuePlannerS41.ActiveForRoleS41(p,map) ||
+                   p.Faction!=op.PodCargoOwnerFactionS311 || RHFCombatPlannerV125.IsCombatEmergencyJob(p))continue;
+                Job job=p.jobs?.curJob;
+                string name=job?.def?.defName;
+                if(ProjectJobNameR065(name))
+                {
+                    Thing site=null;
+                    foreach(Thing t in new[]{job.targetA.Thing,job.targetB.Thing,job.targetC.Thing})
+                    {
+                        if(t==null || t.Destroyed || !t.Spawned || t.Map!=map || t.Faction!=op.PodCargoOwnerFactionS311)continue;
+                        if((t is Blueprint_Build || t is Frame) &&
+                           (t.Position==op.PodLauncherCell || t.Position==op.PodCell || op.PlannedBarricadesR055.Contains(t.Position)))
+                        {site=t;break;}
+                        if(name=="Refuel" && t==op.PodLauncherThing){site=t;break;}
+                    }
+                    if(site!=null && op.PlannedBarricadesR055.Contains(site.Position) && wallSafe!=null && !wallSafe(p,site))
+                    {
+                        // Do not finish a wall that now closes on a VIP/worker outside.
+                        p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+                        continue;
+                    }
+                    if(site!=null && claimed.Add(site))
+                    {board.Assign(p,RHFRoleS41.Engineer,site,site.Position,now);used.Add(p);continue;}
+                }
+                if(name=="RHF_UnloadPodCargoS41" && job.targetA.Cell.IsValid &&
+                   !deliverySlots.Contains(job.targetA.Cell) && RHFPodSupplyS41.HasCargo(op,p) &&
+                   RHFPodSupplyS41.CanIssueUnloadR063(op,p,job.targetA.Cell))
+                {
+                    deliverySlots.Add(job.targetA.Cell);
+                    board.Assign(p,RHFRoleS41.PodSupply,null,job.targetA.Cell,now);used.Add(p);continue;
+                }
+                if(name=="NJR_MoveSealCargoR044" && job.targetA.Thing is Thing cargo &&
+                   !cargo.Destroyed && job.targetB.Cell.IsValid &&
+                   (p.carryTracker?.CarriedThing==cargo || (cargo.Spawned && cargo.Map==map && cargo.Position!=job.targetB.Cell)) &&
+                   (op.PodCargoStacksS41?.Contains(cargo)==true || NJRVipDebrisR045.IsDebris(cargo)))
+                {
+                    deliverySlots.Add(job.targetB.Cell);
+                    board.Assign(p,RHFRoleS41.PodSupply,cargo,job.targetB.Cell,now);used.Add(p);
+                }
+            }
+        }
+
+        internal static bool SiteClaimedR065(RHFTacticalBoardS41 board,HashSet<Pawn> used,Thing site)
+        {
+            if(site==null)return false;
+            foreach(Pawn p in used)
+            {
+                RHFOrderS41 order=board.For(p,false);
+                if(order?.Role==(int)RHFRoleS41.Engineer && order.Objective==site)return true;
+            }
+            return false;
+        }
+
         private static bool HasParallelOrder(RHFTacticalBoardS41 board,Pawn primary)
         {
             foreach(RHFOrderS41 order in board.Orders)
@@ -46,7 +115,7 @@ namespace RaidersHaveFamilies
 
         internal static void Plan(RHFOperation op,Map map,Pawn engineer,Thing work,int now,
             Pawn fortifier=null,Thing parallelWall=null,Pawn refueler=null,Thing launcher=null,
-            Pawn sealMover=null,Thing sealCargo=null,IntVec3 sealDestination=default)
+            Pawn sealMover=null,Thing sealCargo=null,IntVec3 sealDestination=default,Func<Pawn,Thing,bool> wallSafe=null)
         {
             if(op==null || map==null || op.Phase!=3 || op.Finished)return;
             RHFTacticalBoardS41 board=op.BoardS41 ??= new RHFTacticalBoardS41();
@@ -80,16 +149,19 @@ namespace RaidersHaveFamilies
                op.Vip.CanReach(vipOrder.Cell,PathEndMode.OnCell,Danger.Some))
                 assembly=vipOrder.Cell;
             var occupied=new HashSet<Pawn>();
+            var deliverySlotsR063=new HashSet<IntVec3>();
+            KeepActiveEngineeringR065(op,map,board,op.Squad,occupied,deliverySlotsR063,now,wallSafe);
             // Supplies arrived in soldier inventories, NOT as spawned loot.
             // Carriers must physically travel to the build site to unpack.
             if(op.PodConstructionStage>=1 && op.PodConstructionStage<=3 && op.Squad!=null)
             for(int i=0;i<op.Squad.Count;i++)
             {
                 Pawn carrier=op.Squad[i];
-                if(!RHFRescuePlannerS41.ActiveForRoleS41(carrier,map) ||
+                if(occupied.Contains(carrier) || !RHFRescuePlannerS41.ActiveForRoleS41(carrier,map) ||
                    !RHFPodSupplyS41.HasCargo(op,carrier))continue;
-                IntVec3 unload=RHFPodSupplyS41.UnloadCell(carrier,op,map);
+                IntVec3 unload=RHFPodSupplyS41.UnloadCell(carrier,op,map,deliverySlotsR063);
                 if(!unload.IsValid)continue;
+                deliverySlotsR063.Add(unload);
                 board.Assign(carrier,RHFRoleS41.PodSupply,null,unload,now);
                 occupied.Add(carrier);
             }
@@ -115,7 +187,7 @@ namespace RaidersHaveFamilies
                     occupied.Add(breacher);
                 }
             }
-            if(engineer!=null && !occupied.Contains(engineer) &&
+            if(engineer!=null && !occupied.Contains(engineer) && !SiteClaimedR065(board,occupied,work) &&
                RHFRescuePlannerS41.ActiveForRoleS41(engineer,map) &&
                op.PodConstructionStage>=1 && op.PodConstructionStage<=4 && work!=null &&
                !(work is Building hostileWall && hostileWall.Faction==Faction.OfPlayer) &&
@@ -124,14 +196,14 @@ namespace RaidersHaveFamilies
                 board.Assign(engineer,RHFRoleS41.Engineer,work,assembly,now);
                 occupied.Add(engineer);
             }
-            if(fortifier!=null && fortifier!=engineer && !occupied.Contains(fortifier) &&
+            if(fortifier!=null && fortifier!=engineer && !occupied.Contains(fortifier) && !SiteClaimedR065(board,occupied,parallelWall) &&
                parallelWall!=null && parallelWall.Spawned && parallelWall.Map==map &&
                RHFRescuePlannerS41.ActiveForRoleS41(fortifier,map))
             {
                 board.Assign(fortifier,RHFRoleS41.Engineer,parallelWall,assembly,now);
                 occupied.Add(fortifier);
             }
-            if(refueler!=null && refueler!=engineer && refueler!=fortifier && !occupied.Contains(refueler) &&
+            if(refueler!=null && refueler!=engineer && refueler!=fortifier && !occupied.Contains(refueler) && !SiteClaimedR065(board,occupied,launcher) &&
                launcher!=null && launcher.Spawned && launcher.Map==map &&
                RHFRescuePlannerS41.ActiveForRoleS41(refueler,map))
             {
@@ -170,7 +242,7 @@ namespace RaidersHaveFamilies
             if(op.Squad==null)return;
             // Guard slots are distinct accessible cells; do not overwrite an
             // engineer, escort or existing physical rescue job.
-            var positions=new HashSet<IntVec3>();
+            var positions=new HashSet<IntVec3>(deliverySlotsR063);
             if(assembly.IsValid)positions.Add(assembly);
             if(sealDestination.IsValid)positions.Add(sealDestination);
             ReserveWorkCellR041(engineer,work,map,positions,op);

@@ -1,0 +1,74 @@
+{
+  "base": "R061 5ad747b88048e10e59de88100606586b85b1f3cd",
+  "candidate": "R063-candidate",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "888bd94a0c08e6785c113eb04856a5149369482d26ee9bb97a924199ae99da58"
+    },
+    {
+      "path": "R063_CANDIDATE_CI_RESULTS.txt",
+      "sha256": "03d91824119f73d2a45d79ab6f79ce5d77fe84112274ba7dd12e84c1fa6f63f9"
+    },
+    {
+      "path": "R063_CANDIDATE_INSTALL_RU.txt",
+      "sha256": "7214296720dc0a8fc41ea4829352dd18361159b522b0b162b542113d620ea1d2"
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/Diagnostics/NJRTestRecorderR030.cs",
+      "sha256": "aa48373e0b9e15bf3b3ff6c6124c5aa8561383fd0c437b90779cc1bc651c29bf"
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/JobDriver_RHFPodCargoS41.cs",
+      "sha256": "afba43fc4b4f5ebd52841598cabefb0ba6d89087f21e6653aac8f4bf44f77aef"
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFPodPlannerS41.cs",
+      "sha256": "c36aad0650bff24830f7057b7974c615069bbba89c7f0bb68ac3981cacfb795a"
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFRescueRoleJobGiverS41.cs",
+      "sha256": "75916da6ceb8c771cf7fbd40b90b9afccbcacfe5fa88ffe9c1e444eb77633ea7"
+    },
+    {
+      "path": "RaidersHaveFamilies/Source/RHFVipEvacS311.cs",
+      "sha256": "b6a8f80807c33fd2cec9526e0b21981f823a301f158a90fb0fe2151a82a1efa4"
+    },
+    {
+      "path": "docs/NJR_R063_CANDIDATE_CARGO_RU.md",
+      "sha256": "2969c1486ec14083880d1f250ba6cb1c6808074c952a3797841b64a9089c367d"
+    },
+    {
+      "path": "tests/fixtures/r062_cargo_loop.json",
+      "sha256": "b7bf760fa87d4fa8df3ffe0a0345fd43b85da77909839f61dd5eea9bf39ffd27"
+    },
+    {
+      "path": "tests/njr_237_r034_firebreak.py",
+      "sha256": "25f68fd735214f141d5846e49b848feb86dedb5d0d19091c33667fc5ba7d49e0"
+    },
+    {
+      "path": "tests/njr_239_r037_rally_deadlock.py",
+      "sha256": "1d0d781b511b5a011c4a6dde7a9ee2014051fa78677c2eaa54852e6e68aa3846"
+    },
+    {
+      "path": "tests/njr_240_r038_reversible_suppression.py",
+      "sha256": "d33be87b82aa005ecdacfa479c86469f6c520b78fe73f034495115ef7a75e00b"
+    },
+    {
+      "path": "tests/njr_242_r040_vip_access_trace.py",
+      "sha256": "31ddb3c6f64ff17b80eec41ae69657c83e20d51ec38913ba26f644ba0e77d099"
+    },
+    {
+      "path": "tests/njr_257_r055_engineering_dispatch.py",
+      "sha256": "318cf15520d51ca39c3c38b37f77c69b6aa3527d4e565b639a82cc33e117b1f3"
+    },
+    {
+      "path": "tests/njr_264_r063_cargo_contract.py",
+      "sha256": "b3828d1042e3c9997560759f87b760a9757076b7a82d7a22c4ff6c869bddf79e"
+    },
+    {
+      "path": "tests/rhf_165_s41_inventory_pod_enemy_faction.py",
+      "sha256": "cfdcdf503c1cd053cb61fa7ac322f6b4d87a0b1706dca215f3f0571f5400bd8b"
+    }
+  ]
+}

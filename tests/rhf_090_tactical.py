@@ -19,7 +19,7 @@ assert 'RHF_BreachKit' not in tactics and 'TryBreachCharge(' not in ops
 assert 'ConsumeBreachKit' not in tactics and 'GenExplosion.DoExplosion' not in tactics
 assert 'party.Points - party.SupplyBudget' in ops
 assert 'party.SupplyBudget = RHFMod.Settings?.RoleEquipment == true' in ops
-assert 'Mathf.Min(300f, Mathf.Max(0f, party.Points * 0.12f))' in ops
+assert 'Mathf.Min(300f, Mathf.Max(0f, (party.Points-party.PodCostR060) * 0.12f))' in ops
 assert 'TryFactionMeleeFallback' in tactics and 'IsMeleeWeapon' in tactics
 assert 'kind.weaponTags' in tactics and 'def.weaponTags' in tactics
 assert 'pawn.equipment.Primary == null' not in tactics or 'pawn.equipment?.Primary == null' in tactics

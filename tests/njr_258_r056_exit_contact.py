@@ -41,7 +41,8 @@ assert 'UnsafeLineFrom(op,member,gun,cell)' in ac and 'member.CanReach(cell,Path
 assert 'state.AllowExposedExitR056' in ac and 'allowExposed && op.Phase==2 && op.PodLaunchCompleted' in ac
 assert 'FirstBlockedExitDoor(map,op,navigator)' in ac and 'NJRRescueRallyR033.NoteOnce(op,"[NJR][R056][Exit]' in ac
 post=p.split('private static bool PostLaunchCohortsR053',1)[1].split('private static void TryUnescortedExitR029',1)[0]
-assert post.count('RHFRoleS41.SuppressTurret')==2 and 'ReachableProgress(' not in post
+assert 'action.Actors.Contains(p)' in post and 'action.Actors.Contains(soldier)' in post and 'ReachableProgress(' not in post
+assert 'order.Role==(int)RHFRoleS41.SuppressTurret' in p.split('private static bool RecoveryOrderR065',1)[1].split('private static bool ExitActionCarriedR065',1)[0]
 assert 'pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180)' in j
 assert 'op.Phase==2 && op.PodLaunchCompleted ? pawn.Position!=order.Cell' in j
 print('PASS R056: recorded 159 deadlock plans, geometric next-door corridor, exit combat/physical access source contracts; no engine execution')
