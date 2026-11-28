@@ -43,7 +43,8 @@ assert 'parms.spawnCenter=IntVec3.Invalid;' in ops
 assert 'member?.Role == (int)RHFCombatRole.Escort ? -36 : 0' in ops
 # Personal panel not drawn, nor all stat rows exposed, for player faction.
 assert 'pawn.Faction.IsPlayer' in ui
-assert 'RHFCharacterTabSize.SetExpanded(__instance, foreign)' in ui
+assert 'nameof(Pawn.GetGizmos)' in ui and 'NJR: связи и значимость' in ui
+assert 'RHFCharacterTabSize.SetExpanded(__instance, foreign)' not in ui
 assert 'p.Faction != null && !p.Faction.IsPlayer' in ui
 # Missing-part medical path is not defined merely by an unclear dialogue confession.
 assert 'RecordMedicalMissingPart' in medical and 'LastResponsibleActor' in medical

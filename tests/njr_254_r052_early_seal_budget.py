@@ -39,7 +39,7 @@ assert 'cost+=op.SealCostR052' in o and 'effectivePoints-=cost' in o and 'Scribe
 assert 'CostListAdjusted(op.SealStuffR052,errorOnNullStuff:false)' in v and 'issuedUnits!=op.SealUnitsR052' in v
 assert 'op.BarricadesBuilt>=op.SealLimitR052' in v and 'owner,op.SealStuffR052??ThingDefOf.Steel' in v
 assert ac.index('earlyEngineer!=null && room==vip.Position.GetRoom(map)')<ac.index('tier>tierBest')
-assert 'earlyEngineer!=null || preDropsR069!=null)){noLane++;continue;}' in ac and 'now-op.EarlyPadProbeTickR052<150' in v
+assert 'earlyEngineer!=null || preDropsR069!=null)){noLane++;continue;}' in ac and 'now-op.EarlyPadProbeTickR052<(op.PreplannedSealsR069?15:150)' in v
 assert 'NativeAtSiteS311(map,cell,requested,op.PodCargoOwnerFactionS311)' in v
 assert 'NJREarlyWingR053.Reserve(op,map,captive,escortedDuringAssault,now)' in p and 'contacts.Count==0?1' in (s/'NJREarlyWingR053.cs').read_text()
 assert 'AssignEarlyR052' in v and 'EndCurrentJob(JobCondition.InterruptForced,false)' in v

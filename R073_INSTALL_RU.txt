@@ -1,0 +1,4 @@
+NJR R073 — распаковать в корень репозитория поверх R072.
+Summary: R073: Prioritize landing contact and parallel seals, fund CE ground kits
+Подробности: docs/NJR_R073_LANDING_CONTACT_GROUND_KIT_RU.md
+Предсборочные проверки: 127/129 первый прогон, 2 исправленных контракта прошли повторно, дополнительные профильные проверки пройдены. DLL/игра не проверены.

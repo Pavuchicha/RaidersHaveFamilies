@@ -178,7 +178,7 @@ namespace RaidersHaveFamilies
 
             if (member.Role == (int)RHFCombatRole.Breacher)
             {
-                if(!IssueBreachAxe(pawn,party))
+                if(NJRGroundKitR073.ProtectedHeavy(party,pawn) || !IssueBreachAxe(pawn,party))
                     member.Role=(int)RHFCombatRole.Assault;
             }
             else if (member.Role == (int)RHFCombatRole.Medic)
@@ -193,6 +193,7 @@ namespace RaidersHaveFamilies
             if (member.Role == (int)RHFCombatRole.Cover && member.WeaponMissing)
                 member.Role = (int)RHFCombatRole.Assault;
             NJRAdaptiveLoadoutsS42.Equip(op,party,member);
+            NJRGroundKitR073.EnsureShieldAfterGear(pawn,party);
             NJRCombatGenerationR070.ApplyAfterGear(op,party,pawn);
         }
 

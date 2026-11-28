@@ -61,6 +61,6 @@ assert 'DefDatabase<TraitDef>.AllDefsListForReading' in profile and 'ProtectedTr
 assert 'endlessgrowth' in profile and 'insaneskills' in profile and 'Harmony.GetPatchInfo(m)' in profile
 assert 'QualityCategory.Excellent' in profile and 'delta>GearRemaining(party)' in profile and 'if(CombatExtended && ranged)' in gear
 assert 'RecipeDef recipe' in profile and 'fixedParts.Contains(part.def)' in profile and 'item.techLevel>party.Faction.def.techLevel' in profile
-assert 'NJRAdaptiveLoadoutsS42.Equip(op,party,member);\n            NJRCombatGenerationR070.ApplyAfterGear' in tactical
+assert 'NJRAdaptiveLoadoutsS42.Equip(op,party,member);\n            NJRGroundKitR073.EnsureShieldAfterGear(pawn,party);\n            NJRCombatGenerationR070.ApplyAfterGear' in tactical
 assert 'LowTech(party.Faction)?PawnsArrivalModeDefOf.EdgeWalkIn:null' in ops
 print('PASS R070: independent perimeter/short approach/budget models; source contracts; runtime and build UNVERIFIED')

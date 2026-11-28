@@ -271,6 +271,7 @@ namespace RaidersHaveFamilies
             if(op.Type==(int)RHFOperationType.Vengeance &&
                points>=8500f && seed%9==0 && party.HeavyWeaponsIssuedS42==0 &&
                NJROrbitalSupportS42.TryIssue(party,member))return;
+            if(NJRGroundKitR073.ProtectedHeavy(party,pawn) || (pawn.equipment.Primary?.def?.IsMeleeWeapon==true && NJRGroundKitR073.WearingShield(pawn)))return;
             if(CombatExtended && ranged)
             {
                 if(!primitive && points>=1700f)party.LoadoutSpentS42+=ArmorUpgrade(pawn,party,heavyTier);

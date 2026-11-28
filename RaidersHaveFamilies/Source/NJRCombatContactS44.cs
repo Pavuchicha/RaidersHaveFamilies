@@ -114,7 +114,13 @@ namespace RaidersHaveFamilies
                 return null;
             Map map=soldier.Map;
             Thing enemy=VisibleContact(soldier,op,anchor,radius,withdrawing,true);
-            if(enemy==null)return null;
+            return EngageTargetR073(soldier,op,enemy,mayManeuver,radius);
+        }
+
+        internal static Job EngageTargetR073(Pawn soldier,RHFOperation op,Thing enemy,bool mayManeuver,int radius)
+        {
+            Map map=soldier?.Map;
+            if(map==null || enemy==null || !enemy.Spawned || enemy.Map!=map || enemy.Destroyed || soldier.WorkTagIsDisabled(WorkTags.Violent))return null;
             int distance=(soldier.Position-enemy.Position).LengthHorizontalSquared;
             float weaponRange=RHFCombatPlannerV125.WeaponRange(soldier);
             if(weaponRange>0f && distance<=weaponRange*weaponRange &&

@@ -181,47 +181,24 @@ namespace RaidersHaveFamilies
         }
     }
 
-    // The original implementation enlarged EVERY character tab, including
-    // player colonists. Apply extra space only while a non-player humanlike
-    // character is selected, and restore the vanilla size when selection changes.
-    public static class RHFCharacterTabSize
+    // R073: do not draw a panel over ITab_Pawn_Character. The vanilla
+    // character tab keeps its own layout; the detail command is in the
+    // separate selected-pawn gizmo strip, and rank remains in the info card.
+    [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
+    public static class RHFCharacterDetailsCommandR073
     {
-        private static readonly HashSet<ITab_Pawn_Character> Expanded =
-            new HashSet<ITab_Pawn_Character>();
-
-        public static void SetExpanded(ITab_Pawn_Character tab, bool expand)
-        {
-            if (tab == null) return;
-            bool already = Expanded.Contains(tab);
-            if (already == expand) return;
-            Vector2 size = RHFRankUI.GetSize(tab);
-            if (size.y <= 0f) return;
-            RHFRankUI.SetSize(tab, new Vector2(size.x, size.y + (expand ? 97f : -97f)));
-            if (expand) Expanded.Add(tab);
-            else Expanded.Remove(tab);
-        }
-    }
-
-    [HarmonyPatch(typeof(ITab_Pawn_Character), "FillTab")]
-    public static class RHFCharacterTabDisplay
-    {
-        [HarmonyPrefix]
-        public static void Prefix(ITab_Pawn_Character __instance)
-        {
-            Pawn pawn = Find.Selector?.SingleSelectedThing as Pawn;
-            bool foreign = pawn != null && pawn.Faction != null &&
-                !pawn.Faction.IsPlayer && pawn.RaceProps != null && pawn.RaceProps.Humanlike;
-            RHFCharacterTabSize.SetExpanded(__instance, foreign);
-        }
-
         [HarmonyPostfix]
-        public static void Postfix(ITab_Pawn_Character __instance)
+        public static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> __result,Pawn __instance)
         {
-            Pawn p = Find.Selector?.SingleSelectedThing as Pawn;
-            if (p == null || p.Faction == null || p.Faction.IsPlayer) return;
-            Vector2 size = RHFRankUI.GetSize(__instance);
-            if (size.x < 100f || size.y < 120f) return;
-            RHFRankUI.DrawStatus(new Rect(17f, size.y - 96f, size.x - 34f, 87f), p);
+            if(__result!=null)foreach(Gizmo g in __result)yield return g;
+            Pawn p=__instance;
+            if(RHFMod.Settings?.Enabled!=true || p?.Faction==null || p.Faction.IsPlayer || p.RaceProps?.Humanlike!=true)yield break;
+            yield return new Command_Action
+            {
+                defaultLabel="NJR: связи и значимость",
+                defaultDesc=RHFRankUI.Short(p),
+                action=()=>RHFRankUI.OpenDetails(p)
+            };
         }
     }
 

@@ -514,6 +514,9 @@ namespace RaidersHaveFamilies
             // assigned slot. Do not cancel native emergency / reload jobs.
             if(e.Recovering.Contains(p) || NativeSuppression(p)==true)
                 return JobFor(JobDefOf.Wait_Combat,p.Position,60);
+            Job alternate=NJRGroundKitR073.AlternateWeapon(p);
+            if(alternate!=null)return alternate;
+            if(NJRGroundKitR073.Dry(p) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))return JobFor(JobDefOf.AttackMelee,e.Gun,180);
             Thing target=FireTarget(p,op,e);
             if(target!=null){TrackTarget(e,target);return JobFor(JobDefOf.AttackStatic,target,360);}
             if((p.Position-e.Gun.Position).LengthHorizontalSquared<=2 &&

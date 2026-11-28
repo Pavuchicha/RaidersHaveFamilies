@@ -998,6 +998,8 @@ namespace RaidersHaveFamilies
             RHFOperation op=RHFOffenseDirectorS41.MissionFor(pawn);
             RHFOrderS41 order=op?.OffenseBoardS41?.For(pawn,false);
             if(order==null)return null;
+            Job alternate=NJRGroundKitR073.AlternateWeapon(pawn);
+            if(alternate!=null)return alternate;
             IntVec3 contactGoal=order.Objective!=null && order.Objective.Spawned &&
                 order.Objective.Faction==Faction.OfPlayer &&
                 (!(order.Objective is Pawn) || GenSight.LineOfSight(

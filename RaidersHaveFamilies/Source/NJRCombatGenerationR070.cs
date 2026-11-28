@@ -62,6 +62,7 @@ namespace RaidersHaveFamilies
                     if(!RHFTactical.IsBreachAxe(p) && RHFTactical.IssueBreachAxe(p,party))actual++;
                 }
             }
+            NJRGroundKitR073.Prepare(party,fresh);
             if(!NJRForceCompositionS42.LowTech(party.Faction) && party.Points>=4500f)
             {
                 float implantBudget=GearRemaining(party)*0.30f;

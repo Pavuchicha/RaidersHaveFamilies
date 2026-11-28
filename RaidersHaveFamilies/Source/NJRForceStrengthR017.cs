@@ -602,6 +602,8 @@ namespace RaidersHaveFamilies
             RHFStrikeParty party=RHFOperationController.ActiveRaidParty(map,operation);
             NJRForceStrengthR017.CompleteGeneratedRoster(operation,party,pawns);
             NJRCombatGenerationR070.Prepare(operation,party,pawns);
+            if(operation!=null && party?.Drop==true && party.Role==(int)RHFStrikeRole.Rescue && pawns!=null)
+                foreach(Pawn p in pawns)if(p?.Faction==party.Faction && p.RaceProps?.Humanlike==true && !operation.PendingDropR073.Contains(p))operation.PendingDropR073.Add(p);
             NJRForceStrengthR017.AuditArrival(party,pawns,parms);
         }
     }

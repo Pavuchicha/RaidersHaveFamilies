@@ -51,6 +51,12 @@ namespace RaidersHaveFamilies
                RHFCombatPlannerV125.IsCombatEmergencyJob(pawn))return null;
             RHFOperation op=RHFRescuePlannerS41.MissionFor(pawn.Map,pawn);
             if(op==null || op.BoardS41==null)return null;
+            Job alternate=NJRGroundKitR073.AlternateWeapon(pawn);
+            if(alternate!=null)return alternate;
+            // Local landing contact supersedes EVERY construction and supply role.
+            // Rescued VIPs and emergency CE jobs remain protected.
+            if(NJRPodContactR073.Fighting(op) && op.Squad.Contains(pawn) && op.Freed?.Contains(pawn)!=true && !(pawn.carryTracker?.CarriedThing is Pawn))
+                return NJRPodContactR073.CombatJob(pawn,op) ?? Task(JobDefOf.Wait_Combat,pawn.Position,15);
             Job counter=NJRPrisonerDefenseR047.Counter(op,pawn);
             if(counter!=null)return counter;
             // S4.1-A/E: Phase 3 orders are authored by RHFPodPlannerS41.
@@ -324,6 +330,7 @@ namespace RaidersHaveFamilies
                         GenSight.LineOfSight(pawn.Position,turret.Position,pawn.Map) &&
                         !RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,turret);
                     if(canShoot)return Task(JobDefOf.AttackStatic,turret,180);
+                    if(NJRGroundKitR073.Dry(pawn) && pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180);
                     if(op.Phase==2 && op.PodLaunchCompleted &&
                        (pawn.Position-turret.Position).LengthHorizontalSquared==1 &&
                        pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180);

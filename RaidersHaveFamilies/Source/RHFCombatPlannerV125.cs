@@ -358,7 +358,7 @@ namespace RaidersHaveFamilies
         internal static float WeaponRange(Pawn pawn)
         {
             if (pawn?.equipment?.Primary?.def?.IsRangedWeapon != true ||
-                NJRAdaptiveLoadoutsS42.UtilityWeaponR066(pawn.equipment.Primary.def)) return 0f;
+                NJRAdaptiveLoadoutsS42.UtilityWeaponR066(pawn.equipment.Primary.def) || NJRGroundKitR073.Dry(pawn)) return 0f;
             List<VerbProperties> verbs = pawn.equipment.Primary.def.Verbs;
             float range = 0f;
             if (verbs != null)
@@ -393,6 +393,7 @@ namespace RaidersHaveFamilies
                 name.IndexOf("SeekCover",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("Flee",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("Reload",StringComparison.OrdinalIgnoreCase)>=0 ||
+                name.IndexOf("EquipFromInventory",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("MaintainPosture",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("HunkerDown",StringComparison.OrdinalIgnoreCase)>=0;
         }

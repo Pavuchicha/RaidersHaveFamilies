@@ -49,6 +49,7 @@ namespace RaidersHaveFamilies
         public float LoadoutSpentS42;
         public float ProfileBudgetR070, ProfileSpentR070;
         public int HeavyWeaponsIssuedS42;
+        public int HeavyGroundIssuedR073;
         public int BreachKits;
         public int Medics;
         public int UnarmedCount;
@@ -78,6 +79,7 @@ namespace RaidersHaveFamilies
             Scribe_Values.Look(ref ProfileBudgetR070,"njrProfileBudgetR070",0f);
             Scribe_Values.Look(ref ProfileSpentR070,"njrProfileSpentR070",0f);
             Scribe_Values.Look(ref HeavyWeaponsIssuedS42,"njrHeavyIssuedS42",0);
+            Scribe_Values.Look(ref HeavyGroundIssuedR073,"njrHeavyGroundIssuedR073",0);
             Scribe_Values.Look(ref BreachKits, "breachKits", 0);
             Scribe_Values.Look(ref Medics, "medics", 0);
             Scribe_Values.Look(ref UnarmedCount, "unarmed", 0);
@@ -107,6 +109,7 @@ namespace RaidersHaveFamilies
         public Faction SecondSponsor;
         public List<Pawn> Targets = new List<Pawn>();
         public List<Pawn> Squad = new List<Pawn>();
+        public List<Pawn> PendingDropR073 = new List<Pawn>();
         public List<Pawn> Freed = new List<Pawn>();
         public List<RHFEscortLink> Escorts = new List<RHFEscortLink>();
         public int EscapedWithEscort;
@@ -210,6 +213,7 @@ namespace RaidersHaveFamilies
             Scribe_References.Look(ref SecondSponsor, "secondSponsor");
             Scribe_Collections.Look(ref Targets, "targets", LookMode.Reference);
             Scribe_Collections.Look(ref Squad, "squad", LookMode.Reference);
+            Scribe_Collections.Look(ref PendingDropR073,"njrPendingDropR073",LookMode.Reference);
             Scribe_Collections.Look(ref Freed, "freed", LookMode.Reference);
             Scribe_Collections.Look(ref Escorts, "rhfEscortsV11", LookMode.Deep);
             Scribe_Values.Look(ref EscapedWithEscort, "rhfEvacuatedV11", 0);
@@ -302,6 +306,7 @@ namespace RaidersHaveFamilies
                 if (NativeAnimalsS41 == null) NativeAnimalsS41 = new List<Pawn>();
                 if (Targets == null) Targets = new List<Pawn>();
                 if (Squad == null) Squad = new List<Pawn>();
+                if(PendingDropR073==null)PendingDropR073=new List<Pawn>();
                 if (Freed == null) Freed = new List<Pawn>();
                 if (Escorts == null) Escorts = new List<RHFEscortLink>();
                 if (Diversion == null) Diversion = new List<Pawn>();
@@ -329,6 +334,7 @@ namespace RaidersHaveFamilies
         private RHFStrikeParty activeParty;
         private List<RHFOperation> operations = new List<RHFOperation>();
         private int nextDecision;
+        private int nextPodDecisionR073;
         private sealed class RHFDropCaptureV136
         {
             internal readonly Dictionary<Faction,HashSet<int>> Before =
@@ -714,16 +720,16 @@ namespace RaidersHaveFamilies
         // members of the exact hired rescue faction, not unrelated enemies.
         private void RecoverLateDropRescuers(RHFOperation op,int now)
         {
-            if(op==null || !op.Deployed || op.Type!=(int)RHFOperationType.Rescue ||
-               !DropCapture.TryGetValue(op,out RHFDropCaptureV136 capture) ||
-               now>capture.UntilTick)return;
+            if(op==null || !op.Deployed || op.Type!=(int)RHFOperationType.Rescue)return;
+            bool exact=op.PendingDropR073.Count>0;
+            DropCapture.TryGetValue(op,out RHFDropCaptureV136 capture);
+            if(!exact && (capture==null || now>capture.UntilTick))return;
             int recovered=0;
-            foreach(Pawn pawn in map.mapPawns.AllPawnsSpawned)
+            foreach(Pawn pawn in exact? (IEnumerable<Pawn>)op.PendingDropR073 : map.mapPawns.AllPawnsSpawned)
             {
-                if(pawn==null || !pawn.Spawned || pawn.Dead ||
+                if(pawn==null || !pawn.Spawned || pawn.Map!=map || pawn.Dead ||
                    pawn.RaceProps?.Humanlike!=true || pawn.Faction==null ||
-                   !capture.Before.TryGetValue(pawn.Faction,out HashSet<int> before) ||
-                   before.Contains(pawn.thingIDNumber) ||
+                   (!exact && (!capture.Before.TryGetValue(pawn.Faction,out HashSet<int> before) || before.Contains(pawn.thingIDNumber))) ||
                    op.Squad.Contains(pawn) || op.Diversion.Contains(pawn))continue;
                 bool otherOperation=false;
                 foreach(RHFOperation other in operations)
@@ -743,6 +749,7 @@ namespace RaidersHaveFamilies
                 RHFTactical.Register(op,rescueParty,pawn);
                 recovered++;
             }
+            op.PendingDropR073.RemoveAll(p=>p==null || p.Dead || op.Squad.Contains(p));
             if(recovered>0)
                 Log.Message("[RHF][DropV136] Registered "+recovered+
                     " late rescue pawns; mission now has "+op.Squad.Count+
@@ -1246,8 +1253,18 @@ namespace RaidersHaveFamilies
                 if (!developerOperation) return;
             }
             int now = Find.TickManager.TicksGame;
-            if (now < nextDecision) return;
-            nextDecision = now + DecisionInterval;
+            bool regular=now>=nextDecision;
+            bool rapid=now>=nextPodDecisionR073;
+            bool landingPulse=false;
+            if(!regular && !rapid)
+            {
+                foreach(RHFOperation pending in operations)
+                    if(NJRPodContactR073.Eligible(pending) && pending.PendingDropR073.Exists(p=>p!=null && p.Spawned && p.Map==map && !pending.Squad.Contains(p)))
+                    {landingPulse=true;break;}
+                if(!landingPulse)return;
+            }
+            if(regular)nextDecision=now+DecisionInterval;
+            if(rapid)nextPodDecisionR073=now+5;
             for (int i=operations.Count-1; i>=0; i--)
             {
                 RHFOperation op = operations[i];
@@ -1255,6 +1272,9 @@ namespace RaidersHaveFamilies
                     now - op.CreatedTick > MaxOperationDuration)
                 { if(op!=null)RHFOffenseDirectorS41.End(op,map);
                   operations.RemoveAt(i); continue; }
+                bool fastPod=NJRPodContactR073.Eligible(op);
+                if(!regular && !fastPod)continue;
+                if(landingPulse && !op.PendingDropR073.Exists(p=>p!=null && p.Spawned && p.Map==map && !op.Squad.Contains(p)))continue;
                 if (now >= op.SpawnTick && !op.Deployed && op.Parties.Count > 0)
                 {
                     if (!Deploy(op))
@@ -1288,7 +1308,10 @@ namespace RaidersHaveFamilies
                 if (now < op.SpawnTick) continue;
                 // Recover airdropped rescue pawns before the Phase 0 empty-squad
                 // deadline can drop the mission and leave vanilla AssaultColony.
-                RecoverLateDropRescuers(op,now);
+                int beforeArrival=op.Squad.Count;
+                if(regular || op.PendingDropR073.Count>0)RecoverLateDropRescuers(op,now);
+                bool arrived=beforeArrival!=op.Squad.Count;
+                if(arrived)NJRPodContactR073.Invalidate(op);
                 if (op.Phase == 0)
                 {
                     if (op.Squad.Count == 0)
@@ -1304,7 +1327,18 @@ namespace RaidersHaveFamilies
                 if (op.CombinedStrike) SplitRescueWing(op);
                 // One source of truth for rescue authority. Reconcile late
                 // capsule arrivals before AI gets another assault ThinkTree tick.
-                RHFRescueCommandV124.OnDeploy(this, op, true);
+                if(regular || arrived || op.PhaseStartTick==now)RHFRescueCommandV124.OnDeploy(this, op, true);
+                // Check the landing room before assigning ANY engineering or
+                // release work. A contact pauses the whole construction operation.
+                if(NJRPodContactR073.Pulse(op,map,now))
+                {
+                    op.LastProgressTick=now;op.PodStageStartedTickS311=now;
+                    NJRPrisonerDefenseR047.Pulse(op,now);
+                    continue;
+                }
+                // Fast local contact scans; only run expensive engineering
+                // replans at 15 ticks, not the 5-tick contact cadence.
+                if(!regular && fastPod && !NJRPodContactR073.TakePlanPulse(op,now))continue;
                 // Opposite-flank diversion uses its own tactical board and Lords.
                 if(op.Diversion!=null && op.Diversion.Count>0)
                     RHFOffenseDirectorS41.Tick(op,map,now);

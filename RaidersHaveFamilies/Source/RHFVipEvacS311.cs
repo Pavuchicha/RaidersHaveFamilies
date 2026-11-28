@@ -150,6 +150,10 @@ namespace RaidersHaveFamilies
                 return;
             RHFStrikeParty party = NativeRescueOwnerS311(op);
             if (party == null || op.Squad == null) return;
+            // A drop may open in several frames. Wait for the exact already
+            // generated carriers rather than failing the paid payload on the
+            // first pawn. A dead or delayed pod cannot wait forever.
+            if(op.PendingDropR073.Count>0 && now-op.SpawnTick<2400)return;
             Pawn owner = null;
             foreach (Pawn pawn in op.Squad)
                 if (NativeAliveS311(pawn, map) && pawn.Faction == party.Faction)
@@ -607,7 +611,7 @@ namespace RaidersHaveFamilies
                 if(op.PodConstructionStage>=4 || op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052)return null;
                 if(op.PodConstructionStage>=3 && !op.PreplannedSealsR069)return null; // legacy: no new walls once both transport structures exist
                 // Retry after cargo unloading, a door breach or room topology change.
-                if(op.FortifyStartedTick>0 && now-op.FortifyStartedTick<150)return null;
+                if(op.FortifyStartedTick>0 && now-op.FortifyStartedTick<(op.PreplannedSealsR069?15:150))return null;
                 IntVec3 best=IntVec3.Invalid;ThingDef bestDef=null;int bestScore=int.MaxValue;int candidates=0,viable=0,noBenefit=0,noPocket=0,noWorker=0;
                 IntVec3 deferred=IntVec3.Invalid;int deferredScore=int.MinValue;HashSet<IntVec3> deferredPocket=null;
                 var geometry=new SealGeometryR049(op,map);
@@ -886,7 +890,7 @@ namespace RaidersHaveFamilies
             if(launcher==null || pod==null)return;
             if(op.PodConstructionStage==0)
             {
-                if(op.EarlyPadProbeTickR052>=0 && now-op.EarlyPadProbeTickR052<150)return;
+                if(op.EarlyPadProbeTickR052>=0 && now-op.EarlyPadProbeTickR052<(op.PreplannedSealsR069?15:150))return;
                 op.EarlyPadProbeTickR052=now;
                 if(!op.PodPrisonAnchorR043.IsValid)op.PodPrisonAnchorR043=op.Vip.Position;
                 Pawn probe=null;
@@ -898,8 +902,7 @@ namespace RaidersHaveFamilies
                 IntVec3 lc=op.PodLauncherCell,pc=op.PodCell;
                 if(op.PreplannedSealsR069)
                 {
-                    if(lc.GetRoom(map)==op.Vip.Position.GetRoom(map) ||
-                       !probe.CanReach(lc,PathEndMode.Touch,Danger.Deadly) || !probe.CanReach(pc,PathEndMode.Touch,Danger.Deadly))return;
+                    if(!probe.CanReach(lc,PathEndMode.Touch,Danger.Deadly) || !probe.CanReach(pc,PathEndMode.Touch,Danger.Deadly))return;
                 }
                 else if(!NJRRescueAccessR040.TryEarlyPadR051(op,map,op.Vip,probe,launcher,pod,out lc,out pc))return;
                 op.PodLauncherCell=lc;op.PodCell=pc;op.PodConstructionStage=1;op.PodStageStartedTickS311=now;
@@ -1098,6 +1101,11 @@ namespace RaidersHaveFamilies
                     AssignEarlyR052(op.BoardS41,p,RHFRoleS41.Engineer,site,c,now);used.Add(p);break;
                 }
             }
+            if(op.PreplannedSealsR069)
+            {
+                DispatchPaidSealsR073(op,vip,builders,used,now,early);
+                return;
+            }
             // Plan additional independent safe walls before the first completes.
             // At most two new geometry probes per 150 ticks, the second only
             // after a real new blueprint. All planned walls enter the proof.
@@ -1147,6 +1155,51 @@ namespace RaidersHaveFamilies
                     RHFPodSupplyS41.RememberSealPocketR044(op,primary,primaryPocket);
                 }
                 if(op.PlannedBarricadesR055.Count<=before)break;
+            }
+        }
+
+        // Every paid gate is tried independently. A deferred VIP gate or a
+        // chunk blocking one gate must not stop other safe walls in the same pulse.
+        private void DispatchPaidSealsR073(RHFOperation op,Pawn vip,List<Pawn> builders,HashSet<Pawn> used,int now,bool early)
+        {
+            if(op.SealTargetsR069==null || builders.Count==0 || op.PodConstructionStage>=4)return;
+            if(op.ParallelSealProbeTickR055>=0 && now-op.ParallelSealProbeTickR055<15)return;
+            op.ParallelSealProbeTickR055=now;
+            IntVec3 primary=op.BarricadeCell;int started=op.FortifyStartedTick;
+            Pawn pinned=op.BoardS41.PodEngineerS41;
+            var primaryPocket=RHFPodSupplyS41.SealPocketR044(op);
+            try
+            {
+                foreach(IntVec3 cell in op.SealTargetsR069)
+                {
+                    if(op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052)break;
+                    if(op.CompletedBarricades.Contains(cell) || op.PlannedBarricadesR055.Contains(cell) || cell==primary)continue;
+                    Pawn worker=null;
+                    foreach(Pawn p in builders)
+                    {
+                        if(!NativeAliveS311(p,map) || !p.CanReach(cell,PathEndMode.Touch,Danger.Deadly) || !NativePrepareEngineerS41(p))continue;
+                        if(worker==null)worker=p;
+                        if(!used.Contains(p) && !BusyProjectR055(p)){worker=p;break;}
+                    }
+                    if(worker==null)continue;
+                    op.BarricadeCell=cell;op.FortifyStartedTick=now;
+                    op.BoardS41.PodEngineerS41=worker;
+                    Thing site=NativeFortificationWorkS41(op,vip,op.PodCargoOwnerFactionS311,now,worker,null,out Pawn mover,out Thing cargo,out IntVec3 dest,early,used);
+                    if(mover!=null && cargo!=null && dest.IsValid && !used.Contains(mover) && (!early || NJREarlyWingR053.IsBuilderWing(op,mover)))
+                    {AssignEarlyR052(op.BoardS41,mover,RHFRoleS41.PodSupply,cargo,dest,now);used.Add(mover);}
+                    if(site==null || RHFPodPlannerS41.SiteClaimedR065(op.BoardS41,used,site))continue;
+                    foreach(Pawn p in builders)
+                    {
+                        if(used.Contains(p) || BusyProjectR055(p,site) || !NativeAliveS311(p,map) || !p.CanReach(site,PathEndMode.Touch,Danger.Deadly) || !NativePrepareEngineerS41(p))continue;
+                        if(!ProjectJobR055(p,site) && RHFPodPlannerS41.WorkJob(p,site)==null)continue;
+                        AssignEarlyR052(op.BoardS41,p,RHFRoleS41.Engineer,site,site.Position,now);used.Add(p);break;
+                    }
+                }
+            }
+            finally
+            {
+                op.BarricadeCell=primary;op.FortifyStartedTick=started;op.BoardS41.PodEngineerS41=pinned;
+                RHFPodSupplyS41.RememberSealPocketR044(op,primary,primaryPocket);
             }
         }
 
