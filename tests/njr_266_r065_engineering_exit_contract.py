@@ -32,7 +32,7 @@ assert json.loads((root/'tests/fixtures/r062_cargo_loop.json').read_text())['cou
 assert 'KeepActiveEngineeringR065(op,map,board,op.Squad,occupied,deliverySlotsR063,now,wallSafe)' in pod
 assert pod.index('KeepActiveEngineeringR065(op,map,board,op.Squad')<pod.index('IntVec3 unload=RHFPodSupplyS41.UnloadCell')
 assert 'job.targetC.Thing' in pod and 'wallSafe(p,site)' in pod and 'SiteClaimedR065' in vip
-assert 'probe<2' in vip and 'op.PlannedBarricadesR055.Count<=before' in vip
+assert 'probe<(op.PreplannedSealsR069?8:2)' in vip and 'op.PlannedBarricadesR055.Count<=before' in vip
 assert 'action.Actors.Contains(soldier)' in exit and 'now-action.LastProgress<1200' in exit
 assert 'ChooseAlternateR065' in exit and 'RejectExitActionR065(op,action.Target,now)' in exit
 assert 'RejectedExitR065' in access and 'navigator.CanReach(member.Position' in access

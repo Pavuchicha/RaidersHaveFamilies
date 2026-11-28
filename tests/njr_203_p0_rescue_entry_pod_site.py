@@ -50,7 +50,7 @@ assert 'ValidGuardCell(previous.Cell,op,map,positions)' in pod
 assert 'InFootprint(cell,op.PodCell,' in pod
 assert 'NJRPodSiteClearS41.ReservedFootprint(op,c)' in supply
 # Narrow actual passages, not decorative lawn walls, with bounded job time.
-assert 'if(!throat && !adjacentDoor)continue;' in air
+assert 'if(!op.PreplannedSealsR069 && !throat && !adjacentDoor)continue;' in air
 assert 'CanSealR041(op,vip,cell,protectedRoom,out HashSet<IntVec3> candidatePocket)' in air
 assert 'reserved.Contains(c)' in air and '!seen.Contains(vip.Position)' in air
 assert 'op.PodStageStartedTickS311 = now;' in air

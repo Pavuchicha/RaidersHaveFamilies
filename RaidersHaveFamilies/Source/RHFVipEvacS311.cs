@@ -44,7 +44,7 @@ namespace RaidersHaveFamilies
             for (int i = 0; i < op.Squad.Count; i++)
             {
                 Pawn p = op.Squad[i];
-                if (p==excluded || p==excluded2 || p?.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044" || !NativeAliveS311(p, map) || (pocket!=null && !pocket.Contains(p.Position)) || p.Faction != party.Faction ||
+                if (p==excluded || p==excluded2 || (op.Phase==1 && (p==op.BoardS41?.Breacher || NJREarlyWingR053.IsAssault(op,p))) || p?.jobs?.curJob?.def?.defName=="NJR_MoveSealCargoR044" || !NativeAliveS311(p, map) || (pocket!=null && !pocket.Contains(p.Position)) || p.Faction != party.Faction ||
                     p.InMentalState || RHFCombatPlannerV125.IsCombatEmergencyJob(p) ||
                     p.health?.capacities == null ||
                     !p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
@@ -160,13 +160,14 @@ namespace RaidersHaveFamilies
                 if (NativeAliveS311(pawn, map) && pawn.Faction == party.Faction)
                 { owner = pawn; break; }
             if (owner == null) return; // Droppods can arrive several ticks later.
+            RHFTactical.EnsureBreachTeam(op,map);
             ThingDef launcher = DefDatabase<ThingDef>.GetNamedSilentFail("PodLauncher");
             ThingDef pod = DefDatabase<ThingDef>.GetNamedSilentFail("TransportPod");
             CompProperties_Refuelable fuelProps =
                 launcher?.GetCompProperties<CompProperties_Refuelable>();
             int fuel = fuelProps == null ? 0 : Mathf.CeilToInt(fuelProps.fuelCapacity);
             int steel = FieldCost(launcher, ThingDefOf.Steel) +
-                FieldCost(pod, ThingDefOf.Steel) + (op.FortifyPrison && op.SealCountR052==0 ? 20 : 0);
+                FieldCost(pod, ThingDefOf.Steel) + (op.FortifyPrison && !op.PreplannedSealsR069 && op.SealCountR052==0 ? 20 : 0);
             int components = FieldCost(launcher, ThingDefOf.ComponentIndustrial) +
                 FieldCost(pod, ThingDefOf.ComponentIndustrial);
             if (launcher == null || pod == null || steel <= 0 || components <= 0 || fuel <= 0)
@@ -217,9 +218,12 @@ namespace RaidersHaveFamilies
                     foreach (Pawn p in candidates)
                     {
                         float available = MassUtility.FreeSpace(p);
-                        if (available <= mostFree ||
-                            MassUtility.WillBeOverEncumberedAfterPickingUp(
-                                p, stack, stack.stackCount))continue;
+                        if (MassUtility.WillBeOverEncumberedAfterPickingUp(p, stack, stack.stackCount))continue;
+                        if(carrier!=null)
+                        {
+                            bool sapper=RHFTactical.IsBreachAxe(p),previous=RHFTactical.IsBreachAxe(carrier);
+                            if((sapper && !previous) || (sapper==previous && available <= mostFree))continue;
+                        }
                         carrier = p; mostFree = available;
                     }
                     if (carrier == null ||
@@ -598,7 +602,7 @@ namespace RaidersHaveFamilies
             if(!op.BarricadeCell.IsValid)
             {
                 if(op.PodConstructionStage>=4 || op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052)return null;
-                if(op.PodConstructionStage>=3)return null; // no new walls once both transport structures exist
+                if(op.PodConstructionStage>=3 && !op.PreplannedSealsR069)return null; // legacy: no new walls once both transport structures exist
                 // Retry after cargo unloading, a door breach or room topology change.
                 if(op.FortifyStartedTick>0 && now-op.FortifyStartedTick<150)return null;
                 IntVec3 best=IntVec3.Invalid;ThingDef bestDef=null;int bestScore=int.MaxValue;int candidates=0,viable=0,noBenefit=0,noPocket=0,noWorker=0;
@@ -610,13 +614,13 @@ namespace RaidersHaveFamilies
                     Log.Message("[NJR][R050][Fortify] no sheltered work anchor; seeds="+geometry.SeedCount+" exterior="+geometry.ExteriorCount);
                     return null;
                 }
-                for(int radius=1;radius<=12;radius++)
+                for(int radius=1;radius<=(op.PreplannedSealsR069?22:12);radius++)
                 for(int dx=-radius;dx<=radius;dx++)
                 for(int dz=-radius;dz<=radius;dz++)
                 {
                     if(Math.Max(Math.Abs(dx),Math.Abs(dz))!=radius)continue;
                     IntVec3 cell=op.PodLauncherCell+new IntVec3(dx,0,dz);
-                    if((excludedCandidate.HasValue && cell==excludedCandidate.Value) || !NJRVipDebrisR045.ClearableCell(op,map,cell) ||
+                    if((op.PreplannedSealsR069 && !op.ReservedSealR069(cell)) || (excludedCandidate.HasValue && cell==excludedCandidate.Value) || !NJRVipDebrisR045.ClearableCell(op,map,cell) ||
                        op.CompletedBarricades.Contains(cell) || op.PlannedBarricadesR055.Contains(cell) ||
                        NJRPodSiteClearS41.ReservedFootprint(op,cell))continue;
                     Pawn occupant=cell.GetFirstPawn(map);
@@ -635,11 +639,11 @@ namespace RaidersHaveFamilies
                             adjacentDoor=true; // R049: real gate adjacency is sufficient for geometric evaluation
                         }
                     }
-                    if(!throat && !adjacentDoor)continue;
+                    if(!op.PreplannedSealsR069 && !throat && !adjacentDoor)continue;
                     // The mission calls for an IMPASSABLE wall, not a shooting barricade.
                     // An adjacent door is a valid throat if the wall closes its approach.
                     candidates++;
-                    int benefit=geometry.Benefit(cell);
+                    int benefit=op.PreplannedSealsR069?100:geometry.Benefit(cell);
                     if(benefit<=0){noBenefit++;continue;}
                     if(!CanSealR041(op,vip,cell,protectedRoom,out HashSet<IntVec3> candidatePocket))
                     {
@@ -714,7 +718,7 @@ namespace RaidersHaveFamilies
             if(op.PodConstructionStage>=3)return null; // no new physical wall during fueling/boarding
             if(!NJRVipDebrisR045.ClearableCell(op,map,target) || NJRPodSiteClearS41.ReservedFootprint(op,target))
             {op.BarricadeCell=IntVec3.Invalid;op.FortifyStartedTick=now;return null;}
-            if(!CanSealR041(op,vip,target,protectedRoom,out HashSet<IntVec3> pocket) || new SealGeometryR049(op,map).Benefit(target)<=0)
+            if(!CanSealR041(op,vip,target,protectedRoom,out HashSet<IntVec3> pocket) || (!op.PreplannedSealsR069 && new SealGeometryR049(op,map).Benefit(target)<=0))
             {
                 Log.Message("[NJR][R050][Fortify] selected cell invalidated by pocket/topology: "+target);
                 op.BarricadeCell=IntVec3.Invalid;op.FortifyStartedTick=now;return null;
@@ -887,7 +891,14 @@ namespace RaidersHaveFamilies
                     if(NativeAliveS311(p,map) && p!=board.Breacher && p.Faction==op.PodCargoOwnerFactionS311 &&
                        !p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) && !RHFCombatPlannerV125.IsCombatEmergencyJob(p) &&
                        (probe==null || (p.skills?.GetSkill(SkillDefOf.Construction)?.Level??0)>(probe.skills?.GetSkill(SkillDefOf.Construction)?.Level??0)))probe=p;
-                if(probe==null || !NJRRescueAccessR040.TryEarlyPadR051(op,map,op.Vip,probe,launcher,pod,out IntVec3 lc,out IntVec3 pc))return;
+                if(probe==null)return;
+                IntVec3 lc=op.PodLauncherCell,pc=op.PodCell;
+                if(op.PreplannedSealsR069)
+                {
+                    if(lc.GetRoom(map)==op.Vip.Position.GetRoom(map) ||
+                       !probe.CanReach(lc,PathEndMode.Touch,Danger.Deadly) || !probe.CanReach(pc,PathEndMode.Touch,Danger.Deadly))return;
+                }
+                else if(!NJRRescueAccessR040.TryEarlyPadR051(op,map,op.Vip,probe,launcher,pod,out lc,out pc))return;
                 op.PodLauncherCell=lc;op.PodCell=pc;op.PodConstructionStage=1;op.PodStageStartedTickS311=now;
                 Log.Message("[NJR][R051][Early] pad reserved during assault "+lc+" "+pc);
                 board.NextReplanTick=0;
@@ -909,7 +920,7 @@ namespace RaidersHaveFamilies
             var crew=new List<Pawn>();var builders=new List<Pawn>();var used=new HashSet<Pawn>();var unloadSlots=new HashSet<IntVec3>();
             foreach(Pawn p in wing)
             {
-                if(NJREarlyWingR053.IsAssault(op,p) || !NativeAliveS311(p,map) || p.Faction!=op.PodCargoOwnerFactionS311 || p.InMentalState || RHFCombatPlannerV125.IsCombatEmergencyJob(p) ||
+                if(p==board.Breacher || RHFTactical.IsBreachAxe(p) || NJREarlyWingR053.IsAssault(op,p) || !NativeAliveS311(p,map) || p.Faction!=op.PodCargoOwnerFactionS311 || p.InMentalState || RHFCombatPlannerV125.IsCombatEmergencyJob(p) ||
                    p.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation)!=true || board.For(p,false)?.Role==(int)RHFRoleS41.Escort)continue;
                 crew.Add(p);
                 if(!p.WorkTypeIsDisabled(WorkTypeDefOf.Construction) && p.skills?.GetSkill(SkillDefOf.Construction)!=null)builders.Add(p);
@@ -1000,7 +1011,7 @@ namespace RaidersHaveFamilies
             {
                 if(used.Contains(p))continue;
                 IntVec3 c=NJRRescueFormationR032.SpreadNear(p,op.PodCell,map,slots,1,5,true);
-                if(c.IsValid && !NJRPodSiteClearS41.ReservedFootprint(op,c) && c!=op.BarricadeCell && c!=op.DeferredSealClearR057 && !op.PlannedBarricadesR055.Contains(c))
+                if(c.IsValid && !op.ReservedSealR069(c) && !NJRPodSiteClearS41.ReservedFootprint(op,c) && c!=op.BarricadeCell && c!=op.DeferredSealClearR057 && !op.PlannedBarricadesR055.Contains(c))
                 {slots.Add(c);AssignEarlyR052(board,p,RHFRoleS41.Screen,null,c,now);}
                 else AssignEarlyR052(board,p,RHFRoleS41.Hold,null,p.Position,now);
             }
@@ -1084,11 +1095,11 @@ namespace RaidersHaveFamilies
             // Plan additional independent safe walls before the first completes.
             // At most two new geometry probes per 150 ticks, the second only
             // after a real new blueprint. All planned walls enter the proof.
-            if(op.PodConstructionStage>=3 || op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052 ||
+            if((op.PodConstructionStage>=3 && !op.PreplannedSealsR069) || op.BarricadesBuilt+op.PlannedBarricadesR055.Count>=op.SealLimitR052 ||
                (op.ParallelSealProbeTickR055>=0 && now-op.ParallelSealProbeTickR055<150))return;
             // A blocked/deferred primary must not suppress every other safe gate.
             if(!op.BarricadeCell.IsValid && op.PlannedBarricadesR055.Count==0 && !op.DeferredSealClearR057.IsValid)return;
-            for(int probe=0;probe<2 && op.BarricadesBuilt+op.PlannedBarricadesR055.Count<op.SealLimitR052;probe++)
+            for(int probe=0;probe<(op.PreplannedSealsR069?8:2) && op.BarricadesBuilt+op.PlannedBarricadesR055.Count<op.SealLimitR052;probe++)
             {
                 Pawn worker=null;
                 foreach(Pawn p in builders)
@@ -1232,6 +1243,14 @@ namespace RaidersHaveFamilies
                 if (!vip.Spawned || vip.Map != map)
                 { NativeFallBackS311(op, now, "VIP absent at site search"); return; }
                 if(!op.PodPrisonAnchorR043.IsValid)op.PodPrisonAnchorR043=vip.Position;
+                if(op.PreplannedSealsR069)
+                {
+                    // The purchased perimeter is tied to these cells. Never silently choose another pad.
+                    if(!op.PodLauncherCell.InBounds(map) || !op.PodCell.InBounds(map))
+                    {NativeFallBackS311(op,now,"preplanned site invalidated");return;}
+                    op.PodConstructionStage=1;op.PodStageStartedTickS311=now;op.PhaseStartTick=now;
+                    return;
+                }
                 if(NJRRescueAccessR040.ContinuePodAccess(op,map,vip,now))return;
                 if(op.FortifyPrison && NJRVipDebrisR045.Continue(op,map,now))return;
                 if(op.PodStageStartedTickS311>=op.PhaseStartTick && now-op.PodStageStartedTickS311<450 && now-op.PhaseStartTick>90)

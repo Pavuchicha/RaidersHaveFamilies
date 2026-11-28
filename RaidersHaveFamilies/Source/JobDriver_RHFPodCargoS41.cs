@@ -29,7 +29,7 @@ namespace RaidersHaveFamilies
         internal static bool SafeCargoCellR058(RHFOperation op,Map map,IntVec3 c)
         {
             if(!c.InBounds(map) || !c.Standable(map) || c.GetEdifice(map)!=null || c.GetFirstBuilding(map)!=null ||
-               c==op.BarricadeCell || c==op.DeferredSealClearR057 || op.PlannedBarricadesR055.Contains(c) || NJRPodSiteClearS41.ReservedFootprint(op,c))return false;
+               op.ReservedSealR069(c) || c==op.BarricadeCell || c==op.DeferredSealClearR057 || op.PlannedBarricadesR055.Contains(c) || NJRPodSiteClearS41.ReservedFootprint(op,c))return false;
             bool n=SolidSupplySideR044(map,c+IntVec3.North),s=SolidSupplySideR044(map,c+IntVec3.South);
             bool e=SolidSupplySideR044(map,c+IntVec3.East),w=SolidSupplySideR044(map,c+IntVec3.West);
             if((n&&s)||(e&&w))return false;

@@ -40,6 +40,6 @@ assert 'party.Points+=' not in force+ops and 'op.ThreatPoints+=' not in force+op
 assert 'if(cost>unused)break;' in force and 'if(cost>spare)break;' in force and 'if(kind.combatPower>unused)' in force
 assert 'effectivePoints>=required' in ops and 'effectivePoints-=cost' in ops
 assert 'points = effectivePoints' in ops and 'Mathf.Min(effectivePoints, 15000f)' not in ops
-assert 'if(cost>discretionary || weight>maxMass)' in seals and 'discretionary/unitCost' in seals and 'cheapest' not in seals
+assert 'if(cost>discretionary || weight>candidateMass)' in seals and 'discretionary/unitCost' in seals and 'cheapest' not in seals
 assert '[R059][Threat]' in threat and '[R059][Budget]' in ops
 print('PASS R059: recorded equal budget, strict allocation, affordable roster and engineering supplies; native runtime UNVERIFIED')

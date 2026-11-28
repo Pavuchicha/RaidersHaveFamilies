@@ -17,7 +17,7 @@ assert 'cell==stack.Position' in v and 'SafeCargoCellR058(op,map,cell)' in v
 assert 'SafeCargoCellR058(op,map,c)' in h and 'SafeCargoCellR058(op,carrier.Map,carrier.Position)' in h
 assert 'ThingPlaceMode.Direct,out Thing dropped' in h
 assert 'RememberDeferredR058(op,deferred,deferredPocket)' in v and 'DeferredPocketR058(op)' in p
-assert 'if(op.PodConstructionStage>=3)return null;' in v
+assert 'if(op.PodConstructionStage>=3 && !op.PreplannedSealsR069)return null;' in v
 assert 'if(op.PodConstructionStage>=4)CancelUnfinishedSealsR058' in v
 assert 'site.Destroy(DestroyMode.Cancel)' in v and 'NJRPodSiteClearS41.ReservedFootprint(op,c)' in v[v.index('private void CancelUnfinishedSealsR058'):v.index('private void AssignExtraSealsR055')]
 assert 'if(site==null || worker==null)return;' in v

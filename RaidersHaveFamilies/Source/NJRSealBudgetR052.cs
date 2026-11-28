@@ -19,17 +19,19 @@ namespace RaidersHaveFamilies
         // expense. This is a procurement estimate, not a forced roster size.
         // Two seals minimum; one per two projected carriers, no eight-wall cap.
         internal static int DesiredCount(int projectedCrew)=>Math.Max(2,projectedCrew/2+projectedCrew%2);
-        internal static bool Plan(RHFOperation op,RHFStrikeParty party,float fixedKitCost,float available)
+        internal static bool Plan(RHFOperation op,RHFStrikeParty party,float fixedKitCost,float available,int? exactCountR069=null,bool previewR069=false)
         {
             ThingDef wall=ThingDefOf.Wall;
             if(party?.Faction?.def==null || wall==null || !wall.MadeFromStuff || wall.CostStuffCount<=0 || wall.stuffCategories==null)return false;
             float points=party.Points;
-            float discretionary=Math.Min(points*0.10f,available);
+            bool exact=op.PreplannedSealsR069 || exactCountR069.HasValue;
+            if(exact && (exactCountR069??op.SealTargetsR069.Count)==0)return true;
+            float discretionary=exact?available:Math.Min(points*0.10f,available);
             if(!Finite(discretionary))return false;
             float ordinary=NJRForceStrengthR017.RegularCombatCost(party.Faction);
             int projectedCrew=Math.Max(NJRForceStrengthR017.RequiredMembers(party),
-                Mathf.FloorToInt(Math.Max(0f,points-fixedKitCost-discretionary)/ordinary));
-            int desired=DesiredCount(projectedCrew);
+                Mathf.FloorToInt(Math.Max(0f,points-fixedKitCost-Math.Min(points*0.10f,available))/ordinary));
+            int desired=exactCountR069??(op.PreplannedSealsR069?op.SealTargetsR069.Count:DesiredCount(projectedCrew));
             // Provisional wall cargo allowance scales with expected manpower.
             // NativeIssueSupplies still validates actual MassUtility capacity.
             float maxMass=3f*projectedCrew;
@@ -62,10 +64,11 @@ namespace RaidersHaveFamilies
                     {rejectedRecipe++;continue;}
                     // Compute affordable count in O(1) for each def rather than
                     // rescanning every mod material for every potential wall.
-                    int count=Math.Min(desired,Mathf.FloorToInt(Math.Min(discretionary/unitCost,maxMass/unitMass)));
-                    if(count<2){rejectedBudget++;continue;}
+                    float candidateMass=exact?3f*Math.Max(NJRForceStrengthR017.RequiredMembers(party),Mathf.FloorToInt(Math.Max(0f,points-fixedKitCost-desired*unitCost)/ordinary)):maxMass;
+                    int count=Math.Min(desired,Mathf.FloorToInt(Math.Min(discretionary/unitCost,candidateMass/unitMass)));
+                    if(count<(exact?desired:2)){rejectedBudget++;continue;}
                     float cost=count*unitCost,weight=count*unitMass;
-                    if(cost>discretionary || weight>maxMass){rejectedBudget++;continue;}
+                    if(cost>discretionary || weight>candidateMass){rejectedBudget++;continue;}
                     // Prefer strong, quick walls; the same score no longer
                     // deterministically selects one def in every operation.
                     float score=hp/(Mathf.Pow(Math.Max(1f,work),0.35f)*Mathf.Pow(Math.Max(1f,unitCost),0.25f)*Mathf.Pow(Math.Max(1f,unitMass),0.15f));
@@ -77,19 +80,20 @@ namespace RaidersHaveFamilies
             }
             // Quantity remains important, but do not force a cheap material
             // when a comparable stronger alternative can equip most of the crew.
-            int minCount=Math.Max(2,Mathf.CeilToInt(maxCount*0.80f));
+            int minCount=exact?desired:Math.Max(2,Mathf.CeilToInt(maxCount*0.80f));
             choices.RemoveAll(x=>x.Count<minCount);
             foreach(Material m in choices)m.Score*=m.Count/(float)maxCount;
             choices.Sort((a,b)=>b.Score.CompareTo(a.Score));
             if(choices.Count==0)
             {
-                Log.Warning("[NJR][R064][SealPlan] no funded material faction="+party.Faction.Name+
+                if(!previewR069)Log.Warning("[NJR][R064][SealPlan] no funded material faction="+party.Faction.Name+
                     " requested="+desired+" allowance="+discretionary+" tech="+rejectedTech+
                     " recipe="+rejectedRecipe+" budgetOrMass="+rejectedBudget);
                 return false;
             }
             // Only near-optimal candidates compete. No blacklist of Bioferrite,
             // no requirement to select objectively bad material for variety.
+            if(previewR069)return true;
             float best=choices[0].Score,total=0f;
             foreach(Material m in choices)if(m.Score>=best*0.65f)total+=Mathf.Pow(m.Score/best,2f);
             float pick=Rand.Value*total;

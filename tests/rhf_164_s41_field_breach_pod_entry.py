@@ -26,7 +26,7 @@ def verify(t=T,role=ROLE,off=OFF,planner=PLANNER,pod=POD,ops=OPS,entry=ENTRY,rou
     assert 'GenExplosion.DoExplosion' not in off
     assert 'MeleeWeapon_BreachAxe' in t and 'IssueBreachAxe' in t
     assert 'GenStuff.DefaultStuffFor(weapon)' in t
-    assert 'EnsureBreachTeam' in t and 'op.Squad.Count<6' in t
+    assert 'EnsureBreachTeam' in t and 'members<2' in t
     assert 'RHFTactical.EnsureBreachTeam(op,map)' in planner
     assert 'return Task(JobDefOf.AttackMelee,target,600);' in off
     assert 'return Task(strike,obstacle,900);' in role
@@ -54,7 +54,7 @@ def verify(t=T,role=ROLE,off=OFF,planner=PLANNER,pod=POD,ops=OPS,entry=ENTRY,rou
 verify()
 changed=[
  ('t','MeleeWeapon_BreachAxe','RHF_BreachKit'),
- ('t','op.Squad.Count<6','op.Squad.Count>6'),
+ ('t','members<2','members>2'),
  ('planner','RHFTactical.EnsureBreachTeam(op,map)','// no second sapper'),
  ('off','return Task(JobDefOf.AttackMelee,target,600);','return null;'),
  ('ops','parms.spawnCenter=safer;','// no safer spawn'),

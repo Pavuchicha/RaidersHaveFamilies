@@ -176,11 +176,15 @@ namespace RaidersHaveFamilies
         // R052: immutable purchased fortification quota and material, persisted with the operation.
         public ThingDef SealStuffR052;
         public int SealCountR052;
+        public bool PreplannedSealsR069;
+        public List<IntVec3> SealTargetsR069=new List<IntVec3>();
+        public IntVec3 PlannedDropR069=IntVec3.Invalid;
+        public bool ReservedSealR069(IntVec3 cell)=>PreplannedSealsR069 && SealTargetsR069!=null && SealTargetsR069.Contains(cell);
         public int SealUnitsR052;
         public float SealCostR052;
         public int EarlyPadProbeTickR052 = -1;
         public Pawn EarlyCarrierR052;
-        public int SealLimitR052 => SealCountR052>0 ? SealCountR052 : 2;
+        public int SealLimitR052 => PreplannedSealsR069 ? SealCountR052 : SealCountR052>0 ? SealCountR052 : 2;
         public int FortifyStartedTick;
         public IntVec3 BarricadeCell = IntVec3.Invalid;
         public List<IntVec3> CompletedBarricades = new List<IntVec3>();
@@ -268,6 +272,9 @@ namespace RaidersHaveFamilies
             Scribe_Values.Look(ref BarricadesBuilt, "rhfBarricadesBuiltV12", 0);
             Scribe_Defs.Look(ref SealStuffR052,"njrSealStuffR052");
             Scribe_Values.Look(ref SealCountR052,"njrSealCountR052",0);
+            Scribe_Values.Look(ref PreplannedSealsR069,"njrPreplannedSealsR069",false);
+            Scribe_Collections.Look(ref SealTargetsR069,"njrSealTargetsR069",LookMode.Value);
+            Scribe_Values.Look(ref PlannedDropR069,"njrPlannedDropR069",IntVec3.Invalid);
             Scribe_Values.Look(ref SealUnitsR052,"njrSealUnitsR052",0);
             Scribe_Values.Look(ref SealCostR052,"njrSealCostR052",0f);
             Scribe_Values.Look(ref EarlyPadProbeTickR052,"njrEarlyPadProbeTickR052",-1);
@@ -299,6 +306,7 @@ namespace RaidersHaveFamilies
                 if (Parties == null) Parties = new List<RHFStrikeParty>();
                 if (TacticalMembers == null) TacticalMembers = new List<RHFTacticalMember>();
                 if (CompletedBarricades == null) CompletedBarricades = new List<IntVec3>();
+                if (SealTargetsR069 == null) SealTargetsR069 = new List<IntVec3>();
                 if (PlannedBarricadesR055 == null) PlannedBarricadesR055 = new List<IntVec3>();
                 if (PodFuelStacksS311 == null) PodFuelStacksS311 = new List<Thing>();
                 if (PodCargoStacksS41 == null) PodCargoStacksS41 = new List<Thing>();
@@ -602,11 +610,12 @@ namespace RaidersHaveFamilies
                 DropCellFinder.IsGoodDropSpot(cell,map,true,true);
         }
 
-        private IntVec3 RescueDropCenter(RHFOperation op,RHFStrikeParty party)
+        private IntVec3 RescueDropCenter(RHFOperation op,RHFStrikeParty party,Dictionary<Room,IntVec3> centersR069=null)
         {
             if(op?.Targets==null || party==null)return IntVec3.Invalid;
             IntVec3 best=IntVec3.Invalid;
             int bestScore=int.MaxValue;
+            var roomScoresR069=new Dictionary<Room,int>();
             for(int i=0;i<op.Targets.Count;i++)
             {
                 Pawn vip=op.Targets[i];
@@ -665,6 +674,8 @@ namespace RaidersHaveFamilies
                     if(space<required && tier<3)continue;
                     int score=tier*100000+risk*20000+
                         (c-vip.Position).LengthHorizontalSquared*5-space*12;
+                    if(centersR069!=null && tier<3 && (!roomScoresR069.TryGetValue(room,out int previous) || score<previous))
+                    {roomScoresR069[room]=score;centersR069[room]=c;}
                     if(score<bestScore){bestScore=score;best=c;}
                 }
             }
@@ -870,8 +881,16 @@ namespace RaidersHaveFamilies
                         // Reserve a viable human core; if supplies cannot be paid
                         // from this actual wing budget, use ground extraction.
                         float core=NJRForceStrengthR017.HumanCoreFloor(party);
-                        bool sealFunded=!op.FortifyPrison || NJRSealBudgetR052.Plan(op,party,cost,
-                            Math.Max(0f,effectivePoints-cost-core));
+                        // Plan landing and the full physical perimeter before buying supplies.
+                        bool sitePlanned=!op.FortifyPrison;
+                        if(op.FortifyPrison && op.Vip!=null && op.Vip.Spawned && op.Vip.Map==map && launcher!=null && pod!=null)
+                        {
+                            var centers=new Dictionary<Room,IntVec3>();
+                            RescueDropCenter(op,party,centers);
+                            sitePlanned=NJRRescueAccessR040.TryPreplanR069(op,map,op.Vip,launcher,pod,centers,party,cost,Math.Max(0f,effectivePoints-cost-core));
+                        }
+                        bool sealFunded=!op.FortifyPrison || (sitePlanned && NJRSealBudgetR052.Plan(op,party,cost,
+                            Math.Max(0f,effectivePoints-cost-core)));
                         cost+=op.SealCostR052;
                         float required=cost+core;
                         if(sealFunded && launcher!=null && pod!=null && steel>0 && components>0 && fuel>0 &&
@@ -887,6 +906,8 @@ namespace RaidersHaveFamilies
                                 " seals="+op.SealCostR052.ToString("F1")+" required="+required.ToString("F1")+
                                 " sealsAffordable="+sealFunded+" debug="+op.DebugForced);
                             op.SealCostR052=0f;op.SealCountR052=0;op.SealUnitsR052=0;op.SealStuffR052=null;
+                            op.PreplannedSealsR069=false;op.SealTargetsR069.Clear();op.PlannedDropR069=IntVec3.Invalid;
+                            op.PodLauncherCell=op.PodCell=IntVec3.Invalid;
                             if(op.DebugForced)
                             {
                                 budgetRejected=true;
@@ -905,6 +926,9 @@ namespace RaidersHaveFamilies
                     party.SupplyBudget = RHFMod.Settings?.RoleEquipment == true ?
                         Mathf.Min(300f, Mathf.Max(0f, (party.Points-party.PodCostR060) * 0.12f)) : 0f;
                     party.SupplyBudget=Mathf.Min(party.SupplyBudget,Mathf.Max(0f,party.Points-rosterFloor-party.PodCostR060));
+                    if(party.Role==(int)RHFStrikeRole.Rescue && RHFMod.Settings?.RoleEquipment==true)
+                        party.SupplyBudget=Math.Max(party.SupplyBudget,Math.Min(RHFTactical.SapperPriceR069(),
+                            Math.Max(0f,party.Points-rosterFloor-party.PodCostR060)));
                     NJRForceCompositionS42.Reserve(op,party);
                     effectivePoints = party.Points - party.SupplyBudget - party.AnimalBudgetS42 -
                         party.LoadoutBudgetS42 - party.PodCostR060;
@@ -971,7 +995,7 @@ namespace RaidersHaveFamilies
                             // CenterDrop honors a valid spawnCenter. Pick an actual
                             // valid drop cell within reach of the prison rather than
                             // allowing the vanilla center-of-colony fallback.
-                            IntVec3 nearPrison = RescueDropCenter(op, party);
+                            IntVec3 nearPrison = op.PreplannedSealsR069 ? op.PlannedDropR069 : RescueDropCenter(op, party);
                             if (nearPrison.IsValid && parms.raidArrivalMode != null)
                                 parms.spawnCenter = nearPrison;
                             else
@@ -1304,6 +1328,7 @@ namespace RaidersHaveFamilies
                     if(op.Phase==1 && op.TryPod && op.FortifyPrison && op.PodSuppliesIssued)
                     {
                         op.BoardS41 ??= new RHFTacticalBoardS41();
+                        RHFTactical.EnsureBreachTeam(op,map);
                         NativePrepareBeforeReleaseR051(op,now);
                     }
                     RHFRescueCommandV124.Infiltrate(this, op, now);

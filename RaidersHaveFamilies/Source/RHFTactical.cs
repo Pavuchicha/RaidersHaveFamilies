@@ -184,7 +184,7 @@ namespace RaidersHaveFamilies
             {
                 ThingDef medical = pawn.Faction?.def?.techLevel >= TechLevel.Industrial ?
                     ThingDefOf.MedicineIndustrial : ThingDefOf.MedicineHerbal;
-                if (party.SupplySpent + MedicalKitCost <= party.SupplyBudget &&
+                if (party.SupplySpent + MedicalKitCost <= party.SupplyBudget-(party.Role==(int)RHFStrikeRole.Rescue && party.BreachKits==0?Math.Min(party.SupplyBudget,SapperPriceR069()):0f) &&
                     Carry(member, medical, 2))
                 { member.MedicalSupplies = true; party.SupplySpent += MedicalKitCost; party.Medics++; }
                 else member.Role = (int)RHFCombatRole.Escort;
@@ -243,6 +243,11 @@ namespace RaidersHaveFamilies
             return pawn?.equipment?.Primary?.def?.defName=="MeleeWeapon_BreachAxe";
         }
 
+        internal static float SapperPriceR069()
+        {
+            ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_BreachAxe");
+            return def==null?0f:Math.Max(0f,def.BaseMarketValue);
+        }
         private static bool IssueBreachAxe(Pawn pawn,RHFStrikeParty party)
         {
             if(pawn?.equipment==null || pawn.Map==null ||
@@ -251,7 +256,11 @@ namespace RaidersHaveFamilies
                RHFMod.Settings?.RoleEquipment != true)return false;
             if(IsBreachAxe(pawn))return true;
             ThingDef weapon=DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_BreachAxe");
-            if(weapon==null || !weapon.IsMeleeWeapon)return false;
+            if(weapon==null || !weapon.IsMeleeWeapon || pawn.WorkTagIsDisabled(WorkTags.Violent))return false;
+            // Replacing an already purchased primary: charge the positive market-value difference,
+            // never credit money back or spawn a second weapon.
+            float price=Math.Max(0f,SapperPriceR069()-(pawn.equipment.Primary?.MarketValue??0f));
+            if(party==null || party.SupplySpent+price>party.SupplyBudget+0.001f)return false;
             ThingWithComps replacement=null;
             ThingWithComps previous=pawn.equipment.Primary;
             try
@@ -261,10 +270,13 @@ namespace RaidersHaveFamilies
                 // verbs and Demolish damage still own every attack.
                 replacement=ThingMaker.MakeThing(weapon,GenStuff.DefaultStuffFor(weapon)) as ThingWithComps;
                 if(replacement==null)return false;
+                price=Math.Max(0f,replacement.MarketValue-(previous?.MarketValue??0f));
+                if(party.SupplySpent+price>party.SupplyBudget+0.001f){replacement.Destroy();return false;}
                 if(previous!=null)pawn.equipment.Remove(previous);
                 pawn.equipment.AddEquipment(replacement);
                 if(previous!=null && !previous.Destroyed)previous.Destroy();
-                if(party!=null)party.BreachKits++;
+                party.BreachKits++;party.SupplySpent+=price;
+                Log.Message("[NJR][R069][Sapper] pawn="+pawn.LabelShortCap+" paidDelta="+price.ToString("F1"));
                 return true;
             }
             catch(Exception e)
@@ -282,34 +294,41 @@ namespace RaidersHaveFamilies
         public static void EnsureBreachTeam(RHFOperation op,Map map)
         {
             if(op?.Squad==null || op.TacticalMembers==null || map==null ||
-               op.Squad.Count<6 || RHFMod.Settings?.RoleEquipment!=true)return;
-            // A second axe for larger rescue wings; once per operation,
-            // never re-equip a dead or withdrawn unit every tactical tick.
-            int axes=0;
-            foreach(Pawn p in op.Squad)
-                if(p!=null && p.Map==map && !p.Dead && IsBreachAxe(p))axes++;
-            if(axes>=(op.Squad.Count>=12?2:1))return;
+               RHFMod.Settings?.RoleEquipment!=true || op.Phase!=1)return;
             foreach(RHFStrikeParty party in op.Parties)
             {
-                if(party==null || party.Role!=(int)RHFStrikeRole.Rescue ||
-                   !party.Succeeded)continue;
-                for(int i=0;i<op.Squad.Count;i++)
+                if(party==null || party.Role!=(int)RHFStrikeRole.Rescue || !party.Succeeded)continue;
+                int members=0,axes=0;
+                foreach(Pawn p in op.Squad)
+                    if(p!=null && p.Faction==party.Faction && p.Spawned && p.Map==map && !p.Dead && !p.Downed)
+                    {members++;if(IsBreachAxe(p))axes++;}
+                int desired=members>=12?2:1;
+                // No replacement supply in mid-battle after a paid specialist has been lost.
+                if(members<2 || axes>=desired || party.BreachKits>=desired)continue;
+                var candidates=new List<Pawn>();
+                foreach(Pawn candidate in op.Squad)
                 {
-                    Pawn candidate=op.Squad[i];
                     RHFTacticalMember member=Member(op,candidate);
-                    if(candidate==null || candidate.Faction!=party.Faction ||
-                       !candidate.Spawned || candidate.Map!=map ||
-                       candidate.Dead || candidate.Downed ||
-                       member==null || IsBreachAxe(candidate) ||
-                       member.Role==(int)RHFCombatRole.Escort ||
-                       member.Role==(int)RHFCombatRole.Medic ||
-                       NJRRescueFirebreakR034.DirectGun(candidate))continue;
+                    if(candidate==null || candidate.Faction!=party.Faction || !candidate.Spawned || candidate.Map!=map ||
+                       candidate.Dead || candidate.Downed || member==null || IsBreachAxe(candidate) ||
+                       candidate.WorkTagIsDisabled(WorkTags.Violent) || candidate.carryTracker?.CarriedThing!=null ||
+                       candidate==op.BoardS41?.PodEngineerS41 || RHFCombatPlannerV125.IsCombatEmergencyJob(candidate))continue;
+                    candidates.Add(candidate);
+                }
+                // Prefer a melee specialist, but ALL-gun factions still get a sapper.
+                // Prefer to preserve the two trained construction specialists and the medic.
+                int Rank(Pawn pawn)=>(NJRRescueFirebreakR034.DirectGun(pawn)?-2000:0)+(pawn.equipment?.Primary?.def?.IsMeleeWeapon==true?1000:0)+
+                    (pawn.skills?.GetSkill(SkillDefOf.Melee)?.Level??0)*25-
+                    (pawn.skills?.GetSkill(SkillDefOf.Construction)?.Level??0)*50-
+                    (Member(op,pawn)?.Role==(int)RHFCombatRole.Medic?500:0);
+                candidates.Sort((a,b)=>Rank(b).CompareTo(Rank(a)));
+                foreach(Pawn candidate in candidates)
                     if(IssueBreachAxe(candidate,party))
                     {
-                        member.Role=(int)RHFCombatRole.Breacher;
-                        return;
+                        Member(op,candidate).Role=(int)RHFCombatRole.Breacher;
+                        if(op.BoardS41!=null)op.BoardS41.NextReplanTick=0;
+                        break;
                     }
-                }
             }
         }
 

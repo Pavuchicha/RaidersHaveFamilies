@@ -347,7 +347,7 @@ namespace RaidersHaveFamilies
         // Compare ALL local pads, including those behind a verified door,
         // in one cost field. No outdoor-first short circuit or arbitrary rotation.
         private static Thing FindPodBarrier(RHFOperation op,Map map,Pawn vip,ThingDef launcher,ThingDef pod,
-            out IntVec3 goal,out IntVec3 podGoal,Pawn earlyEngineer=null)
+            out IntVec3 goal,out IntVec3 podGoal,Pawn earlyEngineer=null,Dictionary<Room,IntVec3> preDropsR069=null,RHFStrikeParty prePartyR069=null,float fixedCostR069=0f,float availableR069=0f)
         {
             goal=podGoal=IntVec3.Invalid;
             Field f=Search(map,vip,24,false,true,op.FortifyPrison);if(f==null)return null;
@@ -355,6 +355,7 @@ namespace RaidersHaveFamilies
             Room prison=anchor.GetRoom(map);
             Thing best=null;long scoreBest=long.MaxValue;int tierBest=int.MaxValue;
             var canWork=new Dictionary<Thing,bool>();
+            var quotesR069=new Dictionary<int,bool>();
             var roomTiers=new Dictionary<Room,int>();
             var exposure=RHFObjectiveRouteV128.AccessExposureR040(map,vip.Position);
             var riskCache=new Dictionary<IntVec3,int>();
@@ -373,6 +374,8 @@ namespace RaidersHaveFamilies
                 if(!vehicle.InBounds(map) || f.At(cell)==int.MaxValue || f.At(vehicle)==int.MaxValue)continue;
                 Room room=cell.GetRoom(map);
                 if(room==null || vehicle.GetRoom(map)!=room)continue;
+                IntVec3 preDrop=IntVec3.Invalid;
+                if(preDropsR069!=null && !preDropsR069.TryGetValue(room,out preDrop))continue;
                 // Exclude the occupied prison BEFORE comparing early candidates.
                 // Otherwise a tier-0 prison winner hides all tier-1/2 alternatives.
                 if(earlyEngineer!=null && room==vip.Position.GetRoom(map))continue;
@@ -404,7 +407,7 @@ namespace RaidersHaveFamilies
                 if(slots.Count<2){noSlots++;continue;}
                 Thing barrier=f.BarrierAt(cell)??f.BarrierAt(vehicle);
                 if(op.FortifyPrison && barrier!=null && !(barrier is Building_Door))continue;
-                if(barrier!=null)
+                if(barrier!=null && preDropsR069==null)
                 {
                     if(!canWork.TryGetValue(barrier,out bool possible))
                         canWork[barrier]=possible=CanWork(op,map,barrier);
@@ -440,9 +443,27 @@ namespace RaidersHaveFamilies
                 // earlier point-only test could choose a pad that sealed its own
                 // supply/boarding path. Native reach is also required for a
                 // direct site; a planned breach may be traversed in preview.
-                if(!WorkLaneR041(map,vip,footprint,launchSlots,podSlots,barrier,earlyEngineer!=null)){noLane++;continue;}
+                if(!WorkLaneR041(map,vip,footprint,launchSlots,podSlots,barrier,earlyEngineer!=null || preDropsR069!=null)){noLane++;continue;}
                 if(earlyEngineer!=null && (!earlyEngineer.CanReach(cell,PathEndMode.Touch,Danger.Deadly) ||
                     !earlyEngineer.CanReach(vehicle,PathEndMode.Touch,Danger.Deadly)))continue;
+                if(preDropsR069!=null)
+                {
+                    // Preview only; restore temporary cells even if a mod def throws.
+                    IntVec3 oldLaunch=op.PodLauncherCell,oldPod=op.PodCell;
+                    List<IntVec3> perimeter;
+                    try
+                    {
+                        op.PodLauncherCell=cell;op.PodCell=vehicle;
+                        if(!new SealGeometryR049(op,map).TryFullPlanR069(op,map,out perimeter))continue;
+                    }
+                    finally{op.PodLauncherCell=oldLaunch;op.PodCell=oldPod;}
+                    if(!quotesR069.TryGetValue(perimeter.Count,out bool affordable))
+                        quotesR069[perimeter.Count]=affordable=NJRSealBudgetR052.Plan(op,prePartyR069,fixedCostR069,availableR069,perimeter.Count,true);
+                    if(!affordable)continue;
+                    score+=perimeter.Count*1000L;
+                    if(tier==tierBest && score>=scoreBest)continue;
+                    op.SealTargetsR069=perimeter;op.PlannedDropR069=preDrop;
+                }
                 validPads++;
                 scoreBest=score;tierBest=tier;best=barrier;goal=cell;podGoal=vehicle;
             }
@@ -451,6 +472,17 @@ namespace RaidersHaveFamilies
                 " tier="+tierBest+" score="+scoreBest+" footprintRejected="+blockedFootprint+" roomRejected="+roomMismatch+
                 " slotsRejected="+noSlots+" workerRejected="+noWorker+" laneRejected="+noLane);
             return best;
+        }
+        internal static bool TryPreplanR069(RHFOperation op,Map map,Pawn vip,ThingDef launcher,ThingDef pod,Dictionary<Room,IntVec3> centers,RHFStrikeParty party,float fixedCost,float available)
+        {
+            op.PreplannedSealsR069=false;op.SealTargetsR069=new List<IntVec3>();
+            FindPodBarrier(op,map,vip,launcher,pod,out IntVec3 cell,out IntVec3 vehicle,preDropsR069:centers,prePartyR069:party,fixedCostR069:fixedCost,availableR069:available);
+            if(!cell.IsValid || !vehicle.IsValid)return false;
+            op.PodLauncherCell=cell;op.PodCell=vehicle;op.PodPrisonAnchorR043=vip.Position;
+            op.PreplannedSealsR069=true;
+            Log.Message("[NJR][R069][Preplan] drop="+op.PlannedDropR069+" launcher="+cell+" pod="+vehicle+
+                " walls="+op.SealTargetsR069.Count+" cells="+string.Join(";",op.SealTargetsR069));
+            return true;
         }
         internal static bool TryEarlyPadR051(RHFOperation op,Map map,Pawn vip,Pawn engineer,
             ThingDef launcher,ThingDef pod,out IntVec3 cell,out IntVec3 vehicle)

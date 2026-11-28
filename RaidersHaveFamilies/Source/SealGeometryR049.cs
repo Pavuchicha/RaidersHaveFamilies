@@ -99,16 +99,18 @@ namespace RaidersHaveFamilies
             return false;
         }
         private HashSet<IntVec3> Gates(IntVec3 blocked,out HashSet<IntVec3> inside)
+        {return GatesR069(new HashSet<IntVec3>{blocked},out inside);}
+        private HashSet<IntVec3> GatesR069(HashSet<IntVec3> blocked,out HashSet<IntVec3> inside)
         {
             inside=new HashSet<IntVec3>();var result=new HashSet<IntVec3>();var q=new Queue<IntVec3>();
-            foreach(IntVec3 c in seeds)if(c!=blocked && inside.Add(c))q.Enqueue(c);
+            foreach(IntVec3 c in seeds)if(!blocked.Contains(c) && inside.Add(c))q.Enqueue(c);
             while(q.Count>0)
             {
                 IntVec3 at=q.Dequeue();
                 for(int d=0;d<4;d++)
                 {
                     IntVec3 n=RHFObjectiveRouteV128.CardinalR044(at,d);
-                    if(n==blocked || !passable.Contains(n))continue;
+                    if(blocked.Contains(n) || !passable.Contains(n))continue;
                     if(doors.Contains(n) || exterior.Contains(n)){result.Add(n);continue;}
                     if(inside.Add(n))q.Enqueue(n);
                 }
@@ -132,6 +134,55 @@ namespace RaidersHaveFamilies
                 }
             }
             return dist;
+        }
+        // Pre-arrival: close every known ingress, including wide openings.
+        // Start with the inner lip of each gate, then remove redundant cells.
+        // No native jobs, blueprint placement or resource creation here.
+        internal bool TryFullPlanR069(RHFOperation op,Map map,out List<IntVec3> plan)
+        {
+            plan=new List<IntVec3>();
+            if(!HasShelteredSeed || seeds.Count==0)return false;
+            // A clipped room is not proof of enclosure.
+            foreach(IntVec3 c in interior)
+                if(Math.Abs(c.x-op.PodCell.x)>=20 || Math.Abs(c.z-op.PodCell.z)>=20 ||
+                   c.x==0 || c.z==0 || c.x==map.Size.x-1 || c.z==map.Size.z-1)return false;
+            var cut=new HashSet<IntVec3>();
+            foreach(IntVec3 gate in gates)
+                for(int d=0;d<4;d++)
+                {
+                    IntVec3 c=RHFObjectiveRouteV128.CardinalR044(gate,d);
+                    if(!interior.Contains(c))continue;
+                    if(seeds.Contains(c) || !NJRVipDebrisR045.ClearableCell(op,map,c))return false;
+                    cut.Add(c);
+                }
+            if(GatesR069(cut,out var pocket).Count!=0)return false;
+            // All retained work anchors must be in one connected pocket.
+            if(!ConnectedR069(pocket))return false;
+            var ordered=new List<IntVec3>(cut);
+            ordered.Sort((a,b)=>a.x!=b.x?a.x.CompareTo(b.x):a.z.CompareTo(b.z));
+            foreach(IntVec3 c in ordered)
+            {
+                cut.Remove(c);
+                if(GatesR069(cut,out pocket).Count!=0 || !ConnectedR069(pocket))cut.Add(c);
+            }
+            foreach(IntVec3 c in ordered)if(cut.Contains(c))plan.Add(c);
+            return true;
+        }
+        private bool ConnectedR069(HashSet<IntVec3> pocket)
+        {
+            var seen=new HashSet<IntVec3>();var q=new Queue<IntVec3>();
+            foreach(IntVec3 c in seeds){seen.Add(c);q.Enqueue(c);break;}
+            while(q.Count>0)
+            {
+                IntVec3 at=q.Dequeue();
+                for(int d=0;d<4;d++)
+                {
+                    IntVec3 n=RHFObjectiveRouteV128.CardinalR044(at,d);
+                    if(pocket.Contains(n) && seen.Add(n))q.Enqueue(n);
+                }
+            }
+            foreach(IntVec3 c in seeds)if(!seen.Contains(c))return false;
+            return seen.Count>1;
         }
         internal int Benefit(IntVec3 wall)
         {
