@@ -12,6 +12,7 @@ assert len([d for d in a['damage'] if d['tick']>48028 and d['instigator']==36739
 s=next(x for x in a['samples'] if x['tick']==46148)
 assert sum(p['job']=='Wait_Combat' for p in s['pawns'])==5
 assert next(p for p in s['pawns'] if p['id']==36739)['pos']==[148,110]
+# Historical R039 policy model; R078 live source guards below supersede quorum.
 # Exercise local group decisions under recorded distribution, not unknown
 # historical CE firing feasibility. Recovery does not wait for distant member.
 def move(local_ready,local_guns,proposed,covering,elapsed):
@@ -33,7 +34,7 @@ assert order(True,True,True,True)=='cover'
 assert order(False,False,False,True)=='safe approach'
 g=(S/'NJRRescueFirebreakR034.cs').read_text();r=(S/'NJRRescueRallyR033.cs').read_text();o=(S/'NJRObservedTurretCastR037.cs').read_text();f=(S/'RHFRescueFireDisciplineV136.cs').read_text()
 assert 'ready==fighters.Count' not in g and 'Regrouping' not in g and 'PushBroken' not in g
-assert 'localReady>=2 && localReady*2>=localGuns' in g and 'proposed.Count>=2 || (proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=600))' in g
+assert 'bool canMove=localReady>=1' in g and 'proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=180)' in g
 assert 'e.Approach.Waypoint(p,occupied)' in g and 'if(!Local(p,e))continue;' in g
 assert 'NJRRescueRallyR033.Anchor(op)' in g and 'internal static IntVec3 Anchor' in r
 assert 'ObserveIncoming(pawn,turret' in o and 'LastIncoming(p)' in g

@@ -58,10 +58,7 @@ namespace RaidersHaveFamilies
         }
         internal static bool DirectGun(Pawn p)
         {
-            string name=p?.equipment?.Primary?.def?.defName ?? "";
-            return RHFCombatPlannerV125.WeaponRange(p)>3f &&
-                name.IndexOf("Grenade",StringComparison.OrdinalIgnoreCase)<0 &&
-                name.IndexOf("Concussion",StringComparison.OrdinalIgnoreCase)<0;
+            return RHFCombatPlannerV125.WeaponRange(p)>3f;
         }
         private static bool Mobile(Pawn p,Map map) => RHFRescuePlannerS41.ActiveForRoleS41(p,map);
         private static bool Threat(Thing t,Map map) => t is Building b && b.Map==map &&
@@ -546,8 +543,8 @@ namespace RaidersHaveFamilies
             // recovered local shooters must have usable destinations.
             bool forwardContact=e.VanguardR076!=null && (RHFObjectiveRouteV128.StagingExposedToTurret(map,e.VanguardR076.Position) ||
                 (e.VanguardR076.Position-e.Gun.Position).LengthHorizontalSquared<=64);
-            bool canMove=(localReady>=2 && localReady*2>=localGuns || forwardContact && localReady>=1) &&
-                now-e.LastGroupMove>=(forwardContact?180:600);
+            bool canMove=localReady>=1 &&
+                now-e.LastGroupMove>=180;
             // Covered shooting and safe movement remain available. Give the
             // shielded melee pawn the first exposed move; do not make the
             // entire group wait indefinitely for an unavailable vanguard.
@@ -565,7 +562,7 @@ namespace RaidersHaveFamilies
                     if(!slot.IsValid)slot=ApproachGunR070(p,map,target,occupied,false,e.FailedSlots);
                     if(slot.IsValid && slot!=p.Position){proposed[p]=slot;occupied.Add(slot);}
                 }
-                if(proposed.Count>=2 || (proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=600)))
+                if(proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=180))
                 {
                     foreach(var pair in proposed){e.Slots[pair.Key]=pair.Value;e.LastMove[pair.Key]=now;}
                     e.LastGroupMove=now;

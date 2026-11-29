@@ -142,10 +142,7 @@ namespace RaidersHaveFamilies
 
         private static bool MediumRangeSupport(Pawn p)
         {
-            if(!NJRRescueFirebreakR034.DirectGun(p) || RHFCombatPlannerV125.WeaponRange(p)<24f)return false;
-            string name=p?.equipment?.Primary?.def?.defName??"";
-            return name.IndexOf("Pistol",StringComparison.OrdinalIgnoreCase)<0 &&
-                   name.IndexOf("Revolver",StringComparison.OrdinalIgnoreCase)<0;
+            return NJRRescueFirebreakR034.DirectGun(p) && RHFCombatPlannerV125.WeaponRange(p)>=24f;
         }
 
         // Ground rescue: retain at least one non-shooter for breaching where
@@ -169,7 +166,7 @@ namespace RaidersHaveFamilies
                     {guns++;if(MediumRangeSupport(pawn))support++;}
                 }
             int desired=Math.Min(humans,Math.Max(0,(humans*3+3)/4));
-            int desiredSupport=(desired+1)/2;
+            int desiredSupport=party.Drop?0:(desired+1)/2;
             float remaining=Mathf.Max(0f,party.Points-party.SupplyBudget-party.AnimalBudgetS42-
                 party.LoadoutBudgetS42-spent-party.PodCostR060);
             List<PawnKindDef> kinds=CombatKinds(party.Faction);

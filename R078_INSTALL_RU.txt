@@ -1,0 +1,4 @@
+NJR R078: обновление поверх R077 в корень GitHub Desktop с заменой файлов.
+Summary: R078: Select mission weapons by stats and enable anti-turret fire
+Commit -> Push -> GitHub Actions -> скачать ZIP мода. Не устанавливать архив исходников как мод.
+16/16 профильных проверок с повторным запуском одной. Полный CI не подтверждён; DLL/игра не проверены. См. docs/NJR_R078_PARAMETER_WEAPONS_RU.md.

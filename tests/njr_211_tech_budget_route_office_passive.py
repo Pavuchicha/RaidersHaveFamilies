@@ -28,13 +28,13 @@ assert 'party.AnimalSpentS42+=selected.combatPower' in forces
 assert 'party.Role==(int)RHFStrikeRole.Diversion' in forces
 assert 'op.Diversion!=null && op.Diversion.Count>0' in ops
 assert 'Lord lord=leader.GetLord()' in forces and 'lord.AddPawn(animal)' in forces
-assert 'private static readonly string[] Heavy=' in kit
-for weapon in ['Gun_Minigun','Gun_TripleRocket','Gun_DoomsdayRocket','MeleeWeapon_Mace','MeleeWeapon_ZeusHammer','MeleeWeapon_PlasmaSword']:
-    assert weapon in kit
-assert 'ThingDefOf.Uranium' in kit and 'ArmorUpgrade' in kit
-assert 'kindGunCache' in kit and 'FactionTaggedGuns' in kit
-assert 'replacement.MarketValue-previousValue' in kit
-assert 'CombatExtended && selected.IsRangedWeapon' in kit
+weapon=read('NJRGroundKitR073.cs')
+assert 'WeaponProfilesR078' in weapon and 'WeaponCandidatesR078' in weapon
+assert 'DefDatabase<ThingDef>.AllDefsListForReading.FindAll' in weapon
+assert 'p.kindDef.weaponTags.Contains(t)' in weapon and 'ArmorUpgrade' in kit
+assert 'weapon.MarketValue-old.MarketValue' in weapon and 'Bill(party,bill)' in weapon
+assert 'ResetAmmoCount' in weapon and 'AmmoType!=null && comp==null' in weapon
+assert 'private static readonly string[] Heavy=' not in kit
 assert 'OrbitalTargeterPowerBeam' in orb and 'VerbTracker' in orb
 assert 'TryStartCastOn' in orb and 'FriendlyNear(op,map' in orb
 assert 'njrAnimalBudgetS42' in ops and 'njrLoadoutBudgetS42' in ops

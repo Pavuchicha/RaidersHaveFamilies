@@ -1,0 +1,833 @@
+{
+  "revision": "R077",
+  "events": 5981,
+  "contact": 54083,
+  "pawns": {
+    "Shuck": [
+      {
+        "tick": 54157,
+        "pos": [
+          132,
+          200
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54277,
+        "pos": [
+          132,
+          200
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54397,
+        "pos": [
+          129,
+          195
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54517,
+        "pos": [
+          126,
+          192
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54637,
+        "pos": [
+          123,
+          188
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54757,
+        "pos": [
+          120,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54877,
+        "pos": [
+          120,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54997,
+        "pos": [
+          120,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55117,
+        "pos": [
+          120,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55237,
+        "pos": [
+          120,
+          181
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55357,
+        "pos": [
+          116,
+          175
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55477,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55597,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55717,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "ReloadWeapon",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55837,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "ReloadWeapon",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55957,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 56077,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 56197,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 56317,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 56437,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 56557,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 56677,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 56797,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 56917,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57037,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57157,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57277,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57397,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57517,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57637,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57757,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57877,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 57997,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58117,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58237,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58357,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58477,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58597,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      },
+      {
+        "tick": 58717,
+        "pos": [
+          113,
+          172
+        ],
+        "job": "Wait_Downed",
+        "downed": true,
+        "weapon": null
+      }
+    ],
+    "Trots": [
+      {
+        "tick": 54157,
+        "pos": [
+          130,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54277,
+        "pos": [
+          130,
+          201
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54397,
+        "pos": [
+          127,
+          196
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54517,
+        "pos": [
+          124,
+          193
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54637,
+        "pos": [
+          124,
+          188
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54757,
+        "pos": [
+          121,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54877,
+        "pos": [
+          121,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 54997,
+        "pos": [
+          121,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55117,
+        "pos": [
+          121,
+          184
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55237,
+        "pos": [
+          118,
+          181
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55357,
+        "pos": [
+          113,
+          176
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55477,
+        "pos": [
+          110,
+          173
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55597,
+        "pos": [
+          110,
+          173
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55717,
+        "pos": [
+          110,
+          173
+        ],
+        "job": "AttackStatic",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      },
+      {
+        "tick": 55837,
+        "pos": [
+          110,
+          173
+        ],
+        "job": "ReloadWeapon",
+        "downed": false,
+        "weapon": "Gun_ChainShotgun"
+      }
+    ],
+    "Sty": [
+      {
+        "tick": 54157,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54277,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54397,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54517,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54637,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54757,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54877,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 54997,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55117,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55237,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55357,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55477,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55597,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55717,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55837,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 55957,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56077,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56197,
+        "pos": [
+          132,
+          201
+        ],
+        "job": "Wait_Combat",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56317,
+        "pos": [
+          134,
+          199
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56437,
+        "pos": [
+          135,
+          198
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56557,
+        "pos": [
+          135,
+          205
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56677,
+        "pos": [
+          135,
+          212
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56797,
+        "pos": [
+          135,
+          219
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 56917,
+        "pos": [
+          133,
+          224
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 57037,
+        "pos": [
+          129,
+          227
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 57157,
+        "pos": [
+          129,
+          233
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 57277,
+        "pos": [
+          129,
+          239
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      },
+      {
+        "tick": 57397,
+        "pos": [
+          129,
+          246
+        ],
+        "job": "Goto",
+        "downed": false,
+        "weapon": "CE_GrenadeLauncher"
+      }
+    ]
+  }
+}

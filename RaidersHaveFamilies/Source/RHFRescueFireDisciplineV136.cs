@@ -70,7 +70,7 @@ namespace RaidersHaveFamilies
             // its own compatibility adapter and is not misrepresented as safe.
             float blast=KnownBlastRadius(shooter);
             return blast>0f &&
-                (MemberNearImpact(op.Squad,shooter,target,blast) ||
+                ((from-target.Position).LengthHorizontalSquared<=blast*blast || MemberNearImpact(op.Squad,shooter,target,blast) ||
                  MemberNearImpact(op.Diversion,shooter,target,blast) ||
                  MemberNearImpact(op.Targets,shooter,target,blast) ||
                  MemberNearImpact(op.Freed,shooter,target,blast) ||
@@ -81,7 +81,7 @@ namespace RaidersHaveFamilies
         {
             ThingDef weapon=shooter?.equipment?.Primary?.def;
             if(weapon?.Verbs==null)return 0f;
-            float radius=0f;
+            float radius=NJRGroundKitR073.BlastRadius(shooter);
             foreach(VerbProperties verb in weapon.Verbs)
             {
                 float value=verb?.defaultProjectile?.projectile?.explosionRadius ?? 0f;

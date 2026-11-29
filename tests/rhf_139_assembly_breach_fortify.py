@@ -44,8 +44,8 @@ def breach_contract(r,c):
     assert 'member?.Role==(int)RHFCombatRole.Breacher' in b
     assert 'bool melee=weapon==null || weapon.IsMeleeWeapon;' in b
     assert 'weapon.IsMeleeWeapon' in b
-    assert 'grenade' not in attacker.lower().replace('"grenade"','') or '"Grenade"' in attacker
-    assert 'IndexOf("Grenade"' in attacker
+    assert 'NJRGroundKitR073.BlastRadius(pawn)<=0f' in attacker
+    assert 'return JobDefOf.AttackMelee;' in attacker
     assert 'rescuer!=breachOperator || assignedBreaches>0' in infiltrate
     assert 'RHFCombatPlannerV125.BreachAttack(rescuer)' in infiltrate
     assert '(needsFireSuppression ? 15000 : 27000)' in infiltrate

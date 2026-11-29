@@ -363,7 +363,7 @@ namespace RaidersHaveFamilies
             float range = 0f;
             if (verbs != null)
                 for (int i=0;i<verbs.Count;i++)
-                    if (verbs[i] != null && verbs[i].range > range) range=verbs[i].range;
+                    if (verbs[i] != null && !verbs[i].IsMeleeAttack && verbs[i].range > range) range=verbs[i].range;
             // CE may substitute different effective verbs at runtime; this is only
             // a conservative tactical placement estimate, not a combat rules override.
             // A long-range weapon from a faction mod must retain its genuine
@@ -838,9 +838,7 @@ namespace RaidersHaveFamilies
                 // Never ask a grenade-only fighter to attack a wall with the
                 // grenade as a melee weapon. If nothing is safe, hold position.
                 bool safeRifle=weapon?.IsRangedWeapon==true && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(weapon) &&
-                    weapon.defName.IndexOf("Grenade",StringComparison.OrdinalIgnoreCase)<0 &&
-                    weapon.defName.IndexOf("Launcher",StringComparison.OrdinalIgnoreCase)<0 &&
-                    weapon.defName.IndexOf("Rocket",StringComparison.OrdinalIgnoreCase)<0 &&
+                    NJRGroundKitR073.BlastRadius(pawn)<=0f &&
                     !RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,barrier);
                 // A safe rifle shot is preferred, never a prerequisite for
                 // carrying out the ONLY physically reachable rescue breach.
@@ -864,9 +862,7 @@ namespace RaidersHaveFamilies
             ThingDef weapon=pawn.equipment?.Primary?.def;
             if(weapon==null || weapon.IsMeleeWeapon)return JobDefOf.AttackMelee;
             if(weapon.IsRangedWeapon && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(weapon) &&
-                weapon.defName.IndexOf("Grenade",StringComparison.OrdinalIgnoreCase)<0 &&
-                weapon.defName.IndexOf("Launcher",StringComparison.OrdinalIgnoreCase)<0 &&
-                weapon.defName.IndexOf("Rocket",StringComparison.OrdinalIgnoreCase)<0)
+                NJRGroundKitR073.BlastRadius(pawn)<=0f)
                 return JobDefOf.AttackStatic;
             // Explosive-only weapons must NEVER disqualify an otherwise valid
             // breacher: melee against the barrier remains physically legal.

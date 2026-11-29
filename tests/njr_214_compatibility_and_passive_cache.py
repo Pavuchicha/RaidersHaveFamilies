@@ -54,8 +54,9 @@ assert 'if(pawn.apparel.WornApparel.Contains(apparel))return actual;' in gear
 assert 'if(actual>NJRCombatGenerationR070.GearRemaining(party))' in gear
 assert 'if(actualCost>NJRCombatGenerationR070.GearRemaining(party))' in orbital
 assert 'party.LoadoutSpentS42+=actualCost;' in orbital
-assert 'if(CombatExtended && selected.IsRangedWeapon)return;' in gear
-assert 'if(CombatExtended && ranged)' in gear
+weapon=source('NJRGroundKitR073.cs')
+assert 'AmmoType!=null && comp==null' in weapon and 'ResetAmmoCount' in weapon
+assert 'if(!committed)' in weapon and 'p.equipment.AddEquipment(old)' in weapon
 
 # Animal option discovery is per immutable faction DEF, not every active raid.
 assert 'Dictionary<FactionDef,List<PawnKindDef>> animalCandidates' in animal
