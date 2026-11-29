@@ -136,7 +136,7 @@ namespace RaidersHaveFamilies
         }
         internal static bool TryEntryDebrisR048(RHFOperation op,Map map,RHFRoutePlanV128 route,int now)
         {
-            if(!op.FortifyPrison || op.Phase!=1 || !route.Valid || route.FirstBarrierIndex<0 ||
+            if(!op.FortifyPrison || op.Phase!=1 || !route.Valid || route.FirstBarrier==null || route.FirstBarrier.Destroyed || route.FirstBarrierIndex<0 ||
                route.Cells==null || route.FirstBarrierIndex>=route.Cells.Count)return false;
             var board=op.BoardS41;
             Pawn mover=null;Thing chunk=null;IntVec3 dest=IntVec3.Invalid;
@@ -157,7 +157,7 @@ namespace RaidersHaveFamilies
                     if(obstruction==null || !NJRVipDebrisR045.TryMove(op,map,obstruction,null,null,null,out mover,out dest,forbidden))continue;
                     chunk=obstruction;break;
                 }
-                if(mover==null)return false;
+                if(mover==null || chunk==null || !dest.IsValid)return false;
                 Log.Message("[NJR][R048][Entry] clear route debris "+chunk.Position+" -> "+dest);
             }
             board.Breacher=null;board.Barrier=null;

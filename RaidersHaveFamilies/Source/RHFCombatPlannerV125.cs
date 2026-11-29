@@ -830,7 +830,7 @@ namespace RaidersHaveFamilies
                    pawn.WorkTagIsDisabled(WorkTags.Violent) ||
                    pawn.health?.capacities==null ||
                    !pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
-                   !pawn.CanReach(barrier.Position,PathEndMode.Touch,Danger.Deadly))continue;
+                   !pawn.CanReach(barrier,PathEndMode.Touch,Danger.Deadly))continue;
                 RHFTacticalMember member=RHFTactical.Member(op,pawn);
                 bool specialist=member?.Role==(int)RHFCombatRole.Breacher;
                 ThingDef weapon=pawn.equipment?.Primary?.def;

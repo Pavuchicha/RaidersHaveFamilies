@@ -287,7 +287,9 @@ namespace RaidersHaveFamilies
             }
             return score;
         }
-        private static bool Local(Pawn p,Encounter e) => (p.Position-e.Shelter).LengthHorizontalSquared<=576;
+        // A forward fighter must not become a "laggard" merely by leaving the rally radius.
+        private static bool Local(Pawn p,Encounter e) => (p.Position-e.Shelter).LengthHorizontalSquared<=576 ||
+            (p.Position-e.Gun.Position).LengthHorizontalSquared<=(e.Shelter-e.Gun.Position).LengthHorizontalSquared;
         private static bool Ready(Pawn p,Encounter e) => !e.Recovering.Contains(p) &&
             NativeSuppression(p)!=true && !RHFCombatPlannerV125.IsCombatEmergencyJob(p);
         // Read the real shield state; merely wearing a reset/depleted belt is
@@ -315,10 +317,20 @@ namespace RaidersHaveFamilies
                 !p.WorkTagIsDisabled(WorkTags.Violent) && !(p.carryTracker?.CarriedThing is Pawn) &&
                 ActiveShieldR076(p);
         }
+        // Shield charge is an entry qualification, not a reason to cancel a
+        // committed close melee attack and stand under the same turret.
+        private static bool VanguardContinueR077(Pawn p,Encounter e)
+        {
+            if(p==null || !Ready(p,e) || p.equipment?.Primary?.def?.IsMeleeWeapon!=true ||
+               p.WorkTagIsDisabled(WorkTags.Violent) || p.carryTracker?.CarriedThing is Pawn)return false;
+            return ActiveShieldR076(p) || (p==e.VanguardR076 &&
+                (p.Position-e.Gun.Position).LengthHorizontalSquared<=64 &&
+                (p.jobs?.curJob==null || p.jobs.curJob.def==JobDefOf.AttackMelee && p.jobs.curJob.targetA.Thing==e.Gun));
+        }
         private static void PlanVanguardR076(Encounter e,List<Pawn> fighters,Map map,int now)
         {
             Pawn previous=e.VanguardR076;
-            if(previous!=null && fighters.Contains(previous) && VanguardEligibleR076(previous,e))
+            if(previous!=null && fighters.Contains(previous) && VanguardContinueR077(previous,e))
             {
                 int distance=(previous.Position-e.Gun.Position).LengthHorizontalSquared;
                 if(distance<e.VanguardDistanceR076 || e.Gun.HitPoints<e.VanguardTargetHPR076)
@@ -326,6 +338,10 @@ namespace RaidersHaveFamilies
                 if(now-e.VanguardProgressR076<600 && previous.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))return;
                 e.VanguardRetryR076[previous]=now+900;
             }
+            if(previous!=null)
+                Log.Message("[NJR][R077][VanguardRelease] pawn="+previous.LabelShortCap+" activeShield="+ActiveShieldR076(previous)+
+                    " ready="+Ready(previous,e)+" distance2="+(previous.Position-e.Gun.Position).LengthHorizontalSquared+
+                    " job="+previous.jobs?.curJob?.def?.defName);
             e.VanguardR076=null;
             if(previous!=null && fighters.Contains(previous) && !RHFCombatPlannerV125.IsCombatEmergencyJob(previous))
             {
@@ -528,7 +544,10 @@ namespace RaidersHaveFamilies
             // Exposed movement is a joint local manoeuvre. A covering shooter
             // can support a single mover; without cover fire at least two
             // recovered local shooters must have usable destinations.
-            bool canMove=localReady>=2 && localReady*2>=localGuns && now-e.LastGroupMove>=600;
+            bool forwardContact=e.VanguardR076!=null && (RHFObjectiveRouteV128.StagingExposedToTurret(map,e.VanguardR076.Position) ||
+                (e.VanguardR076.Position-e.Gun.Position).LengthHorizontalSquared<=64);
+            bool canMove=(localReady>=2 && localReady*2>=localGuns || forwardContact && localReady>=1) &&
+                now-e.LastGroupMove>=(forwardContact?180:600);
             // Covered shooting and safe movement remain available. Give the
             // shielded melee pawn the first exposed move; do not make the
             // entire group wait indefinitely for an unavailable vanguard.
@@ -546,7 +565,7 @@ namespace RaidersHaveFamilies
                     if(!slot.IsValid)slot=ApproachGunR070(p,map,target,occupied,false,e.FailedSlots);
                     if(slot.IsValid && slot!=p.Position){proposed[p]=slot;occupied.Add(slot);}
                 }
-                if(proposed.Count>=2 || (proposed.Count>0 && (localFire>0 || now-e.Initial>=600)))
+                if(proposed.Count>=2 || (proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=600)))
                 {
                     foreach(var pair in proposed){e.Slots[pair.Key]=pair.Value;e.LastMove[pair.Key]=now;}
                     e.LastGroupMove=now;
@@ -601,7 +620,7 @@ namespace RaidersHaveFamilies
                 return JobFor(JobDefOf.Wait_Combat,p.Position,60);
             Job alternate=NJRGroundKitR073.AlternateWeapon(p);
             if(alternate!=null)return alternate;
-            if(p==e.VanguardR076 && VanguardEligibleR076(p,e) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))
+            if(p==e.VanguardR076 && (VanguardEligibleR076(p,e) || VanguardContinueR077(p,e)) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))
                 return JobFor(JobDefOf.AttackMelee,e.Gun,600);
             if(NJRGroundKitR073.Dry(p) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))return JobFor(JobDefOf.AttackMelee,e.Gun,180);
             Thing target=FireTarget(p,op,e);

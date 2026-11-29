@@ -42,6 +42,8 @@ namespace RaidersHaveFamilies
             internal Thing Target;
             internal IntVec3 Position;
             internal int HP, Changed;
+            internal Thing NoSlotTargetR077;
+            internal int NoSlotSinceR077, NoSlotDistanceR077;
             internal Dictionary<Pawn,int> Failed = new Dictionary<Pawn,int>();
             internal readonly Dictionary<Thing,Dictionary<Pawn,int>> Failures =
                 new Dictionary<Thing,Dictionary<Pawn,int>>();
@@ -710,7 +712,7 @@ namespace RaidersHaveFamilies
                    eligibleBreachR074.Contains(board.Breacher) ||
                    board.Breacher.health?.capacities==null ||
                    !board.Breacher.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) ||
-                   !board.Breacher.CanReach(obstacle.Position,PathEndMode.Touch,Danger.Deadly))
+                   !board.Breacher.CanReach(obstacle,PathEndMode.Touch,Danger.Deadly))
                     board.Breacher=RHFCombatPlannerV125.SelectBreachOperator(op,map,
                         obstacle,eligibleBreachR074);
                 if(board.Breacher==null)
@@ -763,6 +765,8 @@ namespace RaidersHaveFamilies
                             previous.Objective==obstacle ? previous.Cell : IntVec3.Invalid;
                         IntVec3 slot=NJRRescueFormationR032.BreachSlot(actor,obstacle,map,
                             allocated,op.Squad,route.RiskFallback,priorSlot,op.TryPod);
+                        if(!slot.IsValid && !op.TryPod)
+                            slot=NJRRescueFormationR032.GroundBreachSlotR077(actor,obstacle,map,allocated,op.Squad,route.RiskFallback,priorSlot);
                         if(slot.IsValid){breachSlots.Add(actor,slot);allocated.Add(slot);}
                     }
                     actor=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,excludedBreach);
@@ -770,9 +774,8 @@ namespace RaidersHaveFamilies
                     // second equipped melee specialist farther down the roster.
                 }
                 // Non-breach members cannot camp on the remaining striking cells.
-                foreach(IntVec3 offset in NJRRescueFormationR032.Adjacent)
+                foreach(IntVec3 cell in NJRRescueFormationR032.StrikeCandidatesR077(obstacle))
                 {
-                    IntVec3 cell=obstacle.Position+offset;
                     if(NJRRescueFormationR032.StrikeCell(map,obstacle,cell,board.Breacher))allocated.Add(cell);
                 }
             }
@@ -792,6 +795,33 @@ namespace RaidersHaveFamilies
                 {
                     board.Breacher=actor;breachSlots.Add(actor,cell);allocated.Add(cell);
                     NJRRescueRallyR033.NoteOnce(op,"[NJR][R048][Entry] executable door operator="+actor.LabelShortCap+" slot="+cell,obstacle.thingIDNumber^480018);
+                }
+            }
+            // Ground assaults could oscillate between approach cells forever:
+            // CheckBreachProgress only watches an actor already in a strike slot.
+            if(!op.TryPod && obstacle!=null && !firebreakBeforeBreach)
+            {
+                var state=BreachProgress.GetValue(op,_=>new BreachProgressR031());
+                if(breachSlots.Count>0)
+                {
+                    state.NoSlotTargetR077=null;
+                    // Track an operator who actually has a legal assignment.
+                    if(board.Breacher==null || !breachSlots.ContainsKey(board.Breacher))
+                        foreach(Pawn assigned in breachSlots.Keys){board.Breacher=assigned;break;}
+                }
+                else
+                {
+                    int distance=board.Breacher==null?int.MaxValue:(board.Breacher.Position-obstacle.Position).LengthHorizontalSquared;
+                    if(state.NoSlotTargetR077!=obstacle || distance<state.NoSlotDistanceR077)
+                    {state.NoSlotTargetR077=obstacle;state.NoSlotSinceR077=now;state.NoSlotDistanceR077=distance;}
+                    if(now-state.NoSlotSinceR077>=600)
+                    {
+                        Log.Message("[NJR][R077][BreachSlot] no executable strike position; replan "+obstacle.LabelShortCap+" at "+obstacle.Position);
+                        RHFObjectiveRouteV128.RejectUnworkableBarrier(op,obstacle,now);
+                        board.Barrier=null;board.Breacher=null;board.NextReplanTick=0;
+                        state.NoSlotTargetR077=null;
+                        CancelObsoleteStructureJobs(op,map,board);return;
+                    }
                 }
             }
             int screened=0;

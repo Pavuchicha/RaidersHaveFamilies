@@ -1,0 +1,1043 @@
+{
+  "revision": "R076",
+  "trace": "20261129_002954_403_3d1e5720",
+  "vanguard": [
+    {
+      "tick": 52528,
+      "pos": [
+        119,
+        207
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 52648,
+      "pos": [
+        118,
+        202
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 52768,
+      "pos": [
+        118,
+        197
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 52888,
+      "pos": [
+        118,
+        192
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53008,
+      "pos": [
+        117,
+        187
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53128,
+      "pos": [
+        117,
+        181
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53248,
+      "pos": [
+        117,
+        176
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53368,
+      "pos": [
+        117,
+        171
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53488,
+      "pos": [
+        115,
+        166
+      ],
+      "job": "AttackMelee",
+      "target": 32398,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 53608,
+      "pos": [
+        115,
+        162
+      ],
+      "job": "Wait_Combat",
+      "target": -1,
+      "health": 0.7213582,
+      "downed": false
+    },
+    {
+      "tick": 53728,
+      "pos": [
+        115,
+        162
+      ],
+      "job": "Wait_Combat",
+      "target": -1,
+      "health": 0.7221559,
+      "downed": false
+    },
+    {
+      "tick": 53848,
+      "pos": [
+        115,
+        162
+      ],
+      "job": "Wait_Downed",
+      "target": -1,
+      "health": 0.2556601,
+      "downed": true
+    }
+  ],
+  "door": [
+    {
+      "tick": 59248,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59368,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59488,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59608,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59728,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59848,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 59968,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60088,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60208,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60328,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60448,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60568,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60688,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60808,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 60928,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61048,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61168,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61288,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61408,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61528,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61648,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61768,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 61888,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62008,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62128,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62248,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62368,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62488,
+      "pos": [
+        122,
+        163
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    },
+    {
+      "tick": 62570,
+      "pos": [
+        122,
+        164
+      ],
+      "job": "Wait",
+      "target": -1,
+      "health": 1,
+      "downed": false
+    }
+  ],
+  "routes": [
+    {
+      "tick": 56727,
+      "barrier": {
+        "id": 36766,
+        "def": "Wall",
+        "label": "Стена из стали",
+        "faction": "Поселение",
+        "pos": [
+          122,
+          163
+        ],
+        "map": 66315616,
+        "spawned": true,
+        "destroyed": false,
+        "hp": 300,
+        "maxHP": 300,
+        "stack": 1,
+        "rotation": 0,
+        "size": [
+          1,
+          1
+        ],
+        "doorOpen": null,
+        "launcherFuel": null,
+        "launcherFull": null
+      },
+      "cells": [
+        [
+          124,
+          179
+        ],
+        [
+          124,
+          178
+        ],
+        [
+          124,
+          177
+        ],
+        [
+          124,
+          176
+        ],
+        [
+          124,
+          175
+        ],
+        [
+          124,
+          174
+        ],
+        [
+          124,
+          173
+        ],
+        [
+          124,
+          172
+        ],
+        [
+          124,
+          171
+        ],
+        [
+          124,
+          170
+        ],
+        [
+          124,
+          169
+        ],
+        [
+          124,
+          168
+        ],
+        [
+          124,
+          167
+        ],
+        [
+          124,
+          166
+        ],
+        [
+          124,
+          165
+        ],
+        [
+          123,
+          165
+        ],
+        [
+          122,
+          165
+        ],
+        [
+          122,
+          164
+        ],
+        [
+          122,
+          163
+        ],
+        [
+          122,
+          162
+        ],
+        [
+          122,
+          161
+        ],
+        [
+          122,
+          160
+        ],
+        [
+          121,
+          160
+        ],
+        [
+          121,
+          159
+        ],
+        [
+          121,
+          158
+        ],
+        [
+          121,
+          157
+        ],
+        [
+          121,
+          156
+        ],
+        [
+          121,
+          155
+        ],
+        [
+          121,
+          154
+        ],
+        [
+          121,
+          153
+        ],
+        [
+          121,
+          152
+        ],
+        [
+          120,
+          152
+        ],
+        [
+          120,
+          151
+        ],
+        [
+          120,
+          150
+        ],
+        [
+          119,
+          150
+        ],
+        [
+          118,
+          150
+        ],
+        [
+          117,
+          150
+        ],
+        [
+          116,
+          150
+        ],
+        [
+          115,
+          150
+        ],
+        [
+          114,
+          150
+        ],
+        [
+          114,
+          151
+        ],
+        [
+          114,
+          152
+        ],
+        [
+          115,
+          152
+        ]
+      ]
+    },
+    {
+      "tick": 59157,
+      "barrier": {
+        "id": 36789,
+        "def": "Door",
+        "label": "Дверь из стали",
+        "faction": "Поселение",
+        "pos": [
+          121,
+          159
+        ],
+        "map": 66315616,
+        "spawned": true,
+        "destroyed": false,
+        "hp": 160,
+        "maxHP": 160,
+        "stack": 1,
+        "rotation": 0,
+        "size": [
+          1,
+          1
+        ],
+        "doorOpen": false,
+        "launcherFuel": null,
+        "launcherFull": null
+      },
+      "cells": [
+        [
+          122,
+          164
+        ],
+        [
+          122,
+          163
+        ],
+        [
+          122,
+          162
+        ],
+        [
+          122,
+          161
+        ],
+        [
+          122,
+          160
+        ],
+        [
+          121,
+          160
+        ],
+        [
+          121,
+          159
+        ],
+        [
+          121,
+          158
+        ],
+        [
+          121,
+          157
+        ],
+        [
+          121,
+          156
+        ],
+        [
+          121,
+          155
+        ],
+        [
+          121,
+          154
+        ],
+        [
+          121,
+          153
+        ],
+        [
+          121,
+          152
+        ],
+        [
+          121,
+          151
+        ],
+        [
+          121,
+          150
+        ],
+        [
+          120,
+          150
+        ],
+        [
+          119,
+          150
+        ],
+        [
+          118,
+          150
+        ],
+        [
+          117,
+          150
+        ],
+        [
+          116,
+          150
+        ],
+        [
+          115,
+          150
+        ],
+        [
+          114,
+          150
+        ],
+        [
+          114,
+          151
+        ],
+        [
+          114,
+          152
+        ],
+        [
+          115,
+          152
+        ],
+        [
+          116,
+          152
+        ],
+        [
+          117,
+          152
+        ]
+      ]
+    },
+    {
+      "tick": 61857,
+      "barrier": {
+        "id": 36789,
+        "def": "Door",
+        "label": "Дверь из стали",
+        "faction": "Поселение",
+        "pos": [
+          121,
+          159
+        ],
+        "map": 66315616,
+        "spawned": true,
+        "destroyed": false,
+        "hp": 160,
+        "maxHP": 160,
+        "stack": 1,
+        "rotation": 0,
+        "size": [
+          1,
+          1
+        ],
+        "doorOpen": false,
+        "launcherFuel": null,
+        "launcherFull": null
+      },
+      "cells": [
+        [
+          122,
+          164
+        ],
+        [
+          122,
+          163
+        ],
+        [
+          122,
+          162
+        ],
+        [
+          122,
+          161
+        ],
+        [
+          122,
+          160
+        ],
+        [
+          121,
+          160
+        ],
+        [
+          121,
+          159
+        ],
+        [
+          121,
+          158
+        ],
+        [
+          121,
+          157
+        ],
+        [
+          121,
+          156
+        ],
+        [
+          121,
+          155
+        ],
+        [
+          121,
+          154
+        ],
+        [
+          121,
+          153
+        ],
+        [
+          121,
+          152
+        ],
+        [
+          120,
+          152
+        ],
+        [
+          120,
+          151
+        ],
+        [
+          120,
+          150
+        ],
+        [
+          119,
+          150
+        ],
+        [
+          118,
+          150
+        ],
+        [
+          117,
+          150
+        ],
+        [
+          116,
+          150
+        ],
+        [
+          115,
+          150
+        ],
+        [
+          114,
+          150
+        ],
+        [
+          114,
+          151
+        ],
+        [
+          114,
+          152
+        ],
+        [
+          115,
+          152
+        ]
+      ]
+    }
+  ],
+  "console": [
+    {
+      "tick": 50728,
+      "id": 36806,
+      "def": "CommsConsole",
+      "label": "Консоль связи",
+      "faction": "Поселение",
+      "pos": [
+        122,
+        162
+      ],
+      "map": 66315616,
+      "spawned": true,
+      "destroyed": false,
+      "hp": 250,
+      "maxHP": 250,
+      "stack": 1,
+      "rotation": 2,
+      "size": [
+        3,
+        2
+      ],
+      "doorOpen": null,
+      "launcherFuel": null,
+      "launcherFull": null
+    },
+    {
+      "tick": 62570,
+      "id": 36806,
+      "def": "CommsConsole",
+      "label": "Консоль связи",
+      "faction": "Поселение",
+      "pos": [
+        122,
+        162
+      ],
+      "map": 66315616,
+      "spawned": true,
+      "destroyed": false,
+      "hp": 250,
+      "maxHP": 250,
+      "stack": 1,
+      "rotation": 2,
+      "size": [
+        3,
+        2
+      ],
+      "doorOpen": null,
+      "launcherFuel": null,
+      "launcherFull": null
+    }
+  ],
+  "stall": [
+    {
+      "tick": 60057,
+      "msg": "[NJR][R026][STALL] phase=1 captive=(117, 0, 152) available=4 route=True expanded=138 barrier=(121, 0, 159) breacher=Пойлхроап decision=breach=Дверь из стали owner=Пойлхроап; operators=0 screen=2 suppress=0 (developer actions: NJR - ТЕСТЫ | ДИАГНОСТИКА / 29)"
+    }
+  ],
+  "job_events": [
+    {
+      "tick": 53577,
+      "method": "EndCurrentJob",
+      "args": [
+        "InterruptForced",
+        false,
+        true
+      ]
+    },
+    {
+      "tick": 53578,
+      "method": "StartJob",
+      "args": [
+        {
+          "id": 41834466,
+          "def": "Wait_Combat",
+          "a": {
+            "id": -1,
+            "cell": [
+              115,
+              162
+            ]
+          },
+          "b": {
+            "id": -1,
+            "cell": null
+          },
+          "c": {
+            "id": -1,
+            "cell": null
+          },
+          "expiryInterval": 60
+        },
+        "None",
+        "RaidersHaveFamilies.RHFRescueRoleJobGiverS41",
+        false,
+        false,
+        "Humanlike",
+        "UnspecifiedLordDuty",
+        false,
+        false,
+        null,
+        false,
+        true,
+        false
+      ]
+    }
+  ]
+}

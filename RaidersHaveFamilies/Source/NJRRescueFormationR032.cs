@@ -44,7 +44,14 @@ namespace RaidersHaveFamilies
         {
             if(map==null || barrier==null || !cell.InBounds(map) ||
                !cell.Standable(map) || cell.GetEdifice(map)!=null)return false;
-            IntVec3 delta=cell-barrier.Position;
+            IntVec3 origin=barrier.Position;
+            if(barrier.def.size.x>1 || barrier.def.size.z>1)
+            {
+                int best=int.MaxValue;
+                foreach(IntVec3 tile in GenAdj.OccupiedRect(barrier.Position,barrier.Rotation,barrier.def.size))
+                {int distance=(cell-tile).LengthHorizontalSquared;if(distance<best){best=distance;origin=tile;}}
+            }
+            IntVec3 delta=cell-origin;
             int d=delta.LengthHorizontalSquared;
             if(d!=1 && d!=2)return false;
             if(d==2)
@@ -60,8 +67,8 @@ namespace RaidersHaveFamilies
                 }
                 // Do not force a diagonal melee through a solid corner.
                 // Native AttackMelee remains responsible for the actual hit.
-                IntVec3 x=barrier.Position+new IntVec3(delta.x,0,0);
-                IntVec3 z=barrier.Position+new IntVec3(0,0,delta.z);
+                IntVec3 x=origin+new IntVec3(delta.x,0,0);
+                IntVec3 z=origin+new IntVec3(0,0,delta.z);
                 // A wall FACE has one closed orthogonal neighbour and one open
                 // neighbour. Reject only a completely sealed corner. The real
                 // AttackMelee driver, not this estimate, decides whether it hits.
@@ -71,13 +78,22 @@ namespace RaidersHaveFamilies
             return true;
         }
 
+        internal static IEnumerable<IntVec3> StrikeCandidatesR077(Thing barrier)
+        {
+            if(barrier.def.size.x==1 && barrier.def.size.z==1)
+            {foreach(IntVec3 offset in Adjacent)yield return barrier.Position+offset;yield break;}
+            var rect=GenAdj.OccupiedRect(barrier.Position,barrier.Rotation,barrier.def.size);
+            var seen=new HashSet<IntVec3>();
+            foreach(IntVec3 tile in rect)foreach(IntVec3 offset in Adjacent)
+            {IntVec3 c=tile+offset;if(!rect.Contains(c) && seen.Add(c))yield return c;}
+        }
         internal static IntVec3 BreachSlot(Pawn pawn,Thing barrier,Map map,
             HashSet<IntVec3> used,List<Pawn> squad, bool risk,IntVec3 previous, bool allowInteriorTurn=false)
         {
             IntVec3 best=IntVec3.Invalid;int score=int.MaxValue;
-            foreach(IntVec3 offset in Adjacent)
+            foreach(IntVec3 cell in StrikeCandidatesR077(barrier))
             {
-                IntVec3 cell=barrier.Position+offset;
+                IntVec3 offset=cell-barrier.Position;
                 if(used.Contains(cell) || !StrikeCell(map,barrier,cell,pawn))continue;
                 Pawn occupant=cell.GetFirstPawn(map);
                 // An idle teammate may be explicitly relocated by this plan;
@@ -93,6 +109,56 @@ namespace RaidersHaveFamilies
                 if(cost<score){score=cost;best=cell;}
             }
             return best;
+        }
+
+        private static bool GroundLegR077(Pawn pawn,Map map,IntVec3 destination,bool risk)
+        {
+            if(!Enum.TryParse<TraverseMode>("ByPawn",out TraverseMode mode))return false;
+            try
+            {
+                using(PawnPath path=map.pathFinder.FindPathNow(pawn.Position,destination,
+                    TraverseParms.For(pawn,Danger.Deadly,mode),null,PathEndMode.OnCell))
+                {
+                    if(path==null || !path.Found)return false;
+                    var raw=path.GetType().GetProperty("NodesReversed",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)?.GetValue(path) as System.Collections.IEnumerable;
+                    if(raw==null)return false;
+                    var danger=risk?null:RHFObjectiveRouteV128.AccessExposureR040(map,pawn.Position);
+                    int count=0;bool foundStart=false,foundEnd=false;
+                    foreach(object node in raw)
+                    {
+                        if(!(node is IntVec3 c) || ++count>48 || !c.InBounds(map))return false;
+                        if(c==pawn.Position){foundStart=true;continue;}
+                        if(c==destination)foundEnd=true;
+                        // Standable is only required at the strike cell, not at
+                        // each cell along the engine-proven physical route.
+                        if(RHFObjectiveRouteV128.Step(map,c,out Thing obstruction)<0 || obstruction!=null ||
+                           (!risk && danger(c)>0))return false;
+                    }
+                    return foundStart && foundEnd;
+                }
+            }
+            catch(Exception){return false;}
+        }
+        internal static IntVec3 GroundBreachSlotR077(Pawn pawn,Thing barrier,Map map,
+            HashSet<IntVec3> used,List<Pawn> squad,bool risk,IntVec3 previous)
+        {
+            var candidates=new List<IntVec3>();
+            foreach(IntVec3 c in StrikeCandidatesR077(barrier))
+            {
+                if(used.Contains(c) || !StrikeCell(map,barrier,c,pawn))continue;
+                Pawn occupant=c.GetFirstPawn(map);
+                if(occupant!=null && occupant!=pawn && !squad.Contains(occupant))continue;
+                candidates.Add(c);
+            }
+            candidates.Sort((a,b)=>((a-pawn.Position).LengthHorizontalSquared-(a==previous?10000:0)).CompareTo(
+                (b-pawn.Position).LengthHorizontalSquared-(b==previous?10000:0)));
+            int probes=0;
+            foreach(IntVec3 c in candidates)
+            {
+                if(++probes>4)break;
+                if(pawn.CanReach(c,PathEndMode.OnCell,Danger.Deadly) && GroundLegR077(pawn,map,c,risk))return c;
+            }
+            return IntVec3.Invalid;
         }
 
         internal static IntVec3 ContactSlot(Pawn pawn,Pawn captive,Map map,HashSet<IntVec3> used)

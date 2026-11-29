@@ -1,0 +1,4 @@
+NJR R077 — распаковать в корень GitHub Desktop поверх R076 с заменой файлов.
+Summary: R077: Preserve close vanguard attacks and validate executable breach paths
+14 профильных проверок пройдены; полный CI не завершён, DLL и игра не проверены.
+Подробнее: docs/NJR_R077_COMMITTED_BREACH_RU.md

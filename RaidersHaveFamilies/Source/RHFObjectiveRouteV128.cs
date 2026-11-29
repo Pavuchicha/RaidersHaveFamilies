@@ -288,7 +288,8 @@ namespace RaidersHaveFamilies
         // R024: demolition authorization is limited to actual doors and
         // structural WALL/GATE barriers on the proven objective corridor.
         // A generator, battery, workbench or other impassable machinery is
-        // NEVER made a rescue target just because it is an Edifice.
+        // NEVER made a rescue target just because it is an Edifice. R077 adds
+        // the explicit impassable comms-console exception on a proved corridor.
         internal static bool IsRescueStructuralBarrier(Thing thing)
         {
             if(!(thing is Building building) ||
@@ -297,6 +298,8 @@ namespace RaidersHaveFamilies
             if(building.def?.passability!=Traversability.Impassable ||
                !building.def.IsEdifice())return false;
             string name=building.def.defName??string.Empty;
+            // The console is only a candidate when it is a truly impassable edifice.
+            if(name=="CommsConsole")return true;
             return name.IndexOf("Wall",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("Gate",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("Barricade",StringComparison.OrdinalIgnoreCase)>=0;
@@ -322,7 +325,7 @@ namespace RaidersHaveFamilies
                     // Evaluate COMPLETE demolition work, not nearest-wall
                     // distance. Doors are cheaper than physically solid walls.
                     return 10+(building is Building_Door ?
-                        DoorBreachBaseR024+work : WallBreachBaseR024+work*3);
+                        DoorBreachBaseR024+work : WallBreachBaseR024+work*3+(building.def.defName=="CommsConsole"?3000:0));
                 }
                 if(building.def?.passability==Traversability.Impassable)return -1;
             }
