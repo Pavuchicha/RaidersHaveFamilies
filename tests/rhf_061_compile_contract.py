@@ -14,3 +14,10 @@ assert '0.16.0-beta1' in wf
 assert 'dotnet build' in wf
 assert 'python3 tests/rhf_061_compile_contract.py' in wf
 print('PASS: RimWorld 1.7 StatWorker v0.6.1 compatibility guard')
+
+# R080a: IsWorldPawn is a RimWorld.Planet extension, not a Pawn member.
+for path in (root/'RaidersHaveFamilies/Source').rglob('*.cs'):
+    code = path.read_text('utf-8-sig')
+    if '.IsWorldPawn()' in code:
+        assert 'using RimWorld.Planet;' in code, f'CS1061: missing RimWorld.Planet in {path.name}'
+print('PASS R080a: IsWorldPawn extension namespace guard')

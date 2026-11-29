@@ -1,0 +1,5 @@
+NJR R080a — CI hotfix (R080 must already be installed).
+Extract into repository root, replace files, commit and push via GitHub Desktop.
+Summary: R080a: Fix missing RimWorld.Planet namespace for IsWorldPawn
+Fixes CS1061 in NJRGroundKitR073.cs line 440 (GitHub Actions run 46217350555).
+No gameplay changes. Actual DLL build must be confirmed by GitHub Actions.
