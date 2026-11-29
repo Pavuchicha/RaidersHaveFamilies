@@ -84,7 +84,7 @@ namespace RaidersHaveFamilies
             float radius=NJRGroundKitR073.BlastRadius(shooter);
             foreach(VerbProperties verb in weapon.Verbs)
             {
-                float value=verb?.defaultProjectile?.projectile?.explosionRadius ?? 0f;
+                float value=NJRGroundKitR073.ProjectileBlastR085(verb?.defaultProjectile); // includes CE component explosionRadius
                 if(value>radius)radius=value;
             }
             // Keep a safety margin for indirect hit spread and pawn size.

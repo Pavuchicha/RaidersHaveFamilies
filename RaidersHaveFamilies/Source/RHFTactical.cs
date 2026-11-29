@@ -249,7 +249,7 @@ namespace RaidersHaveFamilies
         internal static float SapperPriceR069()
         {
             ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("MeleeWeapon_BreachAxe");
-            return def==null?0f:Math.Max(0f,def.BaseMarketValue);
+            return def==null?0f:NJRProcurementR085.Price(def.BaseMarketValue);
         }
         internal static bool IssueBreachAxe(Pawn pawn,RHFStrikeParty party)
         {
@@ -263,7 +263,7 @@ namespace RaidersHaveFamilies
                 NJRForceCompositionS42.LowTech(party.Faction) || pawn.WorkTagIsDisabled(WorkTags.Violent))return false;
             // Replacing an already purchased primary: charge the positive market-value difference,
             // never credit money back or spawn a second weapon.
-            float price=Math.Max(0f,SapperPriceR069()-(pawn.equipment.Primary?.MarketValue??0f));
+            float price=Math.Max(0f,SapperPriceR069()-NJRProcurementR085.Price(pawn.equipment.Primary?.MarketValue??0f));
             if(party==null || party.SupplySpent+price>party.SupplyBudget+0.001f)return false;
             ThingWithComps replacement=null;
             ThingWithComps previous=pawn.equipment.Primary;
@@ -274,7 +274,7 @@ namespace RaidersHaveFamilies
                 // verbs and Demolish damage still own every attack.
                 replacement=ThingMaker.MakeThing(weapon,GenStuff.DefaultStuffFor(weapon)) as ThingWithComps;
                 if(replacement==null)return false;
-                price=Math.Max(0f,replacement.MarketValue-(previous?.MarketValue??0f));
+                price=NJRProcurementR085.Price(replacement.MarketValue-(previous?.MarketValue??0f));
                 if(party.SupplySpent+price>party.SupplyBudget+0.001f){replacement.Destroy();return false;}
                 if(previous!=null)pawn.equipment.Remove(previous);
                 pawn.equipment.AddEquipment(replacement);

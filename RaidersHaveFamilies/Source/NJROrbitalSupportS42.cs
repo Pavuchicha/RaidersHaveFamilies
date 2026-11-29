@@ -16,17 +16,17 @@ namespace RaidersHaveFamilies
             Pawn pawn=member?.Pawn;
             if(pawn?.apparel==null || party==null ||
                !NJRForceCompositionS42.CanUsePods(party.Faction) ||
-               party.HeavyWeaponsIssuedS42>0)return false;
+               party.Drop || party.HeavyWeaponsIssuedS42>0)return false;
             ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("OrbitalTargeterPowerBeam");
             if(def==null || def.BaseMarketValue<=0f ||
-               NJRCombatGenerationR070.GearRemaining(party)<def.BaseMarketValue)return false;
+               NJRCombatGenerationR070.GearRemaining(party)<NJRProcurementR085.Price(def.BaseMarketValue))return false;
             if(!NJRApparelCompatibilityS43.CanAdd(pawn,def))return false;
             Apparel item=null;
             try
             {
                 item=ThingMaker.MakeThing(def) as Apparel;
                 if(item==null)return false;
-                float actualCost=item.MarketValue;
+                float actualCost=NJRProcurementR085.Price(item.MarketValue);
                 if(actualCost>NJRCombatGenerationR070.GearRemaining(party))
                 {item.Destroy(DestroyMode.Vanish);return false;}
                 pawn.apparel.Wear(item);

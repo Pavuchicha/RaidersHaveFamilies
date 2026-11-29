@@ -142,7 +142,7 @@ namespace RaidersHaveFamilies
 
         private static bool MediumRangeSupport(Pawn p)
         {
-            return NJRGroundKitR073.CombatPrimaryR079(p?.equipment?.Primary?.def,true) && RHFCombatPlannerV125.WeaponRange(p)>=32f;
+            return !NJRGroundKitR073.LauncherR085(p?.equipment?.Primary?.def) && NJRGroundKitR073.CombatPrimaryR079(p?.equipment?.Primary?.def,true) && RHFCombatPlannerV125.WeaponRange(p)>=32f;
         }
 
         // Ground rescue: retain at least one non-shooter for breaching where

@@ -151,13 +151,13 @@ namespace RaidersHaveFamilies
                     foreach(Apparel worn in pawn.apparel.WornApparel)
                         if(!ApparelUtility.CanWearTogether(worn.def,armor,pawn.RaceProps.body))removed.Add(worn);
                     if(removed.Any(a=>RequiredR079(pawn,a)||ShieldR079(a)))continue;
-                    if(armor.BaseMarketValue-removed.Sum(a=>a.MarketValue)>Math.Min(allowance,NJRCombatGenerationR070.GearRemaining(party)))continue;
+                    if(NJRProcurementR085.Price(armor.BaseMarketValue-removed.Sum(a=>a.MarketValue))>Math.Min(allowance,NJRCombatGenerationR070.GearRemaining(party)))continue;
                     if(ArmorPotentialR079[armor]-removed.Sum(a=>ArmorValueR079(a))<=.05f)continue;
                     if(tried++>=24)break;
                     candidate=ThingMaker.MakeThing(armor,armor.MadeFromStuff?GenStuff.DefaultStuffFor(armor):null) as Apparel;
                     if(candidate==null)continue;
                     float gain=ArmorValueR079(candidate)-removed.Sum(a=>ArmorValueR079(a));
-                    float actual=Math.Max(0f,candidate.MarketValue-removed.Sum(a=>a.MarketValue));
+                    float actual=NJRProcurementR085.Price(candidate.MarketValue-removed.Sum(a=>a.MarketValue));
                     if(actual>Math.Min(allowance,NJRCombatGenerationR070.GearRemaining(party)) || gain<=.05f)continue;
                     float score=gain/(1f+(float)Math.Sqrt(actual));
                     if(score<=bestScore)continue;

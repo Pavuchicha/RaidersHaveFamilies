@@ -46,7 +46,7 @@ namespace RaidersHaveFamilies
                 FieldInfo free=AccessTools.Field(props.GetType(),"alwaysFreeIntercept");
                 object freeValue=free!=null?free.GetValue(props):AccessTools.Property(props.GetType(),"alwaysFreeIntercept")?.GetValue(props);
                 if(instant==null || !(instant.GetValue(props) is bool ins) || ins || !(freeValue is bool intercept) || intercept)return false;
-                if(projectile.projectile.explosionRadius>0f)return false;
+                if(NJRGroundKitR073.ProjectileBlastR085(projectile)>0f)return false;
                 float targetDistance=(float)Math.Sqrt((target.Position-from).LengthHorizontalSquared)-.25f;
                 if(targetDistance<=0f || !(CEIgnoreDistance.Invoke(verb,new object[]{targetDistance}) is float min))return false;
                 float ax=ally.DrawPos.x-(from.x+.5f),az=ally.DrawPos.z-(from.z+.5f);

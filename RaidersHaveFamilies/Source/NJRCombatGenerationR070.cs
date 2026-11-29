@@ -330,7 +330,7 @@ namespace RaidersHaveFamilies
                     float previous=item.MarketValue;
                     // Native quality owns the real stat changes, including CE.
                     quality.SetQuality(desired,ArtGenerationContext.Outsider);
-                    float delta=Math.Max(0f,item.MarketValue-previous);
+                    float delta=NJRProcurementR085.Price(item.MarketValue-previous);
                     if(quality.Quality!=desired || delta>GearRemaining(party) || delta>allowance){quality.SetQuality(before,ArtGenerationContext.Outsider);break;}
                     party.LoadoutSpentS42+=delta;allowance-=delta;
                     Log.Message("[NJR][R071][Quality] "+pawn.LabelShortCap+" "+item.def.defName+" "+before+" -> "+desired+" paid="+delta.ToString("F1"));

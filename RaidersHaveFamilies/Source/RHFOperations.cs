@@ -50,6 +50,7 @@ namespace RaidersHaveFamilies
         public float ProfileBudgetR070, ProfileSpentR070;
         public int HeavyWeaponsIssuedS42;
         public int HeavyGroundIssuedR073;
+        public int ExplosiveIssuedR085;
         public int BreachKits;
         public int Medics;
         public int UnarmedCount;
@@ -80,6 +81,7 @@ namespace RaidersHaveFamilies
             Scribe_Values.Look(ref ProfileSpentR070,"njrProfileSpentR070",0f);
             Scribe_Values.Look(ref HeavyWeaponsIssuedS42,"njrHeavyIssuedS42",0);
             Scribe_Values.Look(ref HeavyGroundIssuedR073,"njrHeavyGroundIssuedR073",0);
+            Scribe_Values.Look(ref ExplosiveIssuedR085,"njrExplosiveIssuedR085",0);
             Scribe_Values.Look(ref BreachKits, "breachKits", 0);
             Scribe_Values.Look(ref Medics, "medics", 0);
             Scribe_Values.Look(ref UnarmedCount, "unarmed", 0);
