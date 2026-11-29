@@ -26,7 +26,7 @@ assert score(launcher,True,True)>0 and score(launcher,True)<0 and score(utility,
 assert score(far,True,True)<0
 assert 'WeaponProfilesR078' in kit and 'WeaponCandidatesR078' in kit and 'Read(Read(props,"ammoSet"),"ammoTypes")' in kit
 assert 'verb.range' in kit and 'verb.burstShotCount' in kit and 'verb.warmupTime' in kit
-assert 'OrderByDescending(d=> (WeaponScore' in kit and 'd.techLevel<=party.Faction.def.techLevel' in kit
+assert 'PairScoreR083(d,party,heavy' in kit and 'OrderByDescending(x=>' in kit and 'd.techLevel<=party.Faction.def.techLevel' in kit
 assert 'p.kindDef.weaponTags.Contains(t)' in kit and 'EquipmentUtility.CanEquip(weapon,p)' in kit
 assert 'bill>limit' in kit and 'Bill(party,bill)' in kit and 'if(!committed)' in kit
 assert 'ResetAmmoCount' in kit and 'AmmoType!=null && comp==null' in kit

@@ -142,7 +142,7 @@ namespace RaidersHaveFamilies
 
         private static bool MediumRangeSupport(Pawn p)
         {
-            return NJRGroundKitR073.CombatPrimaryR079(p?.equipment?.Primary?.def,true) && RHFCombatPlannerV125.WeaponRange(p)>=24f;
+            return NJRGroundKitR073.CombatPrimaryR079(p?.equipment?.Primary?.def,true) && RHFCombatPlannerV125.WeaponRange(p)>=32f;
         }
 
         // Ground rescue: retain at least one non-shooter for breaching where
@@ -166,7 +166,7 @@ namespace RaidersHaveFamilies
                     {guns++;if(MediumRangeSupport(pawn))support++;}
                 }
             int desired=Math.Min(humans,Math.Max(0,(humans*3+3)/4));
-            int desiredSupport=party.Drop?0:(desired+1)/2;
+            int desiredSupport=party.Drop?0:Math.Max(0,(desired*3+3)/4);
             float remaining=Mathf.Max(0f,party.Points-party.SupplyBudget-party.AnimalBudgetS42-
                 party.LoadoutBudgetS42-spent-party.PodCostR060);
             List<PawnKindDef> kinds=CombatKinds(party.Faction);
@@ -219,7 +219,7 @@ namespace RaidersHaveFamilies
                     }
                 }
             }
-            Log.Message("[NJR][R035][Roster] direct fire="+guns+"/"+humans+" target="+desired+" range24="+support+"/"+desiredSupport+" attempts="+attempts);
+            Log.Message("[NJR][R035][Roster] direct fire="+guns+"/"+humans+" target="+desired+" range32="+support+"/"+desiredSupport+" attempts="+attempts);
         }
 
         // The mission owns the allocated roster budget. Native generation may

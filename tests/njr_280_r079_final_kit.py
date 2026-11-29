@@ -36,7 +36,7 @@ s=Path('RaidersHaveFamilies/Source');kit=(s/'NJRGroundKitR073.cs').read_text();a
 assert 'w.Valid && !w.Thrown && w.Range>=24f && w.StructureImpact>0f' in kit
 assert 'heavy && StructureImpactR082(projectile)<=0f' in kit
 assert 'FactionWeaponsR079' in kit and 'option.kind.weaponTags' in kit and 'DefDatabase<ThingDef>.AllDefsListForReading' in kit
-assert 'if(!CombatPrimaryR079(primary,ground)' in kit and 'no affordable faction firearm' in kit
+assert '!CombatPrimaryR079(p.equipment?.Primary?.def,ground)' in kit and 'no affordable faction firearm' in kit
 assert 'MandatoryAvailableR079(party):Available(party)' in kit and 'Available(RHFStrikeParty party)=>NJRCombatGenerationR070.GearRemaining(party)' in kit
 assert 'PruneUnmatchedAmmoR079' in kit and 'ObsoleteAmmoR079' in kit and 'TryAdd(obsolete,false)' in kit
 assert 'CanFitInInventory' in kit and 'CapacityR079(pawn,stack,n)' in kit and 'capacityBulk' in kit

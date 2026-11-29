@@ -38,7 +38,12 @@ namespace RaidersHaveFamilies
             // duplicated by a synthetic custom notice.
             RHFOperation previous = activeRaidLetterOperation;
             activeRaidLetterOperation = op;
-            try { return IncidentDefOf.RaidEnemy.Worker.TryExecute(parms); }
+            try
+            {
+                if(parms?.target is Map map)
+                    NJRDefenseSurveyR083.Capture(map,RHFOperationController.ActiveRaidParty(map,op));
+                return IncidentDefOf.RaidEnemy.Worker.TryExecute(parms);
+            }
             finally { activeRaidLetterOperation = previous; }
         }
 

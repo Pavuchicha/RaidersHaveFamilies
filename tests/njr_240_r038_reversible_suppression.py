@@ -53,7 +53,7 @@ assert 'now-e.RegroupStart' not in g and 'now-e.Progress>=7200' in g
 assert 'e.PushBroken' not in g and 'e.FireTargets[p]=target;TrackTarget(e,target);e.Slots[p]=p.Position' in g
 assert 'e.FailedSlots.Add(e.Slots[p]);' in g and 'RecoveredPosture(pawn)' in c
 assert 'if(d<16)score+=' in g and 'cross*cross<=4L*len' in g and 'range*0.8f-distance' in g
-assert 'desiredSupport=party.Drop?0:(desired+1)/2' in f and 'pass<2 && attempts<24' in f and 'kind.combatPower<=cap+remaining' in f
-assert 'WeaponRange(p)>=24f' in f and 'desiredSupport=party.Drop?0:' in f and 'if(pass==1 && !longGun)' in f
-assert 'baseRevision="R082"' in d
+assert 'desiredSupport=party.Drop?0:Math.Max(0,(desired*3+3)/4)' in f and 'pass<2 && attempts<24' in f and 'kind.combatPower<=cap+remaining' in f
+assert 'WeaponRange(p)>=32f' in f and 'desiredSupport=party.Drop?0:' in f and 'if(pass==1 && !longGun)' in f
+assert 'baseRevision="R083"' in d
 print('PASS R038: real 6338-event trace, 8 distinct raider cast starts, 7 cover entries, nine frozen snapshots; reversible recovery and bounded retry policy model. No C#/CE execution.')
