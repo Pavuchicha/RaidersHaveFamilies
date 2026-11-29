@@ -1,0 +1,4 @@
+NJR R080 — распаковать ZIP поверх R079 в корень локального репозитория GitHub Desktop, согласиться на замену файлов.
+Summary: R080: Protect sappers and reconnect stalled ground rescue assaults
+Commit -> Push -> GitHub Actions -> скачать ZIP мода после успешной сборки.
+Отчёт docs/NJR_R080_ASSAULT_COHERENCE_RU.md. Сборка и тест в RimWorld пока не подтверждены. Предыдущий candidate.patch не применять.

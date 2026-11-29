@@ -753,7 +753,7 @@ namespace RaidersHaveFamilies
         }
 
         // A breach which no member can physically execute is NOT a route.
-        // Only this single obstacle is excluded for 1800 ticks; other doors
+        // Ground rescue excludes rejected obstacles for 7200 ticks; other doors
         // and walls remain costed by the normal full-route planner.
         internal static void RejectUnworkableBarrier(RHFOperation op,Thing barrier,int now)
         {
@@ -762,14 +762,14 @@ namespace RaidersHaveFamilies
             // Several sequential obstructions can be unworkable. A single
             // rejected-wall slot oscillated between A/B every 180 ticks.
             if(!holder.UnworkableBarriers.ContainsKey(barrier) &&
-               holder.UnworkableBarriers.Count>=8)
+               holder.UnworkableBarriers.Count>=(op.TryPod?8:32))
             {
                 Thing oldest=null;int earliest=int.MaxValue;
                 foreach(KeyValuePair<Thing,int> pair in holder.UnworkableBarriers)
                     if(pair.Value<earliest){earliest=pair.Value;oldest=pair.Key;}
                 if(oldest!=null)holder.UnworkableBarriers.Remove(oldest);
             }
-            holder.UnworkableBarriers[barrier]=now+1800;
+            holder.UnworkableBarriers[barrier]=now+(op.TryPod?1800:7200);
             holder.Plan=null;
             Searches.Remove(holder);
             Log.WarningOnce("[NJR][R026] Unreachable breach at "+barrier.Position+

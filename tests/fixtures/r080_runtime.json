@@ -1,0 +1,699 @@
+{
+  "revision": "R079",
+  "count": 51057,
+  "ids": {
+    "Кеиз": 54232,
+    "Молап": 54163,
+    "Луорг": 54307,
+    "Моппхряк": 54365,
+    "Лаов": 54217
+  },
+  "jobs": {
+    "Кеиз": {
+      "Goto": 91,
+      "Wait": 270,
+      "null": 1,
+      "Wait_Combat": 1,
+      "AttackStatic": 4,
+      "ReloadWeapon": 4
+    },
+    "Молап": {
+      "Wait": 307,
+      "Goto": 58,
+      "null": 3,
+      "Wait_Combat": 3
+    },
+    "Луорг": {
+      "Wait": 7,
+      "Goto": 22,
+      "null": 1,
+      "AttackStatic": 19,
+      "ReloadWeapon": 5,
+      "TendSelf": 20,
+      "Wait_Downed": 32
+    },
+    "Моппхряк": {
+      "Wait": 292,
+      "Goto": 74,
+      "AttackStatic": 3,
+      "ReloadWeapon": 2
+    },
+    "Лаов": {
+      "Wait": 323,
+      "Goto": 43,
+      "null": 1,
+      "Wait_Combat": 4
+    }
+  },
+  "positions": [
+    {
+      "tick": 59737,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            93,
+            205
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            120,
+            207
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Луорг": {
+          "pos": [
+            63,
+            146
+          ],
+          "job": "Wait_Downed",
+          "downed": true,
+          "weapon": null
+        },
+        "Моппхряк": {
+          "pos": [
+            93,
+            205
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            63,
+            148
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    },
+    {
+      "tick": 62257,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            123,
+            199
+          ],
+          "job": "ReloadWeapon",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            129,
+            204
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Луорг": {
+          "pos": [
+            63,
+            146
+          ],
+          "job": "Wait_Downed",
+          "downed": true,
+          "weapon": null
+        },
+        "Моппхряк": {
+          "pos": [
+            121,
+            179
+          ],
+          "job": "ReloadWeapon",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            92,
+            140
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    },
+    {
+      "tick": 62377,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            123,
+            199
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            132,
+            201
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Луорг": {
+          "pos": [
+            63,
+            146
+          ],
+          "job": "Wait_Downed",
+          "downed": true,
+          "weapon": null
+        },
+        "Моппхряк": {
+          "pos": [
+            123,
+            177
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            94,
+            142
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    },
+    {
+      "tick": 62617,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            123,
+            188
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            132,
+            201
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Луорг": {
+          "pos": [
+            63,
+            146
+          ],
+          "job": "Wait_Downed",
+          "downed": true,
+          "weapon": null
+        },
+        "Моппхряк": {
+          "pos": [
+            122,
+            167
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            94,
+            142
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    },
+    {
+      "tick": 62977,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            124,
+            174
+          ],
+          "job": "Goto",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            132,
+            201
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Луорг": {
+          "pos": [
+            63,
+            146
+          ],
+          "job": "Wait_Downed",
+          "downed": true,
+          "weapon": null
+        },
+        "Моппхряк": {
+          "pos": [
+            121,
+            166
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            94,
+            142
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    },
+    {
+      "tick": 95248,
+      "pawns": {
+        "Кеиз": {
+          "pos": [
+            122,
+            166
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "CE_GrenadeLauncher"
+        },
+        "Молап": {
+          "pos": [
+            132,
+            201
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "MeleeWeapon_BreachAxe"
+        },
+        "Моппхряк": {
+          "pos": [
+            123,
+            166
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_HeavySMG"
+        },
+        "Лаов": {
+          "pos": [
+            94,
+            142
+          ],
+          "job": "Wait",
+          "downed": false,
+          "weapon": "Gun_ChainShotgun"
+        }
+      }
+    }
+  ],
+  "records": [
+    {
+      "tick": 50789,
+      "msg": "[NJR][R073][Shield] unavailable for Молап"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][RosterKit] total=5 guns=4 axes=1 heavy=1 shields=0 gearLeft=123.4 trainingReserve=260.8"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][FinalKit] pawn=Кеиз primary=CE_GrenadeLauncher apparel=Apparel_CollarShirt,Apparel_FlakPants,Apparel_GasMask,CE_Apparel_CompositeVest,Apparel_FlakJacket,CE_Apparel_Backpack,Apparel_BowlerHat inventory=MealFine:2,Ammo_40x46mmGrenade_HE:12 gearLeft=123.4 profileLeft=217.8"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][FinalKit] pawn=Молап primary=MeleeWeapon_BreachAxe apparel=Apparel_BasicShirt,Apparel_Pants,Apparel_Parka,Apparel_SmokepopBelt inventory=MeleeWeapon_Knife:1,Weapon_GrenadeMolotov:5 gearLeft=123.4 profileLeft=166.8"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][FinalKit] pawn=Луорг primary=Gun_AssaultRifle apparel=Apparel_Pants,Apparel_CollarShirt,Apparel_VisageMask,Apparel_Tuque inventory=MealFine:3,Ammo_556x45mmNATO_FMJ:240 gearLeft=123.4 profileLeft=123.8"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][FinalKit] pawn=Моппхряк primary=Gun_HeavySMG apparel=Apparel_BasicShirt,Apparel_Pants,CE_Apparel_CompositeVest,Apparel_Parka,CE_Apparel_Backpack,Apparel_AdvancedHelmet inventory=MealSimple:3,Ammo_45ACP_HP:200,MedicineIndustrial:2 gearLeft=123.4 profileLeft=72.8"
+    },
+    {
+      "tick": 50789,
+      "msg": "[NJR][R079][FinalKit] pawn=Лаов primary=Gun_ChainShotgun apparel=Apparel_BasicShirt,Apparel_FlakPants,CE_Apparel_CompositeVest,CE_Apparel_PlateHelmet,Apparel_Parka,CE_Apparel_Backpack inventory=MealSimple:3,GoJuice:4,PsychiteTea:3,Ammo_12Gauge_ElectroSlug:24,MeleeWeapon_Knife:1,Ammo_12Gauge_Buck:64 gearLeft=123.4 profileLeft=29.8"
+    },
+    {
+      "tick": 61139,
+      "msg": "[NJR][R033][Rally] release ready=3/4 timed=True exposed=1"
+    },
+    {
+      "tick": 61139,
+      "msg": "[NJR][R039][Firebreak] begin local combat; members=4 shelter=(122, 0, 205) gun=(110, 0, 157)"
+    },
+    {
+      "tick": 62939,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 63659,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 64379,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 65369,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 66089,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 66539,
+      "msg": "[NJR][R026][STALL] phase=1 captive=(117, 0, 152) available=4 route=True expanded=279 barrier=(117, 0, 161) breacher=Молап decision=breach=Стена из стали owner=Молап; operators=0 screen=2 suppress=0 (developer actions: NJR - ТЕСТЫ | ДИАГНОСТИКА / 29)"
+    },
+    {
+      "tick": 66809,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 67799,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 68519,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 69239,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 70229,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 70949,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 71669,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 72659,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 73379,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 74099,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 75089,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 75809,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 76529,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 77519,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 78239,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 78959,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 79949,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 80669,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 81389,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 82379,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 83099,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 83819,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 84809,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 85529,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 86249,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 87239,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 87959,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 88679,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 89669,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 90389,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (118, 0, 161)"
+    },
+    {
+      "tick": 91109,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (117, 0, 161)"
+    },
+    {
+      "tick": 92099,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (121, 0, 163)"
+    },
+    {
+      "tick": 92819,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    },
+    {
+      "tick": 93539,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (123, 0, 163)"
+    },
+    {
+      "tick": 94529,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (126, 0, 163)"
+    },
+    {
+      "tick": 95249,
+      "msg": "[NJR][R077][BreachSlot] no executable strike position; replan Стена из стали at (122, 0, 163)"
+    }
+  ],
+  "initial": {
+    "id": 44548026,
+    "Decision": "no valid route: R028 route search pending; saved frontier; demolition forbidden",
+    "ObservedPhase": 1,
+    "LastPlanTick": 50789,
+    "LastProgressTick": 50789,
+    "NextReplanTick": 50879,
+    "Replans": 0,
+    "LastObstacleHP": 0,
+    "LastThreatHP": 0,
+    "target": 19434,
+    "breacher": -1,
+    "barrier": null,
+    "threat": null,
+    "engineer": -1,
+    "work": null,
+    "PodWorkStageS41": -1,
+    "withdrawal": null,
+    "orders": [
+      {
+        "pawn": 54232,
+        "role": "Advance",
+        "objective": null,
+        "cell": [
+          115,
+          108
+        ],
+        "tick": 50789
+      },
+      {
+        "pawn": 54163,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          116,
+          6
+        ],
+        "tick": 50789
+      },
+      {
+        "pawn": 54307,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          114,
+          6
+        ],
+        "tick": 50789
+      },
+      {
+        "pawn": 54365,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          115,
+          7
+        ],
+        "tick": 50789
+      },
+      {
+        "pawn": 54217,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          115,
+          5
+        ],
+        "tick": 50789
+      }
+    ]
+  },
+  "final": {
+    "id": 44548026,
+    "Decision": "breach=Стена из стали owner=Молап; operators=0 screen=2 suppress=0",
+    "ObservedPhase": 1,
+    "LastPlanTick": 95249,
+    "LastProgressTick": 94619,
+    "NextReplanTick": 0,
+    "Replans": 0,
+    "LastObstacleHP": 300,
+    "LastThreatHP": 0,
+    "target": 19434,
+    "breacher": -1,
+    "barrier": null,
+    "threat": null,
+    "engineer": -1,
+    "work": null,
+    "PodWorkStageS41": -1,
+    "withdrawal": null,
+    "orders": [
+      {
+        "pawn": 54232,
+        "role": "Screen",
+        "objective": null,
+        "cell": [
+          122,
+          166
+        ],
+        "tick": 94619
+      },
+      {
+        "pawn": 54163,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          132,
+          201
+        ],
+        "tick": 62309
+      },
+      {
+        "pawn": 54365,
+        "role": "Screen",
+        "objective": null,
+        "cell": [
+          123,
+          166
+        ],
+        "tick": 94619
+      },
+      {
+        "pawn": 54217,
+        "role": "Hold",
+        "objective": null,
+        "cell": [
+          94,
+          142
+        ],
+        "tick": 62309
+      }
+    ]
+  },
+  "party": {
+    "faction": "Совет Пагла",
+    "Role": 1,
+    "Points": 1205.138,
+    "Drop": false,
+    "Siege": false,
+    "Breach": true,
+    "Attempted": true,
+    "Succeeded": true,
+    "Members": 5,
+    "SupplyBudget": 144.6166,
+    "SupplySpent": 140.95,
+    "PodCostR060": 0,
+    "LoadoutBudgetS42": 720.5217,
+    "LoadoutSpentS42": 567.2842,
+    "ProfileBudgetR070": 260.8369,
+    "ProfileSpentR070": 231,
+    "AnimalBudgetS42": 0,
+    "AnimalSpentS42": 0
+  }
+}

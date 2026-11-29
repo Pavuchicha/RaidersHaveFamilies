@@ -292,13 +292,13 @@ namespace RaidersHaveFamilies
         // Read the real shield state; merely wearing a reset/depleted belt is
         // not permission to lead a charge. Unknown mod components remain on
         // ordinary combat policy. Never write shield energy or CE state.
-        private static bool ActiveShieldR076(Pawn p)
+        internal static bool ActiveShieldR076(Pawn p)
         {
             if(!NJRGroundKitR073.WearingShield(p) || p.apparel==null)return false;
             foreach(Apparel a in p.apparel.WornApparel)
                 foreach(ThingComp comp in a.AllComps)
                 {
-                    if(comp?.GetType().Name!="CompShield")continue;
+                    if(comp==null || !NJRGroundKitR073.ShieldCompR080(comp.GetType()))continue;
                     try
                     {
                         object state=AccessTools.Property(comp.GetType(),"ShieldState")?.GetValue(comp);
@@ -628,7 +628,9 @@ namespace RaidersHaveFamilies
             IntVec3 slot=order.Cell;
             if(slot.IsValid && slot!=p.Position && p.CanReach(slot,PathEndMode.OnCell,Danger.Deadly))
                 return JobFor(JobDefOf.Goto,slot,600);
-            return JobFor(JobDefOf.Wait_Combat,p.Position,60);
+            Job local=NJRCombatContactS44.Respond(p,op,e.Gun.Position,false,26);
+            if(local!=null)return local;
+            return JobFor(JobDefOf.Wait_Combat,p.Position,30);
         }
     }
 

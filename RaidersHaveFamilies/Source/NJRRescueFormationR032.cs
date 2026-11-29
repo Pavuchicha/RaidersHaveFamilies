@@ -111,7 +111,7 @@ namespace RaidersHaveFamilies
             return best;
         }
 
-        private static bool GroundLegR077(Pawn pawn,Map map,IntVec3 destination,bool risk)
+        internal static bool GroundLegR077(Pawn pawn,Map map,IntVec3 destination,bool risk)
         {
             if(!Enum.TryParse<TraverseMode>("ByPawn",out TraverseMode mode))return false;
             try
@@ -120,13 +120,15 @@ namespace RaidersHaveFamilies
                     TraverseParms.For(pawn,Danger.Deadly,mode),null,PathEndMode.OnCell))
                 {
                     if(path==null || !path.Found)return false;
-                    var raw=path.GetType().GetProperty("NodesReversed",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic)?.GetValue(path) as System.Collections.IEnumerable;
+                    var flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+                    var raw=(path.GetType().GetProperty("NodesReversed",flags)?.GetValue(path) ??
+                        path.GetType().GetField("nodesReversed",flags)?.GetValue(path)) as System.Collections.IEnumerable;
                     if(raw==null)return false;
                     var danger=risk?null:RHFObjectiveRouteV128.AccessExposureR040(map,pawn.Position);
                     int count=0;bool foundStart=false,foundEnd=false;
                     foreach(object node in raw)
                     {
-                        if(!(node is IntVec3 c) || ++count>48 || !c.InBounds(map))return false;
+                        if(!(node is IntVec3 c) || ++count>96 || !c.InBounds(map))return false;
                         if(c==pawn.Position){foundStart=true;continue;}
                         if(c==destination)foundEnd=true;
                         // Standable is only required at the strike cell, not at

@@ -28,7 +28,20 @@ namespace RaidersHaveFamilies
                    pawn.Map!=null && pawn.GetLord()?.LordJob is RHFRescueLordJobV124 &&
                    !RHFCombatPlannerV125.IsCombatEmergencyJob(pawn) &&
                    RHFRescuePlannerS41.MissionFor(pawn.Map,pawn)!=null)
+                {
+                    RHFOperation op=RHFRescuePlannerS41.MissionFor(pawn.Map,pawn);
+                    if(op.Phase==1 && !op.TryPod && op.Squad.Contains(pawn) && op.Freed?.Contains(pawn)!=true &&
+                       !(pawn.carryTracker?.CarriedThing is Pawn) && !NJRRescueRallyR033.IsGathering(op) &&
+                       !NJRRescueFirebreakR034.Controls(op,pawn))
+                    {
+                        Job contact=NJRCombatContactS44.Respond(pawn,op,pawn.Position,false,26);
+                        if(contact!=null)return contact;
+                        // Native Wait_Combat can independently acquire an unsafe
+                        // target; retain mission-scoped fire discipline.
+                        return Task(JobDefOf.Wait,pawn.Position,30);
+                    }
                     return Task(JobDefOf.Wait,pawn.Position,30);
+                }
                 return null;
             }
             // JobDriver_Goto can finish immediately (already at target, or a
@@ -344,7 +357,9 @@ namespace RaidersHaveFamilies
                         GenSight.LineOfSight(pawn.Position,turret.Position,pawn.Map) &&
                         !RHFRescueFireDisciplineV136.UnsafeLine(op,pawn,turret);
                     if(canShoot)return Task(JobDefOf.AttackStatic,turret,180);
-                    if(NJRGroundKitR073.Dry(pawn) && pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180);
+                    if((NJRGroundKitR073.Dry(pawn) || pawn.equipment?.Primary?.def?.IsMeleeWeapon==true &&
+                       (NJRRescueFirebreakR034.ActiveShieldR076(pawn) || (pawn.Position-turret.Position).LengthHorizontalSquared<=9)) &&
+                       pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180);
                     if(op.Phase==2 && op.PodLaunchCompleted &&
                        (pawn.Position-turret.Position).LengthHorizontalSquared==1 &&
                        pawn.CanReach(turret,PathEndMode.Touch,Danger.Deadly))return Task(JobDefOf.AttackMelee,turret,180);

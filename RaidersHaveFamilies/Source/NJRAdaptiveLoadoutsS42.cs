@@ -56,13 +56,13 @@ namespace RaidersHaveFamilies
             if(obj==null)return null;
             try{return AccessTools.Field(obj.GetType(),name)?.GetValue(obj)??AccessTools.Property(obj.GetType(),name)?.GetValue(obj);}catch{return null;}
         }
-        private static bool RequiredR079(Pawn p,Apparel a)
+        internal static bool RequiredR079(Pawn p,Apparel a)
         {
             if(ReadR079(p.kindDef,"apparelRequired") is IEnumerable required)
                 foreach(object d in required)if(d==a.def)return true;
             return ReadR079(a,"QuestItem") is bool quest && quest;
         }
-        private static bool ShieldR079(Apparel a)=>a.AllComps.Any(c=>c.GetType().Name.IndexOf("Shield",StringComparison.OrdinalIgnoreCase)>=0);
+        private static bool ShieldR079(Apparel a)=>a.AllComps.Any(c=>NJRGroundKitR073.ShieldCompR080(c.GetType()) || c.GetType().Name.IndexOf("Shield",StringComparison.OrdinalIgnoreCase)>=0);
         private static float ProtectionR079(Apparel a)
         {
             try{return Math.Max(0f,a.GetStatValue(StatDefOf.ArmorRating_Sharp))+.25f*Math.Max(0f,a.GetStatValue(StatDefOf.ArmorRating_Blunt));}

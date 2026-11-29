@@ -16,6 +16,15 @@ namespace RaidersHaveFamilies
         internal static bool ActiveForRoleS41(Pawn pawn,Map map) => Active(pawn,map);
 
         private const int PlanCadence = 90;
+        private sealed class AssaultApproachR080
+        {
+            internal Map Map;
+            internal Thing Barrier;
+            internal IntVec3 Anchor;
+            internal NJRRallyFieldR037 Field;
+        }
+        private static readonly ConditionalWeakTable<RHFOperation,AssaultApproachR080> AssaultApproachesR080=
+            new ConditionalWeakTable<RHFOperation,AssaultApproachR080>();
         // Pursuit memory is map/operation-scoped, rebuilt after loading. It
         // detects PLAYER pawns genuinely moving closer to the exiting convoy;
         // a static colonist or turret does not force a permanent rearguard.
@@ -647,7 +656,7 @@ namespace RaidersHaveFamilies
             // of giving every soldier Hold for 27,000 ticks.
             // A budget-exhausted A* is an UNKNOWN, never a license to
             // generate more expensive path probes or demolish a guessed wall.
-            IntVec3 fallback=route.Valid ? IntVec3.Invalid :
+            IntVec3 fallback=route.Valid || (!op.TryPod && route.SearchPending) ? IntVec3.Invalid :
                 ChooseReachableApproach(sample,captive,map);
             // A failed A* route is not permission to pick a random wall
             // approximately toward the captive. Only the validated shared
@@ -706,7 +715,9 @@ namespace RaidersHaveFamilies
                 var eligibleBreachR074=new HashSet<Pawn>(escortedDuringAssault);
                 ExcludeFailedR074(op,obstacle,eligibleBreachR074,now);
                 Pawn preferredR068=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,eligibleBreachR074);
-                if(RHFTactical.IsBreachAxe(preferredR068) && !RHFTactical.IsBreachAxe(board.Breacher))
+                if(RHFTactical.IsBreachAxe(preferredR068) && !RHFTactical.IsBreachAxe(board.Breacher) &&
+                   (op.TryPod || (preferredR068.Position-obstacle.Position).LengthHorizontalSquared<=144 &&
+                    (board.Breacher==null || board.For(board.Breacher,false)?.Role!=(int)RHFRoleS41.Breach)))
                     board.Breacher=preferredR068;
                 if(!Active(board.Breacher,map) ||
                    eligibleBreachR074.Contains(board.Breacher) ||
@@ -772,6 +783,34 @@ namespace RaidersHaveFamilies
                     actor=RHFCombatPlannerV125.SelectBreachOperator(op,map,obstacle,excludedBreach);
                     // A ranged candidate must not terminate the search for a
                     // second equipped melee specialist farther down the roster.
+                }
+                // R080: the best nominal axe is not an executable breach. A
+                // nearby rifleman may use his native melee verbs on this SAME
+                // authorized barrier rather than wait for a distant axe.
+                if(!op.TryPod && breachSlots.Count==0)
+                {
+                    var local=new List<Pawn>();
+                    foreach(Pawn p in op.Squad)
+                        if(Active(p,map) && !escortedDuringAssault.Contains(p) &&
+                           !BreachFailedR074(op,p,obstacle,now) &&
+                           !RHFCombatPlannerV125.IsCombatEmergencyJob(p) &&
+                           !p.WorkTagIsDisabled(WorkTags.Violent) &&
+                           p.health?.capacities?.CapableOf(PawnCapacityDefOf.Manipulation)==true &&
+                           (p.Position-obstacle.Position).LengthHorizontalSquared<=144)
+                            local.Add(p);
+                    local.Sort((a,b)=>(a.Position-obstacle.Position).LengthHorizontalSquared.CompareTo(
+                        (b.Position-obstacle.Position).LengthHorizontalSquared));
+                    int probes=0;
+                    foreach(Pawn p in local)
+                    {
+                        if(++probes>4)break;
+                        IntVec3 cell=NJRRescueFormationR032.BreachSlot(p,obstacle,map,allocated,op.Squad,route.RiskFallback,IntVec3.Invalid);
+                        if(!cell.IsValid)cell=NJRRescueFormationR032.GroundBreachSlotR077(p,obstacle,map,allocated,op.Squad,route.RiskFallback,IntVec3.Invalid);
+                        if(!cell.IsValid)continue;
+                        board.Breacher=p;breachSlots.Add(p,cell);allocated.Add(cell);
+                        NJRRescueRallyR033.NoteOnce(op,"[NJR][R080][LocalBreach] actor="+p.LabelShortCap+" barrier="+obstacle.Position+" slot="+cell,obstacle.thingIDNumber^p.thingIDNumber^800031);
+                        break;
+                    }
                 }
                 // Non-breach members cannot camp on the remaining striking cells.
                 foreach(IntVec3 cell in NJRRescueFormationR032.StrikeCandidatesR077(obstacle))
@@ -875,9 +914,9 @@ namespace RaidersHaveFamilies
                 // R021: rejoin the SAME common corridor using native
                 // reachability. Never build per-pawn alternative A* corridors
                 // and NEVER authorize demolition outside the shared permit.
-                if(obstacle!=null && !firebreakBeforeBreach &&
+                if(obstacle!=null && !firebreakBeforeBreach && breachSlots.Count>0 &&
                    (soldier.Position-obstacle.Position).LengthHorizontalSquared<=144 &&
-                   screened<Math.Max(2,op.Squad.Count/4))
+                   screened<Math.Max(1,op.Squad.Count/4))
                 {
                     IntVec3 screen=ScreenCell(soldier,obstacle.Position,map,allocated);
                     if(screen.IsValid)
@@ -910,6 +949,44 @@ namespace RaidersHaveFamilies
                     {allocated.Add(fallback);board.Assign(soldier,RHFRoleS41.Advance,null,fallback,now);}
                 else board.Assign(soldier,RHFRoleS41.Hold,null,soldier.Position,now);
             }
+            // R080: a multi-source route can start near ONE forward fighter,
+            // not near the whole wing. A shared safe approach field reconnects
+            // all isolated Hold orders; no separate wall permits or global AI.
+            if(!op.TryPod && !firebreakBeforeBreach)
+            {
+                int limit=RHFObjectiveRouteV128.SafeAdvanceLimit(route);
+                IntVec3 anchor=limit>=0?route.Cells[limit]:fallback;
+                if(anchor.IsValid && anchor.InBounds(map) && anchor.Standable(map) &&
+                   !RHFObjectiveRouteV128.StagingExposedToTurret(map,anchor))
+                {
+                    var laggards=new List<Pawn>();
+                    foreach(Pawn soldier in formation)
+                    {
+                        RHFOrderS41 old=board.For(soldier,false);
+                        if(old!=null && old.Role==(int)RHFRoleS41.Hold &&
+                           (soldier.Position-anchor).LengthHorizontalSquared>36 &&
+                           !RHFCombatPlannerV125.IsCombatEmergencyJob(soldier))laggards.Add(soldier);
+                    }
+                    if(laggards.Count>0)
+                    {
+                        var state=AssaultApproachesR080.GetValue(op,_=>new AssaultApproachR080());
+                        if(state.Field==null || state.Map!=map || state.Barrier!=obstacle ||
+                           (state.Anchor-anchor).LengthHorizontalSquared>64 ||
+                           now-state.Field.Created>=1800 && !state.Field.Pending)
+                        {
+                            state.Map=map;state.Barrier=obstacle;state.Anchor=anchor;
+                            state.Field=new NJRRallyFieldR037(map,anchor,now);
+                        }
+                        state.Field.ExpandFor(laggards);
+                        foreach(Pawn soldier in laggards)
+                        {
+                            IntVec3 join=state.Field.Waypoint(soldier,allocated);
+                            if(!join.IsValid)continue;
+                            allocated.Add(join);board.Assign(soldier,RHFRoleS41.Advance,null,join,now);
+                        }
+                    }
+                }
+            }
             // JobGivers do not run while a long-lived native Attack job
             // continues. An obsolete target must therefore be interrupted
             // during the mission replan, not only on the next ThinkTree job.
@@ -921,7 +998,8 @@ namespace RaidersHaveFamilies
                 RHFOrderS41 order=board.For(soldier,false);
                 Job running=soldier.jobs.curJob;
                 if(order==null || running==null || RHFCombatPlannerV125.IsCombatEmergencyJob(soldier))continue;
-                bool move=running.def==JobDefOf.Goto || running.def==JobDefOf.Wait;
+                bool waiting=running.def==JobDefOf.Wait || running.def==JobDefOf.Wait_Combat;
+                bool move=running.def==JobDefOf.Goto || waiting;
                 if(!move)continue;
                 bool breachMove=breachSlots.ContainsKey(soldier) &&
                     soldier.Position!=order.Cell && running.targetA.Cell!=order.Cell;
@@ -931,8 +1009,9 @@ namespace RaidersHaveFamilies
                        running.targetA.Cell==pair.Value)){blocking=true;break;}
                 bool obsoleteDestination=running.def==JobDefOf.Goto &&
                     allocated.Contains(running.targetA.Cell) && running.targetA.Cell!=order.Cell;
-                if((breachMove || blocking || obsoleteDestination) && order.Cell.IsValid && order.Cell!=soldier.Position &&
-                   running.targetA.Cell!=order.Cell)
+                bool newMove=waiting && order.Cell.IsValid && order.Cell!=soldier.Position;
+                if((breachMove || blocking || obsoleteDestination || newMove) && order.Cell.IsValid && order.Cell!=soldier.Position &&
+                   (waiting || running.targetA.Cell!=order.Cell))
                     soldier.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
             }
             CancelObsoleteStructureJobs(op,map,board);

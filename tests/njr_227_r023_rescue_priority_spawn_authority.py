@@ -33,7 +33,7 @@ assert 'IsRescueStructuralBarrier(building)' in route and 'DoorBreachBaseR024+wo
 
 # Issue 3: If a real native path to the captive exists, an exhausted tactical
 # solver must not send everybody into Hold or invent a random wall.
-assert 'IntVec3 fallback=route.Valid ? IntVec3.Invalid :' in plan
+assert 'IntVec3 fallback=route.Valid || (!op.TryPod && route.SearchPending) ? IntVec3.Invalid :' in plan
 assert 'soldier.CanReach(captive,PathEndMode.Touch,Danger.Deadly)' in plan
 assert 'board.Assign(soldier,RHFRoleS41.Advance,captive,IntVec3.Invalid,now);' in plan
 assert 'if(!route.Valid)obstacle=null;' in plan

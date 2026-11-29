@@ -406,7 +406,12 @@ namespace RaidersHaveFamilies
             }
             return false;
         }
-        internal static bool WearingShield(Pawn p)=>p?.apparel?.WornApparel.Any(a=>a.def.defName=="Apparel_ShieldBelt" || a.AllComps.Any(c=>c.GetType().Name=="CompShield"))==true;
+        internal static bool ShieldCompR080(Type t)
+        {
+            for(;t!=null;t=t.BaseType)if(t.Name=="CompShield")return true;
+            return false;
+        }
+        internal static bool WearingShield(Pawn p)=>p?.apparel?.WornApparel.Any(a=>a.AllComps.Any(c=>ShieldCompR080(c.GetType())))==true;
         internal static void EnsureShieldAfterGear(Pawn p,RHFStrikeParty party)
         {
             if(p?.equipment?.Primary?.def?.IsMeleeWeapon!=true || party?.Faction==null || RHFMod.Settings?.RoleEquipment!=true)return;
@@ -415,19 +420,62 @@ namespace RaidersHaveFamilies
         private static bool Shield(Pawn p,RHFStrikeParty party)
         {
             if(p?.equipment?.Primary?.def?.IsMeleeWeapon!=true || p.apparel==null || NJRForceCompositionS42.LowTech(party.Faction))return false;
-            ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("Apparel_ShieldBelt");if(def==null)return false;
-            foreach(Apparel worn in p.apparel.WornApparel)if(worn.def==def || worn.AllComps.Any(c=>c.GetType().Name=="CompShield"))return true;
-            // Industrial factions may buy this existing manufactured item;
-            // primitives do not get it. No forced removal of incompatible armor.
-            float shieldFunds=Ground(party)?MandatoryAvailableR079(party):Available(party);
-            if(def.BaseMarketValue>shieldFunds || !NJRApparelCompatibilityS43.CanAdd(p,def))return false;
-            Apparel item=ThingMaker.MakeThing(def) as Apparel;if(item==null)return false;
-            float price=item.MarketValue;
-            if(price>shieldFunds){item.Destroy();return false;}
-            try{p.apparel.Wear(item);}
-            catch(Exception ex){Log.Warning("[NJR][R073][Shield] "+ex.Message);}
-            if(p.apparel.WornApparel.Contains(item)){Bill(party,price);Log.Message("[NJR][R073][Shield] pawn="+p.LabelShortCap+" paid="+price.ToString("F1"));return true;}
-            if(!item.Destroyed && item.ParentHolder==null)item.Destroy();return false;
+            if(WearingShield(p))return true;
+            float funds=Ground(party)?MandatoryAvailableR079(party):Available(party);
+            // Retain R073 industrial procurement policy; require a real installed shield comp.
+            var defs=DefDatabase<ThingDef>.AllDefsListForReading.Where(d=>d.apparel!=null && d.comps!=null &&
+                d.comps.Any(c=>ShieldCompR080(c.compClass)) &&
+                (d.defName=="Apparel_ShieldBelt" || d.techLevel<=party.Faction.def.techLevel))
+                .OrderBy(d=>d.BaseMarketValue).ToList();
+            foreach(ThingDef def in defs)
+            {
+                Apparel item=null;bool committed=false;
+                var removed=new List<Apparel>();
+                try
+                {
+                    var hasParts=AccessTools.Method(typeof(ApparelUtility),"HasPartsToWear",new[]{typeof(Pawn),typeof(ThingDef)});
+                    if(hasParts!=null && hasParts.Invoke(null,new object[]{p,def}) is bool has && !has)continue;
+                    var conflicts=p.apparel.WornApparel.Where(w=>!ApparelUtility.CanWearTogether(w.def,def,p.RaceProps.body)).ToList();
+                    // Only replace an optional utility belt at generation, not mandatory gear or armor.
+                    if(conflicts.Count>0 && (p.Spawned || p.IsWorldPawn() || conflicts.Any(w=>
+                        NJRAdaptiveLoadoutsS42.RequiredR079(p,w) ||
+                        (w.def.defName!="Apparel_SmokepopBelt" && w.def.defName!="Apparel_FirefoamPopperBelt"))))continue;
+                    float credit=conflicts.Sum(w=>w.MarketValue);
+                    if(def.BaseMarketValue-credit>funds)continue;
+                    ThingDef stuff=def.MadeFromStuff?GenStuff.DefaultStuffFor(def):null;
+                    if(def.MadeFromStuff && stuff==null)continue;
+                    item=ThingMaker.MakeThing(def,stuff) as Apparel;
+                    if(item==null)continue;
+                    float price=Math.Max(0f,item.MarketValue-credit);
+                    if(price>funds)continue;
+                    foreach(Apparel w in conflicts){p.apparel.Remove(w);if(!p.apparel.WornApparel.Contains(w))removed.Add(w);}
+                    if(!NJRApparelCompatibilityS43.CanAdd(p,def))continue;
+                    p.apparel.Wear(item);Refresh(p);
+                    if(!p.apparel.WornApparel.Contains(item) || !FitsR079(p))continue;
+                    Bill(party,price);committed=true;
+                    foreach(Apparel old in removed)old.Destroy();
+                    Log.Message("[NJR][R080][Shield] pawn="+p.LabelShortCap+" def="+def.defName+" paid="+price.ToString("F1")+" replaced="+removed.Count);
+                    return true;
+                }
+                catch(Exception ex){Log.Warning("[NJR][R080][Shield] "+def.defName+" "+ex.Message);}
+                finally
+                {
+                    if(!committed)
+                    {
+                        if(item!=null && !item.Destroyed)
+                        {
+                            if(p.apparel.WornApparel.Contains(item))p.apparel.Remove(item);
+                            if(item.ParentHolder==null)item.Destroy();
+                        }
+                        foreach(Apparel old in removed)if(!old.Destroyed && !p.apparel.WornApparel.Contains(old))p.apparel.Wear(old);
+                        Refresh(p);
+                    }
+                }
+            }
+            Log.Message("[NJR][R080][ShieldUnavailable] pawn="+p.LabelShortCap+" funds="+funds.ToString("F1")+
+                " candidates="+string.Join(",",defs.Select(d=>d.defName+":"+d.BaseMarketValue.ToString("F0")+
+                    (NJRApparelCompatibilityS43.CanAdd(p,d)?":compatible":":conflict"))));
+            return false;
         }
         internal static void Prepare(RHFStrikeParty party,List<Pawn> fresh)
         {
@@ -438,6 +486,10 @@ namespace RaidersHaveFamilies
                 try{PruneUnmatchedAmmoR079(p);NJRAdaptiveLoadoutsS42.PruneUtilityR079(p);}
                 catch(Exception e){Log.Warning("[NJR][R079][Prune] "+e.Message);}
             }
+            // Fund protected melee before optional heavy or armor upgrades.
+            if(ground && advanced)foreach(Pawn p in fresh)
+                if(RHFTactical.IsBreachAxe(p))
+                    try{Shield(p,party);}catch(Exception ex){Log.Warning("[NJR][R080][Shield] "+ex.Message);}
             if(ground && advanced)
             {
                 int existing=fresh.FindAll(p=>Heavy(p.equipment?.Primary?.def)).Count;

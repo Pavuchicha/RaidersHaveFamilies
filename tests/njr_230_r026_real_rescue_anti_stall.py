@@ -16,11 +16,11 @@ role=source('RHFRescueRoleJobGiverS41.cs')
 assert '[NJR][R028] Resumable reverse route' in route
 assert 'internal static void RejectUnworkableBarrier(' in route
 assert 'rejectedBarriers.Contains(obstacle)' in route
-assert 'holder.UnworkableBarriers[barrier]=now+1800;' in route
+assert 'holder.UnworkableBarriers[barrier]=now+(op.TryPod?1800:7200);' in route
 assert 'holder.Plan=null;' in route
 assert 'PlanBounded(map,origins,captive,fresh,' in route
 assert 'new HashSet<Thing>(holder.UnworkableBarriers.Keys)' in route
-assert 'holder.UnworkableBarriers.Count>=8' in route
+assert 'holder.UnworkableBarriers.Count>=(op.TryPod?8:32)' in route
 assert 'if(nativeAccess>0)' in planner
 assert 'fighter.CanReach(captive,PathEndMode.Touch,Danger.Deadly)' in planner
 assert 'board.Barrier=null;board.Breacher=null;board.Threat=null;' in planner

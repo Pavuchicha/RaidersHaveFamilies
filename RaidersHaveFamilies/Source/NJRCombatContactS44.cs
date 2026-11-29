@@ -129,7 +129,7 @@ namespace RaidersHaveFamilies
                 return Order(JobDefOf.AttackStatic,enemy,150);
             if(weaponRange<=0f)
             {
-                if((mayManeuver || distance<=9) &&
+                if((distance<=9 || mayManeuver && (op.Type!=(int)RHFOperationType.Rescue || op.TryPod || op.Phase!=1 || !(enemy is Building) || NJRRescueFirebreakR034.ActiveShieldR076(soldier))) &&
                    soldier.CanReach(enemy,PathEndMode.Touch,Danger.Deadly))
                     return Order(JobDefOf.AttackMelee,enemy,180);
                 return null;

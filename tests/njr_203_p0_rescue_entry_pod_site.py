@@ -35,7 +35,7 @@ assert 'if(sample==null)sample=member;' in plan
 assert 'ChooseReachableApproach(sample,captive,map)' in plan
 # An exhausted strategic search is unknown, NOT proof that a valid
 # vanilla walkable approach is forbidden. Never turn it into a wall permit.
-assert 'IntVec3 fallback=route.Valid ? IntVec3.Invalid :' in plan
+assert 'IntVec3 fallback=route.Valid || (!op.TryPod && route.SearchPending) ? IntVec3.Invalid :' in plan
 assert 'ChooseReachableApproach(sample,captive,map)' in plan
 assert 'if(!route.Valid)obstacle=null;' in plan
 assert 'if(!route.Valid)obstacle=null;' in plan
