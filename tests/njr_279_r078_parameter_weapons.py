@@ -35,8 +35,8 @@ for old in ('string[] Close','string[] Medium','string[] Marksman','string[] Hea
 assert 'desiredSupport=party.Drop?0:' in force
 body=fire.split('internal static bool DirectGun',1)[1].split('private static bool Mobile',1)[0]
 assert 'WeaponRange(p)>3f' in body and 'Grenade' not in body
-assert 'bool canMove=localReady>=1' in fire and 'now-e.LastGroupMove>=180' in fire
-assert 'proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=180)' in fire
+assert 'bool canMove=localReady>=1' in fire and 'now-e.LastGroupMove>=90' in fire
+assert 'proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=120)' in fire
 assert 'NativeCanFire(p,gun)' in fire and 'UnsafeLineFrom(op,p,gun,c)' in fire and 'Ready(p,e)' in fire
 assert 'NJRGroundKitR073.BlastRadius(shooter)' in discipline and 'CurAmmoProjectile' in kit and 'SelectedAmmoProjectile' in kit
 assert 'MemberNearImpact(op.Targets' in discipline and 'MemberNearImpact(op.Freed' in discipline

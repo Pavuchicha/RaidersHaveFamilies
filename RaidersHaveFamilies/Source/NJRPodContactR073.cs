@@ -18,6 +18,7 @@ namespace RaidersHaveFamilies
             internal bool Fighting;
             internal int LastScan=-100;
             internal int LastPlan=-100;
+            internal int LastCombatWake=-100;
         }
         private static readonly ConditionalWeakTable<RHFOperation,State> States=new ConditionalWeakTable<RHFOperation,State>();
         internal static bool Eligible(RHFOperation op)=>op!=null && op.Deployed && !op.Finished && op.TryPod && op.FortifyPrison && !op.PodLaunchCompleted && (op.Phase==0 || op.Phase==1 || op.Phase==3);
@@ -82,6 +83,21 @@ namespace RaidersHaveFamilies
             }
             if(fighting)
             {
+                // Native checkOverrideOnExpire can retain the same idle job
+                // indefinitely; explicitly wake stationary combatants on a
+                // bounded pulse, including late arrivals. Keep real attacks.
+                if(now-state.LastCombatWake>=60)
+                {
+                    state.LastCombatWake=now;
+                    foreach(Pawn p in op.Squad)
+                    {
+                        if(!Active(p,map) || op.Freed?.Contains(p)==true || p.carryTracker?.CarriedThing is Pawn ||
+                           RHFCombatPlannerV125.IsCombatEmergencyJob(p) || NJRRescueFirebreakR034.NativeSuppression(p)==true)continue;
+                        Job j=p.jobs?.curJob;
+                        if(j!=null && (j.def==JobDefOf.Wait || j.def==JobDefOf.Wait_Combat))
+                            p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+                    }
+                }
                 // Late pods and new construction jobs may appear after the first
                 // transition. Do not allow any such role to keep working in contact.
                 foreach(Pawn p in op.Squad)

@@ -38,7 +38,7 @@ f=(S/'NJRRescueFirebreakR034.cs').read_text();g=(S/'NJRRescueFormationR032.cs').
 assert 'fighters.Contains(previous) && VanguardContinueR077(previous,e)' in f
 assert 'ActiveShieldR076(p) || (p==e.VanguardR076' in f and 'LengthHorizontalSquared<=64' in f
 assert 'VanguardEligibleR076(p,e) || VanguardContinueR077(p,e)' in f
-assert 'now-e.LastGroupMove>=180' in f and 'VanguardRelease' in f
+assert 'now-e.LastGroupMove>=90' in f and 'VanguardRelease' in f
 assert '(p.Position-e.Gun.Position).LengthHorizontalSquared<=(e.Shelter-e.Gun.Position).LengthHorizontalSquared' in f
 assert 'FindPathNow(pawn.Position,destination' in g and 'obstruction!=null' in g and 'foundStart && foundEnd' in g
 assert 'StrikeCandidatesR077' in g and 'GenAdj.OccupiedRect' in g

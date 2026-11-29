@@ -120,7 +120,11 @@ namespace RaidersHaveFamilies
                 // Check short continuation beyond the target as well as the incoming lane.
                 if(dot>=len && (dot-len)*(dot-len)>4L*len)continue;
                 long cross=px*dz-pz*dx;
-                if(hostage ? cross*cross>4L*len : cross*cross>len)continue;
+                // A stationary ally standing on the neighbouring lateral
+                // cell is not on the centerline. Moving allies need more margin.
+                // VIP corridor remains unchanged. No relaxation for explosions.
+                bool moving=pawn.pather?.Moving==true;
+                if(hostage ? cross*cross>4L*len : moving ? cross*cross*4L>9L*len : KnownBlastRadius(shooter)>0f ? cross*cross>len : cross*cross*16L>9L*len)continue;
                 if(!hostage && dot<len && KnownBlastRadius(shooter)<=0f &&
                    NJRRangedContactR081.Shoulder(shooter,pawn,from,target))continue;
                 return true;
@@ -183,6 +187,7 @@ namespace RaidersHaveFamilies
             }
             // Turrets are lethal defensive combatants, not ordinary structures.
             // Do not turn this into a generic attack on colony buildings.
+            if(!NJRRescueRallyR033.HoldTurretFireR082(op,pawn))
             foreach(Building turret in candidates.Turrets)
             {
                 if(!RHFCombatPlannerV125.IsTurret(turret) || turret.Map!=map)continue;

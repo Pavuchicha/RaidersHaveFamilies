@@ -40,5 +40,5 @@ assert 'state.Field.ExpandFor(laggards)' in p and 'state.Field.Waypoint(soldier,
 assert 'screened<Math.Max(1,op.Squad.Count/4)' in p and 'breachSlots.Count>0' in p
 assert 'newMove=waiting' in p and 'ActiveShieldR076(pawn)' in role
 assert 'holder.UnworkableBarriers[barrier]=now+(op.TryPod?1800:7200);' in route
-assert 'baseRevision="R081"' in (s/'Diagnostics/NJRTestRecorderR030.cs').read_text()
+assert 'baseRevision="R082"' in (s/'Diagnostics/NJRTestRecorderR030.cs').read_text()
 print('PASS R080: actual R079 evidence, budget and local operator models, source guard contracts; no engine execution')

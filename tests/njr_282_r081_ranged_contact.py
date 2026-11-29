@@ -31,7 +31,7 @@ assert 'NJRRangedContactR081.Shooter(soldier) && enemy is Pawn' in contact
 assert 'JobGiver_ReactToCloseMeleeThreat' in r and 'h.Patch(m,postfix:' in r and 'RescueFor(p)??RHFOffenseDirectorS41.MissionFor(p)' in r
 assert 'GetMinCollisionDistance' in r and 'alwaysFreeIntercept' in r and 'isInstant' in r and 'ally.pather?.Moving' in r
 assert 'CanFireFrom(p,cell,target) && p.CanReach' in r and 'CanHitTargetFrom' in r
-assert 'Cover(p.Map,target.Position,cell)' in r and 'score<baseline+18f' in r and 'now-state.Last<45' in r
+assert 'Cover(p.Map,target.Position,cell)' in r and 'score<baseline+18f' in r and 'now-state.Last<30' in r
 assert 'if(i>=12)continue' in r and 'if(job?.def==JobDefOf.Goto && job.targetA.Cell==cell)return false' in r
 assert 'NJRPodContactR073.Fighting(op)' in fire and 'UnsafeLine(op,pawn,target)' in cast
 assert 'if(!hostage && dot<len && KnownBlastRadius(shooter)<=0f' in fire and 'MemberNearImpact(op.Targets' in fire

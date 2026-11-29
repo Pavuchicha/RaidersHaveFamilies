@@ -68,6 +68,7 @@ namespace RaidersHaveFamilies
                 if(preferActionable && CanFireNow(soldier,op,enemy,range,distance))score-=maxSq+1000;
                 if(score<bestScore){best=enemy;bestScore=score;}
             }
+            if(NJRRescueRallyR033.HoldTurretFireR082(op,soldier))return best;
             foreach(Building gun in candidates.Turrets)
             {
                 if(!RHFCombatPlannerV125.IsTurret(gun) || gun.Map!=map)continue;

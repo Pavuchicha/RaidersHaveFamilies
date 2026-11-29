@@ -33,8 +33,8 @@ assert armor(.1,1,25,75,False,False,True,50)==(1,50)
 for args in [(True,False,True,50),(False,True,True,50),(False,False,False,50),(False,False,True,49)]:
     assert armor(.1,1,25,75,*args)==(.1,0)
 s=Path('RaidersHaveFamilies/Source');kit=(s/'NJRGroundKitR073.cs').read_text();armor=(s/'NJRAdaptiveLoadoutsS42.cs').read_text();gen=(s/'NJRCombatGenerationR070.cs').read_text();tactical=(s/'RHFTactical.cs').read_text();force=(s/'NJRForceStrengthR017.cs').read_text()
-assert 'w.Valid && !w.Thrown && w.Range>=18f && w.Blast>=1f && w.Damage>0f' in kit
-assert 'heavy && Number(Read(projectile.projectile,"explosionRadius"))<1f' in kit
+assert 'w.Valid && !w.Thrown && w.Range>=24f && w.StructureImpact>0f' in kit
+assert 'heavy && StructureImpactR082(projectile)<=0f' in kit
 assert 'FactionWeaponsR079' in kit and 'option.kind.weaponTags' in kit and 'DefDatabase<ThingDef>.AllDefsListForReading' in kit
 assert 'if(!CombatPrimaryR079(primary,ground)' in kit and 'no affordable faction firearm' in kit
 assert 'MandatoryAvailableR079(party):Available(party)' in kit and 'Available(RHFStrikeParty party)=>NJRCombatGenerationR070.GearRemaining(party)' in kit

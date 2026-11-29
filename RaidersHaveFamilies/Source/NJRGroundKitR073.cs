@@ -74,7 +74,7 @@ namespace RaidersHaveFamilies
             foreach(Thing item in pawn.inventory.innerContainer)
             {
                 if(!(item is ThingWithComps weapon) || weapon==pawn.equipment.Primary || NJRAdaptiveLoadoutsS42.UtilityWeaponR066(weapon.def) || (!weapon.def.IsRangedWeapon && !weapon.def.IsMeleeWeapon))continue;
-                if(!EquipmentUtility.CanEquip(weapon,pawn))continue;
+                if(!EquipmentUtility.CanEquip(weapon,pawn) || weapon.def.IsRangedWeapon && !HasDamagingProfile(weapon.def))continue;
                 int rank=0;
                 if(weapon.def.IsMeleeWeapon)rank=1;
                 else
@@ -106,6 +106,21 @@ namespace RaidersHaveFamilies
             string damage=projectile?.projectile?.damageDef?.defName??"";
             return !(Read(projectile?.projectile?.damageDef,"harmsHealth") is bool harms && !harms) && damage.Length>0 && damage!="Smoke" && damage!="Flare" && damage!="Extinguish" && damage!="Foam" && damage!="Firefoam" && damage!="EMP";
         }
+        // Read real damage definition and projectile together, never combine the
+        // strongest shell's penetration with another shell's blast/damage.
+        private static float StructureImpactR082(ThingDef projectile)
+        {
+            if(!Damaging(projectile))return 0f;
+            var prop=projectile.projectile;
+            float damage=Number(Read(prop,"damageAmountBase"));
+            if(damage<=0f)damage=Number(Read(prop.damageDef,"defaultDamage"));
+            float factor=Number(Read(prop.damageDef,"buildingDamageFactor"),1f);
+            if(factor<=0f || damage<=0f)return 0f;
+            float pen=Math.Max(Number(Read(prop,"armorPenetrationSharp")),Number(Read(prop,"armorPenetrationBase")));
+            float blast=Number(Read(prop,"explosionRadius"));
+            return damage*factor*(1f+Math.Min(3f,blast)*.20f)*(1f+Math.Min(20f,pen)*.025f);
+        }
+        private static float Number(object o,float fallback){return o==null?fallback:Number(o);}
         private static ThingDef SelectAmmo(object comp,bool heavy)
         {
             ThingDef current=Read(comp,"CurrentAmmo") as ThingDef??Read(comp,"SelectedAmmo") as ThingDef;
@@ -115,8 +130,8 @@ namespace RaidersHaveFamilies
                 {
                     ThingDef ammo=Read(link,"ammo") as ThingDef,projectile=Read(link,"projectile") as ThingDef;
                     if(ammo==null || ammo.BaseMarketValue<=0f || ammo.stackLimit<=0 || !Damaging(projectile))continue;
-                    if(heavy && Number(Read(projectile.projectile,"explosionRadius"))<1f)continue;
-                    float score=heavy?Number(Read(projectile.projectile,"armorPenetrationSharp"))*2f+Number(Read(projectile.projectile,"armorPenetrationBlunt"))*.1f+Number(Read(projectile.projectile,"explosionRadius"))*10f:0f;
+                    if(heavy && StructureImpactR082(projectile)<=0f)continue;
+                    float score=heavy?StructureImpactR082(projectile):0f;
                     if(!heavy && ammo==current)score+=1000f;
                     if(score>bestScore){best=ammo;bestScore=score;}
                 }
@@ -140,7 +155,7 @@ namespace RaidersHaveFamilies
             if(Ground(party) && !CombatPrimaryR079(pawn.equipment?.Primary?.def,true))return 0;
             object comp=Ammo(pawn.equipment?.Primary);
             if(!(Read(comp,"UseAmmo") is bool use) || !use || pawn.inventory?.innerContainer==null)return 0;
-            ThingDef ammo=SelectAmmo(comp,Heavy(pawn.equipment?.Primary?.def));if(ammo==null)return 0;
+            ThingDef ammo=SelectAmmo(comp,Ground(party) && Heavy(pawn.equipment?.Primary?.def));if(ammo==null)return 0;
             var compatible=AmmoDefs(comp);int held=0;
             foreach(Thing stack in pawn.inventory.innerContainer)if(compatible.Contains(stack.def))held+=stack.stackCount;
             int mag=Math.Max(1,Integer(Read(comp,"MagSize"),1));
@@ -173,14 +188,14 @@ namespace RaidersHaveFamilies
         // Discover weapons from loaded definitions, including CE ammo links.
         // No weapon-name catalogue; cache immutable properties, never pawn state.
         private sealed class WeaponProfile
-        {internal float Range, Burst, Warmup, Cooldown, Blast, Pen, Damage, Accuracy, MediumAccuracy; internal bool Valid,Thrown;}
+        {internal float Range, Burst, Warmup, Cooldown, Blast, Pen, Damage, Accuracy, MediumAccuracy, StructureImpact; internal bool Valid,Thrown;}
         private static readonly Dictionary<ThingDef,WeaponProfile> WeaponProfilesR078=new Dictionary<ThingDef,WeaponProfile>();
         private static WeaponProfile Profile(ThingDef def)
         {
             if(def==null)return new WeaponProfile();
             if(WeaponProfilesR078.TryGetValue(def,out var cached))return cached;
             var result=new WeaponProfile();WeaponProfilesR078[def]=result;
-            if(!def.IsRangedWeapon || def.Verbs==null)return result;
+            if(!def.IsRangedWeapon || def.Verbs==null || def.defName=="CE_FlareGun" || def.defName=="Gun_SmokeLauncher")return result;
             var projectiles=new List<ThingDef>();
             foreach(VerbProperties verb in def.Verbs)
             {
@@ -204,6 +219,7 @@ namespace RaidersHaveFamilies
                 float damage=Number(Read(prop,"damageAmountBase"));
                 if(damage<=0f)damage=Number(Read(prop.damageDef,"defaultDamage"));
                 result.Damage=Math.Max(result.Damage,damage);
+                result.StructureImpact=Math.Max(result.StructureImpact,StructureImpactR082(projectile));
             }
             try
             {
@@ -221,7 +237,8 @@ namespace RaidersHaveFamilies
         internal static bool HasDamagingProfile(ThingDef def)=>Profile(def).Valid;
         internal static bool Heavy(ThingDef def)
         {
-            var w=Profile(def);return w.Valid && !w.Thrown && w.Range>=18f && w.Blast>=1f && w.Damage>0f;
+            var w=Profile(def);return w.Valid && !w.Thrown && w.Range>=24f && w.StructureImpact>0f &&
+                (w.Blast>=1f || w.StructureImpact>=38f || (w.Range>=34f && StructureThroughputR082(w)>=25f));
         }
         internal static float BlastRadius(Pawn p)
         {
@@ -234,14 +251,15 @@ namespace RaidersHaveFamilies
             }
             return Profile(p?.equipment?.Primary?.def).Blast;
         }
+        private static float StructureThroughputR082(WeaponProfile w)=>w.StructureImpact*Math.Min(8f,Math.Max(1f,w.Burst))/(1f+w.Warmup+w.Cooldown);
         private static float WeaponScore(ThingDef def,bool ground,bool heavy)
         {
             var w=Profile(def);
             if(!w.Valid || w.Thrown || w.Range<12f)return -1f;
-            if(heavy)return Heavy(def)?w.Blast*18f+w.Pen*.35f+w.Range*.5f+w.Damage*.12f:-1f;
-            if(Heavy(def) || w.Blast>=1f)return -1f;
+            if(heavy)return Heavy(def)?w.StructureImpact*.65f+StructureThroughputR082(w)*.75f+w.Range*.9f+w.MediumAccuracy*8f:-1f;
+            if(w.Blast>=1f)return -1f;
             float cadence=Math.Min(8f,w.Burst)/(1f+w.Warmup+w.Cooldown);
-            return ground?w.Range*2f+cadence*2f+w.MediumAccuracy*8f+Math.Min(w.Damage,50f)*.10f:
+            return ground?w.Range*2.5f+cadence*2f+w.MediumAccuracy*8f+Math.Min(70f,StructureThroughputR082(w))*.35f:
                 40f-Math.Abs(w.Range-17f)*1.2f+cadence*4f+w.Accuracy*8f+Math.Min(w.Damage,50f)*.10f;
         }
         private static readonly Dictionary<PawnKindDef,List<ThingDef>> WeaponCandidatesR078=new Dictionary<PawnKindDef,List<ThingDef>>();
@@ -249,7 +267,7 @@ namespace RaidersHaveFamilies
         private static List<ThingDef> HeavyDefsR078()
         {
             if(heavyDefsR078==null)heavyDefsR078=DefDatabase<ThingDef>.AllDefsListForReading.FindAll(d=>
-                d.IsRangedWeapon && !d.MadeFromStuff && d.BaseMarketValue>0f && d.weaponTags?.Count>0 && Heavy(d));
+                d.IsRangedWeapon && !d.MadeFromStuff && d.BaseMarketValue>0f && Heavy(d));
             return heavyDefsR078;
         }
         private static List<ThingDef> WeaponDefs(Pawn p)
@@ -382,7 +400,7 @@ namespace RaidersHaveFamilies
                         added=p.inventory.innerContainer.TryAdd(stack,false);
                         if(!added){installed=false;continue;}
                     }
-                    Bill(party,bill);committed=true;if(heavy)party.HeavyGroundIssuedR073++;
+                    Bill(party,bill);committed=true;if(heavy && !Heavy(old?.def))party.HeavyGroundIssuedR073++;
                     foreach(Thing obsolete in removedAmmo)if(!obsolete.Destroyed)obsolete.Destroy();
                     try{if(old!=null)old.Destroy();}catch(Exception cleanup){Log.Warning("[NJR][R073][Heavy] old weapon cleanup: "+cleanup.Message);}
                     Refresh(p);
@@ -425,7 +443,7 @@ namespace RaidersHaveFamilies
             float funds=Ground(party)?MandatoryAvailableR079(party):Available(party);
             // Retain R073 industrial procurement policy; require a real installed shield comp.
             var defs=DefDatabase<ThingDef>.AllDefsListForReading.Where(d=>d.apparel!=null && d.comps!=null &&
-                d.comps.Any(c=>ShieldCompR080(c.compClass)) &&
+                d.comps.Any(c=>ShieldCompR080(c.compClass)) && (d.MadeFromStuff || d.BaseMarketValue>0f) &&
                 (d.defName=="Apparel_ShieldBelt" || d.techLevel<=party.Faction.def.techLevel))
                 .OrderBy(d=>d.BaseMarketValue).ToList();
             foreach(ThingDef def in defs)
@@ -452,7 +470,8 @@ namespace RaidersHaveFamilies
                     foreach(Apparel w in conflicts){p.apparel.Remove(w);if(!p.apparel.WornApparel.Contains(w))removed.Add(w);}
                     if(!NJRApparelCompatibilityS43.CanAdd(p,def))continue;
                     p.apparel.Wear(item);Refresh(p);
-                    if(!p.apparel.WornApparel.Contains(item) || !FitsR079(p))continue;
+                    if(!p.apparel.WornApparel.Contains(item) || !FitsR079(p))
+                    {Log.Message("[NJR][R082][ShieldFit] pawn="+p.LabelShortCap+" def="+def.defName+" worn="+p.apparel.WornApparel.Contains(item)+" bulk="+Read(Comp(p,InventoryType),"currentBulk"));continue;}
                     Bill(party,price);committed=true;
                     foreach(Apparel old in removed)old.Destroy();
                     Log.Message("[NJR][R080][Shield] pawn="+p.LabelShortCap+" def="+def.defName+" paid="+price.ToString("F1")+" replaced="+removed.Count);
@@ -484,7 +503,19 @@ namespace RaidersHaveFamilies
             bool ground=Ground(party);bool advanced=!NJRForceCompositionS42.LowTech(party.Faction);
             foreach(Pawn p in fresh)
             {
-                try{PruneUnmatchedAmmoR079(p);NJRAdaptiveLoadoutsS42.PruneUtilityR079(p);}
+                try
+                {
+                    if(!p.Spawned && !p.IsWorldPawn() && p.inventory?.innerContainer!=null)
+                        foreach(Thing held in p.inventory.innerContainer.ToList())
+                            if(held.def.IsRangedWeapon && NJRAdaptiveLoadoutsS42.UtilityWeaponR066(held.def) ||
+                               RHFTactical.IsBreachAxe(p) && (held.def.IsMeleeWeapon || held.def.IsRangedWeapon &&
+                                   (Profile(held.def).Thrown || Profile(held.def).Range<12f && Profile(held.def).Blast>0f)))
+                            {
+                                Log.Message("[NJR][R082][PruneRoleCargo] pawn="+p.LabelShortCap+" item="+held.def.defName+" count="+held.stackCount);
+                                p.inventory.innerContainer.Remove(held);held.Destroy();
+                            }
+                    PruneUnmatchedAmmoR079(p);NJRAdaptiveLoadoutsS42.PruneUtilityR079(p);Refresh(p);
+                }
                 catch(Exception e){Log.Warning("[NJR][R079][Prune] "+e.Message);}
             }
             // Fund protected melee before optional heavy or armor upgrades.
@@ -494,10 +525,13 @@ namespace RaidersHaveFamilies
             if(ground && advanced)
             {
                 int existing=fresh.FindAll(p=>Heavy(p.equipment?.Primary?.def)).Count;
-                int target=Math.Max(1,(int)(party.Points/4000f));
+                // At least two of four shooters in a five-pawn ground squad where affordable.
+                int combatants=Math.Max(fresh.Count,party.Members);
+                int target=Math.Max(1,(int)Math.Ceiling(Math.Max(1,combatants-1)*.50f));
                 int count=Math.Max(existing,party.HeavyGroundIssuedR073);
                 foreach(Pawn p in fresh.OrderBy(p=>WeaponScore(p.equipment?.Primary?.def,true,false)))
                     if(count<target && !Heavy(p.equipment?.Primary?.def) && IssueWeapon(p,party,true,MandatoryAvailableR079(party),repair:true))count++;
+                // Record actual coverage; never create extra points to meet quota.
                 party.HeavyGroundIssuedR073=Math.Max(party.HeavyGroundIssuedR073,count);
                 Log.Message("[NJR][R073][Heavy] actual="+count+" requested="+target+" remaining="+MandatoryAvailableR079(party).ToString("F1"));
             }
@@ -517,8 +551,20 @@ namespace RaidersHaveFamilies
             if(advanced)foreach(Pawn p in fresh)
                 if(p.equipment?.Primary?.def?.IsMeleeWeapon==true && (ground || p.thingIDNumber%4!=0))
                     try{if(!Shield(p,party))Log.Message("[NJR][R073][Shield] unavailable for "+p.LabelShortCap);}catch(Exception ex){Log.Warning("[NJR][R073][Shield] "+ex.Message);}
-            if(ground && AmmoType!=null)foreach(Pawn p in fresh)
-                TryReserveAmmo(p,party,Math.Max(12,Magazine(p)*3),Math.Max(12,Magazine(p)*2),minimum:true);
+            if(AmmoType!=null)foreach(Pawn p in fresh)
+                if(p.equipment?.Primary?.def?.IsRangedWeapon==true && HasDamagingProfile(p.equipment.Primary.def))
+                    TryReserveAmmo(p,party,Math.Max(12,Magazine(p)*3),Math.Max(12,Magazine(p)*2),minimum:true);
+            if(ground && advanced)
+            {
+                float supportPool=Available(party)*.25f;
+                foreach(Pawn p in fresh.Where(p=>Heavy(p.equipment?.Primary?.def)).OrderBy(p=>WeaponScore(p.equipment.Primary.def,true,true)))
+                {
+                    if(supportPool<=0f)break;
+                    float before=party.LoadoutSpentS42;
+                    IssueWeapon(p,party,true,supportPool);
+                    supportPool=Math.Max(0f,supportPool-(party.LoadoutSpentS42-before));
+                }
+            }
             if(advanced)
             {
                 float armorPool=Available(party)*0.65f;
@@ -560,7 +606,7 @@ namespace RaidersHaveFamilies
                     foreach(Pawn p in fresh)
                     {
                         if(party.LoadoutSpentS42>=ammoStop)break;
-                        int mag=Magazine(p);int goal=Heavy(p.equipment?.Primary?.def)?Math.Max(6,mag*6):Math.Max(120,mag*8);
+                        int mag=Magazine(p);int goal=Heavy(p.equipment?.Primary?.def)?Math.Max(12,mag*8):Math.Max(120,mag*8);
                         TryReserveAmmo(p,party,goal,Math.Max(8,mag));
                     }
             }

@@ -35,10 +35,11 @@ namespace RaidersHaveFamilies
         }
         private static bool ClassifyUtilityR066(ThingDef def)
         {
-            if(NJRGroundKitR073.HasDamagingProfile(def))return false;
             string name=def.defName??"";
-            // Explicit known utility defs, not every gun containing "flare".
+            // Explicit utility exceptions; a damage-bearing incendiary flare
+            // does not turn a signal pistol into a service firearm.
             if(name=="CE_FlareGun" || name=="Gun_SmokeLauncher")return true;
+            if(NJRGroundKitR073.HasDamagingProfile(def))return false;
             bool known=false, damaging=false;
             if(def.Verbs!=null)foreach(VerbProperties verb in def.Verbs)
             {

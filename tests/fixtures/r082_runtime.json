@@ -1,0 +1,297 @@
+[
+  {
+    "name": "20261129_041901_210_115f48ad.zip",
+    "revision": "R081",
+    "count": 17441,
+    "pawns": {
+      "Stomp": {
+        "weapons": [
+          "Gun_HeavySMG"
+        ],
+        "jobs": {
+          "Wait": 31,
+          "Goto": 21,
+          "Wait_Combat": 4,
+          "AttackStatic": 20,
+          "ReloadWeapon": 6,
+          "Wait_MaintainPosture": 16
+        },
+        "samples": {
+          "Wait": 23,
+          "Goto": 45,
+          "AttackStatic": 18,
+          "ReloadWeapon": 12
+        },
+        "casts": {
+          "32398": 28,
+          "36767": 40
+        }
+      },
+      "Fats": {
+        "weapons": [
+          "Gun_BoltActionRifle"
+        ],
+        "jobs": {
+          "Wait": 19,
+          "Goto": 31,
+          "AttackStatic": 10,
+          "ReloadWeapon": 2,
+          "Wait_MaintainPosture": 6
+        },
+        "samples": {
+          "Wait": 34,
+          "Goto": 29,
+          "AttackStatic": 32,
+          "ReloadWeapon": 4
+        },
+        "casts": {
+          "32398": 54,
+          "32402": 4
+        }
+      },
+      "Chonk": {
+        "weapons": [
+          "MeleeWeapon_BreachAxe"
+        ],
+        "jobs": {
+          "Wait": 32,
+          "Goto": 63,
+          "Wait_Combat": 22,
+          "AttackMelee": 4
+        },
+        "samples": {
+          "Wait": 34,
+          "Goto": 60,
+          "Wait_Combat": 4,
+          "AttackMelee": 2
+        },
+        "casts": {
+          "36789": 2,
+          "19200": 4
+        }
+      },
+      "Flebe": {
+        "weapons": [
+          "CE_FlareGun",
+          "CE_GrenadeLauncher",
+          "MeleeWeapon_Knife"
+        ],
+        "jobs": {
+          "Wait": 31,
+          "Goto": 33,
+          "Wait_Combat": 15,
+          "AttackStatic": 21,
+          "OpportunisticAttack": 2,
+          "Wait_MaintainPosture": 28,
+          "ReloadWeapon": 12,
+          "EquipFromInventory": 1,
+          "DropEquipment": 2
+        },
+        "samples": {
+          "Wait": 32,
+          "Goto": 32,
+          "Wait_Combat": 5,
+          "OpportunisticAttack": 3,
+          "ReloadWeapon": 14,
+          "AttackStatic": 12,
+          "EquipFromInventory": 1
+        },
+        "casts": {
+          "-1": 4,
+          "32398": 6,
+          "32404": 20
+        }
+      },
+      "Хрёопп": {
+        "weapons": [
+          "Gun_HeavySMG",
+          "MeleeWeapon_Knife"
+        ],
+        "jobs": {
+          "Wait": 25,
+          "Goto": 53,
+          "Wait_Combat": 6,
+          "AttackStatic": 23,
+          "ReloadWeapon": 8,
+          "Wait_MaintainPosture": 18,
+          "EquipFromInventory": 1
+        },
+        "samples": {
+          "Wait": 18,
+          "Goto": 35,
+          "Wait_Combat": 2,
+          "AttackStatic": 27,
+          "ReloadWeapon": 18
+        },
+        "casts": {
+          "32398": 20,
+          "32402": 70
+        }
+      },
+      "Shoat": {
+        "weapons": [
+          "none"
+        ],
+        "jobs": {
+          "Goto": 1,
+          "Wait": 2
+        },
+        "samples": {
+          "Goto": 15
+        },
+        "casts": {}
+      }
+    },
+    "records": [
+      "[NJR][R080][ShieldUnavailable] pawn=Chonk funds=675.5 candidates=Apparel_HeavyShield:0:compatible,Apparel_ShieldBelt:390:compatible",
+      "[NJR][R078][Weapon] pawn=Flebe old=Gun_MachinePistol weapon=CE_GrenadeLauncher ground=True heavy=True range=44 paid=10.1",
+      "[NJR][R073][Heavy] actual=1 requested=1 remaining=665.4",
+      "[NJR][R080][ShieldUnavailable] pawn=Chonk funds=665.4 candidates=Apparel_HeavyShield:0:compatible,Apparel_ShieldBelt:390:compatible",
+      "[NJR][R078][Weapon] pawn=Fats old=Gun_PumpShotgun weapon=Gun_BoltActionRifle ground=True heavy=False range=55 paid=3.8",
+      "[NJR][R078][Weapon] retained=Stomp Gun_HeavySMG range=25 allowance=88.2",
+      "[NJR][R078][Weapon] retained=Хрёопп Gun_HeavySMG range=25 allowance=176.3",
+      "[NJR][R079][RosterKit] total=5 guns=4 axes=1 heavy=1 shields=0 gearLeft=248.0 trainingReserve=238.3",
+      "[NJR][R080][ShieldUnavailable] pawn=Chonk funds=408.3 candidates=Apparel_HeavyShield:0:compatible,Apparel_ShieldBelt:390:compatible"
+    ]
+  },
+  {
+    "name": "20261129_042024_263_de4b3348.zip",
+    "revision": "R081",
+    "count": 4662,
+    "pawns": {
+      "Хруогг": {
+        "weapons": [
+          "Gun_MachinePistol"
+        ],
+        "jobs": {
+          "AttackStatic": 1,
+          "Wait": 1,
+          "Goto": 1
+        },
+        "samples": {
+          "AttackStatic": 2,
+          "Wait": 19
+        },
+        "casts": {
+          "202": 4
+        }
+      },
+      "Pancetta": {
+        "weapons": [
+          "Gun_ChainShotgun"
+        ],
+        "jobs": {
+          "Wait": 1,
+          "Goto": 3,
+          "RunForCover": 1,
+          "Wait_MaintainPosture": 2
+        },
+        "samples": {
+          "Wait": 20,
+          "Goto": 6,
+          "RunForCover": 1
+        },
+        "casts": {}
+      },
+      "Мойкхрюк": {
+        "weapons": [
+          "MeleeWeapon_Axe"
+        ],
+        "jobs": {
+          "AttackMelee": 16,
+          "Wait_MaintainPosture": 14
+        },
+        "samples": {
+          "AttackMelee": 12
+        },
+        "casts": {
+          "202": 18
+        }
+      },
+      "Gnugfur": {
+        "weapons": [
+          "Gun_MachinePistol"
+        ],
+        "jobs": {
+          "Wait": 1
+        },
+        "samples": {
+          "Wait": 20
+        },
+        "casts": {
+          "202": 2
+        }
+      },
+      "Мойап": {
+        "weapons": [
+          "MeleeWeapon_BreachAxe"
+        ],
+        "jobs": {
+          "AttackMelee": 353,
+          "Wait_MaintainPosture": 354
+        },
+        "samples": {
+          "AttackMelee": 15,
+          "Wait_MaintainPosture": 2
+        },
+        "casts": {}
+      },
+      "Лиап": {
+        "weapons": [
+          "Gun_MachinePistol"
+        ],
+        "jobs": {
+          "AttackStatic": 1,
+          "Wait": 1
+        },
+        "samples": {
+          "AttackStatic": 2,
+          "Wait": 17
+        },
+        "casts": {
+          "202": 4
+        }
+      },
+      "Пойкорк": {
+        "weapons": [
+          "Gun_MachinePistol"
+        ],
+        "jobs": {
+          "Goto": 2,
+          "Wait": 3,
+          "AttackStatic": 1
+        },
+        "samples": {
+          "Goto": 1,
+          "Wait": 16,
+          "AttackStatic": 2
+        },
+        "casts": {
+          "202": 4
+        }
+      },
+      "Porky": {
+        "weapons": [
+          "Gun_Revolver"
+        ],
+        "jobs": {
+          "Wait": 1
+        },
+        "samples": {
+          "Wait": 18
+        },
+        "casts": {}
+      }
+    },
+    "records": [
+      "[NJR][R078][Weapon] retained=Porky Gun_Revolver range=12 allowance=19.5",
+      "[NJR][R078][Weapon] retained=Pancetta Gun_ChainShotgun range=16 allowance=19.5",
+      "[NJR][R078][Weapon] pawn=Лиап old=Gun_ChainShotgun weapon=Gun_MachinePistol ground=False heavy=False range=12 paid=8.9",
+      "[NJR][R078][Weapon] pawn=Gnugfur old=Gun_ChainShotgun weapon=Gun_MachinePistol ground=False heavy=False range=12 paid=8.9",
+      "[NJR][R078][Weapon] retained=Пойкорк Gun_MachinePistol range=12 allowance=10.5",
+      "[NJR][R078][Weapon] retained=Хруогг Gun_MachinePistol range=12 allowance=21.1",
+      "[NJR][R079][RosterKit] total=8 guns=6 axes=1 heavy=0 shields=2 gearLeft=50.9 trainingReserve=112.0",
+      "[NJR][R073][LandingContact] active=True targets=1 tick=51345"
+    ]
+  }
+]

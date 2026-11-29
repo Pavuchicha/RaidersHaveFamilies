@@ -54,7 +54,7 @@ namespace RaidersHaveFamilies
             }
             catch{return false;}
         }
-        private static bool CanFireFrom(Pawn p,IntVec3 cell,Thing target)
+        internal static bool CanFireFrom(Pawn p,IntVec3 cell,Thing target)
         {
             try
             {
@@ -133,7 +133,7 @@ namespace RaidersHaveFamilies
         private static bool Usable(Pawn p,RHFOperation op,Thing target,IntVec3 cell,float range)
         {
             Map map=p.Map;int d=(cell-target.Position).LengthHorizontalSquared;
-            if(d<4 || d>range*range || !cell.InBounds(map) || !cell.Standable(map) ||
+            if(d<1 || d>range*range || !cell.InBounds(map) || !cell.Standable(map) ||
                (cell!=p.Position && cell.GetEdifice(map)!=null) || !GenSight.LineOfSight(cell,target.Position,map) ||
                RHFRescueFireDisciplineV136.UnsafeLineFrom(op,p,target,cell))return false;
             Pawn occ=cell.GetFirstPawn(map);if(occ!=null && occ!=p)return false;
@@ -175,18 +175,18 @@ namespace RaidersHaveFamilies
             float range=RHFCombatPlannerV125.WeaponRange(p);if(range<=0f)return null;
             bool current=Usable(p,op,target,p.Position,range) && NJRRescueFirebreakR034.NativeCanFire(p,target);
             // Do not throw away useful fire during withdrawal or a critical hold.
-            if(!maneuver)return current?Order(JobDefOf.AttackStatic,target,150):null;
+            if(!maneuver || current && Cover(p.Map,target.Position,p.Position)<.35f)return current?Order(JobDefOf.AttackStatic,target,150):null;
             // Expensive local repositioning is rate-limited; immediate shots
             // and a moving/adjacent attacker still get a new response.
             int now=Find.TickManager.TicksGame;
             SearchState state=SearchStates.GetValue(p,_=>new SearchState());
-            if(state.Target==target && state.Origin==p.Position && state.TargetCell==target.Position && now-state.Last<45)
+            if(state.Target==target && state.Origin==p.Position && state.TargetCell==target.Position && now-state.Last<30)
                 return current?Order(JobDefOf.AttackStatic,target,150):null;
             state.Target=target;state.Origin=p.Position;state.TargetCell=target.Position;state.Last=now;
             var model=new AccuracyModel(p);
             float baseline=current?Score(p,op,target,p.Position,model):float.MinValue;
             var cells=new List<IntVec3>(12);var scores=new List<float>(12);
-            int bound=Math.Min(12,Math.Max(3,radius));
+            int bound=Math.Min(16,Math.Max(3,radius));
             for(int x=-bound;x<=bound;x++)for(int z=-bound;z<=bound;z++)
             {
                 if(x*x+z*z>bound*bound || (x==0 && z==0))continue;
@@ -205,12 +205,14 @@ namespace RaidersHaveFamilies
             if(current)return Order(JobDefOf.AttackStatic,target,150);
             // Adjacent enemy: disengage instead of treating a rifle as a club.
             // A blocked lane with no feasible firing tile must not become melee.
-            if((p.Position-target.Position).LengthHorizontalSquared<=2)
+            if((p.Position-target.Position).LengthHorizontalSquared<=16)
                 foreach(IntVec3 offset in new[]{new IntVec3(1,0,0),new IntVec3(-1,0,0),new IntVec3(0,0,1),new IntVec3(0,0,-1),new IntVec3(1,0,1),new IntVec3(1,0,-1),new IntVec3(-1,0,1),new IntVec3(-1,0,-1)})
                 {
                     IntVec3 c=p.Position+offset;
                     if(!c.InBounds(p.Map) || !c.Standable(p.Map) || c.GetEdifice(p.Map)!=null || c.GetFirstPawn(p.Map)!=null ||
-                       (c-target.Position).LengthHorizontalSquared<4 || !p.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
+                       (c-target.Position).LengthHorizontalSquared<4 ||
+                       (c-target.Position).LengthHorizontalSquared<=(p.Position-target.Position).LengthHorizontalSquared ||
+                       !p.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
                     return Order(JobDefOf.Goto,c,90);
                 }
             return null;

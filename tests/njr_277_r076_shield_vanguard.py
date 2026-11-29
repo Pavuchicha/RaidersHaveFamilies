@@ -32,7 +32,7 @@ assert 'PlanVanguardR076(e,fighters,map,now);' in s
 assert 'VanguardRetryR076[previous]=now+900' in s
 assert 'board.Assign(p,RHFRoleS41.Advance,e.Gun,p.Position,now)' in s
 assert 'return JobFor(JobDefOf.AttackMelee,e.Gun,600);' in s
-assert s.index('if(e.Recovering.Contains(p) || NativeSuppression(p)==true)')<s.index('if(p==e.VanguardR076 && (VanguardEligibleR076')
+assert s.index('if(e.Recovering.Contains(p) || NativeSuppression(p)==true)')<s.index('if(CloseMeleeR082(p,e,op) || p==e.VanguardR076 && (VanguardEligibleR076')
 assert 'now-e.VanguardStartedR076<600' in s and 'StagingExposedToTurret(map,e.VanguardR076.Position)' in s
 assert 'if(canMove && maneuver.Count>0)' in s
 print('PASS R076: recorded Heft waypoint oscillation, active-shield eligibility, bounded vanguard selection and native job integration (not gameplay).')

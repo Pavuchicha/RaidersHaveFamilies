@@ -34,6 +34,10 @@ namespace RaidersHaveFamilies
         {if(pawn!=null)IncomingFire.GetValue(pawn,_=>new Incoming()).Tick=now;}
         private static bool RecentlyTargeted(Pawn pawn,int now)=>
             IncomingFire.TryGetValue(pawn,out Incoming shot) && now>=shot.Tick && now-shot.Tick<300;
+        internal static bool HoldTurretFireR082(RHFOperation op,Pawn p)=>
+            op!=null && !op.TryPod && IsGathering(op) && p?.Spawned==true &&
+            !RecentlyTargeted(p,Find.TickManager.TicksGame) &&
+            !RHFObjectiveRouteV128.StagingExposedToTurret(p.Map,p.Position);
         internal static bool IsGathering(RHFOperation op) => op!=null && op.Phase==1 &&
             States.TryGetValue(op,out State s) && s.Gathering;
         internal static IntVec3 Anchor(RHFOperation op) => op!=null && States.TryGetValue(op,out State s)?s.Anchor:IntVec3.Invalid;

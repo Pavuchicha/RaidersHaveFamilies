@@ -20,6 +20,8 @@ namespace RaidersHaveFamilies
             internal int VanguardStartedR076, VanguardProgressR076, VanguardDistanceR076, VanguardTargetHPR076;
             internal readonly Dictionary<Pawn,int> VanguardRetryR076=new Dictionary<Pawn,int>();
             internal int Initial, Progress, InitialCount, LastGroupMove;
+            internal int FirstFireReadyR082=-1;
+            internal bool VolleyReleasedR082;
             internal NJRRallyFieldR037 Approach;
             internal readonly Dictionary<Thing,int> TargetHP=new Dictionary<Thing,int>();
             internal readonly Dictionary<Pawn,Thing> FireTargets=new Dictionary<Pawn,Thing>();
@@ -112,14 +114,14 @@ namespace RaidersHaveFamilies
             if(!IsActive(op))return;
             Encounter e=Encounters.GetValue(op,_=>new Encounter());
             foreach(Pawn p in e.Slots.Keys)
-                if(Mobile(p,map) && (CoverJob(p.jobs?.curJob) || NativeSuppression(p)==true))
+                if(Mobile(p,map) && (NativeSuppression(p)==true || CoverJob(p.jobs?.curJob) && !(p.jobs?.curJob?.def?.defName?.IndexOf("MaintainPosture",StringComparison.OrdinalIgnoreCase)>=0 && NativeSuppression(p)==false)))
                     MarkCover(p,e,now);
         }
         // Actual job start is observed even when native cover finishes between
         // two planner pulses. Unlike R034, recovery is NOT a permanent latch.
         internal static void ObserveCover(Pawn p,Job job)
         {
-            if(p==null || !CoverJob(job) || !Participants.TryGetValue(p,out Encounter e) ||
+            if(p==null || !CoverJob(job) || (job.def.defName.IndexOf("MaintainPosture",StringComparison.OrdinalIgnoreCase)>=0 && NativeSuppression(p)==false) || !Participants.TryGetValue(p,out Encounter e) ||
                !e.Active || e.Operation?.Phase!=1 || !e.Slots.ContainsKey(p))return;
             MarkCover(p,e,Find.TickManager.TicksGame);
         }
@@ -140,7 +142,7 @@ namespace RaidersHaveFamilies
             {
                 if(!fighters.Contains(p)){recovered.Add(p);continue;}
                 bool? suppressed=NativeSuppression(p);
-                if(suppressed==true || CoverJob(p.jobs?.curJob))continue;
+                if(suppressed==true || CoverJob(p.jobs?.curJob) && !(p.jobs?.curJob?.def?.defName?.IndexOf("MaintainPosture",StringComparison.OrdinalIgnoreCase)>=0 && suppressed==false))continue;
                 // With CE: only its actual cleared flag plus quiet interval.
                 // Without compatible CE data: conservative timed fallback.
                 if(e.LastCover.TryGetValue(p,out int tick) && now-tick<(suppressed==false?180:480))continue;
@@ -220,7 +222,7 @@ namespace RaidersHaveFamilies
             }
             options.Sort((a,b)=>costs[a].CompareTo(costs[b]));
             for(int i=0;i<options.Count && i<24;i++)
-                if(p.CanReach(options[i],PathEndMode.OnCell,Danger.Deadly))return options[i];
+                if((!shooting || NJRRangedContactR081.CanFireFrom(p,options[i],gun)) && p.CanReach(options[i],PathEndMode.OnCell,Danger.Deadly))return options[i];
             return IntVec3.Invalid;
         }
         // A firing slot is not always inside the current local search radius.
@@ -365,7 +367,10 @@ namespace RaidersHaveFamilies
         {
             // A distant straggler can fight the actual gun in front of him.
             // Scan ALL viable targets, not just the nearest unusable one.
-            if(!DirectGun(p) || p.WorkTagIsDisabled(WorkTags.Violent))return null;
+            if(!DirectGun(p) || NJRGroundKitR073.Dry(p) || p.WorkTagIsDisabled(WorkTags.Violent))return null;
+            // One common gun if physically shootable; do not split fire across
+            // multiple turrets solely because a different one is slightly closer.
+            if(CanFire(p,op,e.Gun))return e.Gun;
             Thing best=null;float score=float.MaxValue;
             Thing incoming=LastIncoming(p);
             foreach(Building turret in p.Map.listerBuildings.allBuildingsColonist)
@@ -399,6 +404,7 @@ namespace RaidersHaveFamilies
             Thing gun,List<Pawn> fighters,int now)
         {
             e.Active=true;e.Operation=op;e.Gun=gun;e.Initial=e.Progress=now;
+            e.FirstFireReadyR082=-1;e.VolleyReleasedR082=false;
             e.InitialCount=fighters.Count;e.LastGroupMove=now-600;e.FailedSlots.Clear();
             int first=route.FirstTurretExposureIndex;
             IntVec3 gathered=NJRRescueRallyR033.Anchor(op);
@@ -449,7 +455,8 @@ namespace RaidersHaveFamilies
                 if(target.Destroyed)e.TargetHP.Remove(target);
             }
             PlanVanguardR076(e,fighters,map,now);
-            int guns=0,localGuns=0,localReady=0,localFire=0;
+            int guns=0,localGuns=0,localReady=0,localFire=0,readyGuns=0,readyShots=0;
+            bool immediateContact=false;
             var occupied=new HashSet<IntVec3>();
             var candidates=new List<Pawn>();
             // First preserve actual viable firing positions. No forced retreat
@@ -457,6 +464,8 @@ namespace RaidersHaveFamilies
             foreach(Pawn p in fighters)
             {
                 if(DirectGun(p))guns++;
+                if(LastIncoming(p)!=null || RHFObjectiveRouteV128.StagingExposedToTurret(map,p.Position) ||
+                   p.jobs?.curJob?.def==JobDefOf.AttackStatic || p.jobs?.curJob?.def==JobDefOf.AttackMelee)immediateContact=true;
                 if(DirectGun(p) && Local(p,e))localGuns++;
                 if(!e.LastPosition.TryGetValue(p,out IntVec3 last) || last!=p.Position)
                 {e.LastPosition[p]=p.Position;e.LastPositionChange[p]=now;}
@@ -469,16 +478,30 @@ namespace RaidersHaveFamilies
                 }
                 if(!Ready(p,e)){occupied.Add(p.Position);continue;}
                 if(DirectGun(p) && Local(p,e))localReady++;
+                if(DirectGun(p) && !NJRGroundKitR073.Dry(p))readyGuns++;
                 Thing target=FireTarget(p,op,e);
                 if(target!=null)
                 {
                     e.FireTargets[p]=target;TrackTarget(e,target);e.Slots[p]=p.Position;
                     e.Shooters.Add(p);occupied.Add(p.Position);
                     if(Local(p,e))localFire++;
+                    readyShots++;
                 }
                 else
                 {
                     e.FireTargets.Remove(p);e.Shooters.Remove(p);candidates.Add(p);
+                }
+            }
+            // Start the first volley together when this is still safe. No
+            // quorum is ever imposed on an exposed or already fighting pawn.
+            if(!e.VolleyReleasedR082)
+            {
+                if(readyShots>0 && e.FirstFireReadyR082<0)e.FirstFireReadyR082=now;
+                if(immediateContact || readyGuns==0 || readyShots>0 && readyShots>=readyGuns ||
+                   e.FirstFireReadyR082>=0 && now-e.FirstFireReadyR082>=90)
+                {
+                    e.VolleyReleasedR082=true;
+                    Log.Message("[NJR][R082][Volley] release ready="+readyShots+"/"+readyGuns+" immediate="+immediateContact);
                 }
             }
             // Keep short, still-progressing orders. Safe and exposed movement
@@ -534,6 +557,8 @@ namespace RaidersHaveFamilies
                     IntVec3 slot=ApproachGunR070(p,map,e.Gun,occupied,true,e.FailedSlots);
                     if(!slot.IsValid && !DirectGun(p) && guns==0)
                         slot=ApproachGunR070(p,map,e.Gun,occupied,false,e.FailedSlots);
+                    if(!slot.IsValid && !DirectGun(p) && (p.Position-e.Gun.Position).LengthHorizontalSquared<=100)
+                        slot=ApproachGunR070(p,map,e.Gun,occupied,false,e.FailedSlots);
                     if(!slot.IsValid)slot=Position(p,map,op,e.Gun,e.Shelter,occupied,false,true,true);
                     if(slot.IsValid){e.Slots[p]=slot;e.LastMove[p]=now;occupied.Add(slot);}
                 }
@@ -544,7 +569,7 @@ namespace RaidersHaveFamilies
             bool forwardContact=e.VanguardR076!=null && (RHFObjectiveRouteV128.StagingExposedToTurret(map,e.VanguardR076.Position) ||
                 (e.VanguardR076.Position-e.Gun.Position).LengthHorizontalSquared<=64);
             bool canMove=localReady>=1 &&
-                now-e.LastGroupMove>=180;
+                now-e.LastGroupMove>=90;
             // Covered shooting and safe movement remain available. Give the
             // shielded melee pawn the first exposed move; do not make the
             // entire group wait indefinitely for an unavailable vanguard.
@@ -562,7 +587,7 @@ namespace RaidersHaveFamilies
                     if(!slot.IsValid)slot=ApproachGunR070(p,map,target,occupied,false,e.FailedSlots);
                     if(slot.IsValid && slot!=p.Position){proposed[p]=slot;occupied.Add(slot);}
                 }
-                if(proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=180))
+                if(proposed.Count>0 && (localFire>0 || forwardContact || now-e.Initial>=120))
                 {
                     foreach(var pair in proposed){e.Slots[pair.Key]=pair.Value;e.LastMove[pair.Key]=now;}
                     e.LastGroupMove=now;
@@ -576,9 +601,36 @@ namespace RaidersHaveFamilies
                 board.Decision="R039 failed local engagement; withdrawal";return true;
             }
             board.Threat=e.Gun;board.Barrier=null;board.Breacher=null;
+            // Parallel breach only on the verified objective corridor. No
+            // attack on arbitrary nearby buildings and no crossing a live lane.
+            Pawn parallel=null;IntVec3 strike=IntVec3.Invalid;
+            Thing barrier=route?.FirstBarrier;
+            if(!op.TryPod && e.VolleyReleasedR082 && localFire>0 && barrier!=null && barrier.Spawned &&
+               RHFObjectiveRouteV128.IsRescueStructuralBarrier(barrier))
+                foreach(Pawn candidate in fighters)
+                {
+                    if(candidate==e.VanguardR076 || !Ready(candidate,e) || !RHFTactical.IsBreachAxe(candidate) ||
+                       candidate.WorkTagIsDisabled(WorkTags.Violent) || (candidate.Position-barrier.Position).LengthHorizontalSquared>144)continue;
+                    var taken=new HashSet<IntVec3>(occupied);taken.Remove(candidate.Position);
+                    if(e.Slots.TryGetValue(candidate,out IntVec3 own))taken.Remove(own);
+                    RHFOrderS41 previous=board.For(candidate,false);
+                    IntVec3 prior=previous?.Objective==barrier?previous.Cell:IntVec3.Invalid;
+                    IntVec3 cell=NJRRescueFormationR032.BreachSlot(candidate,barrier,map,taken,op.Squad,false,prior);
+                    if(!cell.IsValid || RHFObjectiveRouteV128.StagingExposedToTurret(map,cell))continue;
+                    parallel=candidate;strike=cell;board.Barrier=barrier;board.Breacher=candidate;break;
+                }
             foreach(Pawn p in fighters)
             {
-                if(p==e.VanguardR076)
+                if(p==parallel)
+                {
+                    board.Assign(p,RHFRoleS41.Breach,barrier,strike,now);
+                    Job current=p.jobs?.curJob;
+                    if(current!=null && !RHFCombatPlannerV125.IsCombatEmergencyJob(p) &&
+                       !(current.def==JobDefOf.AttackMelee && current.targetA.Thing==barrier) &&
+                       !(current.def==JobDefOf.Goto && current.targetA.Cell==strike))p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
+                    continue;
+                }
+                if(p==e.VanguardR076 || CloseMeleeR082(p,e,op))
                 {
                     board.Assign(p,RHFRoleS41.Advance,e.Gun,p.Position,now);
                     Job current=p.jobs?.curJob;
@@ -588,18 +640,29 @@ namespace RaidersHaveFamilies
                     continue;
                 }
                 bool recovering=!Ready(p,e);
-                Thing target=null;if(!recovering)e.FireTargets.TryGetValue(p,out target);
+                Thing target=null;if(!recovering && e.VolleyReleasedR082)e.FireTargets.TryGetValue(p,out target);
                 IntVec3 cell=recovering || !e.Slots[p].IsValid?p.Position:e.Slots[p];
                 board.Assign(p,recovering?RHFRoleS41.Hold:target!=null?RHFRoleS41.SuppressTurret:RHFRoleS41.Advance,target,cell,now);
                 Job running=p.jobs?.curJob;
                 if(running!=null && !recovering &&
                    (running.def==JobDefOf.Goto && (target!=null || running.targetA.Cell!=cell) ||
                     (running.def==JobDefOf.Wait || running.def==JobDefOf.Wait_Combat) && (target!=null || cell!=p.Position) ||
-                    running.def==JobDefOf.AttackStatic && target==null && cell!=p.Position &&
+                    running.def==JobDefOf.AttackStatic && target==null &&
                     (running.targetA.Thing==null || !CanFire(p,op,running.targetA.Thing))))
                     p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
             }
             board.Decision="R039 local engagement; firing="+localFire+" ready="+localReady+" localGuns="+localGuns+" recovering="+e.Recovering.Count;
+            return true;
+        }
+        private static bool CloseMeleeR082(Pawn p,Encounter e,RHFOperation op)
+        {
+            if(!Ready(p,e) || p.equipment?.Primary?.def?.IsMeleeWeapon!=true || p.WorkTagIsDisabled(WorkTags.Violent) ||
+                (p.Position-e.Gun.Position).LengthHorizontalSquared>25 || !p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))return false;
+            // A real explosive attack on this turret has precedence over an
+            // optional unshielded charge; the shot guard also checks live allies.
+            foreach(Pawn ally in op.Squad)
+                if(ally!=null && ally.Spawned && ally.Map==p.Map && !ally.Dead && !ally.Downed &&
+                   NJRGroundKitR073.BlastRadius(ally)>0f && ally.jobs?.curJob?.def==JobDefOf.AttackStatic && ally.jobs.curJob.targetA.Thing==e.Gun)return false;
             return true;
         }
         private static Job JobFor(JobDef def,LocalTargetInfo target,int expiry)
@@ -615,13 +678,26 @@ namespace RaidersHaveFamilies
             // assigned slot. Do not cancel native emergency / reload jobs.
             if(e.Recovering.Contains(p) || NativeSuppression(p)==true)
                 return JobFor(JobDefOf.Wait_Combat,p.Position,60);
+            if(order.Role==(int)RHFRoleS41.Breach && op.BoardS41?.PermitsAssaultBreach(p,order.Objective)==true &&
+                order.Objective.Spawned && NJRRescueFormationR032.StrikeCell(p.Map,order.Objective,order.Cell,p))
+            {
+                if(p.Position==order.Cell)return JobFor(JobDefOf.AttackMelee,order.Objective,600);
+                if(p.CanReach(order.Cell,PathEndMode.OnCell,Danger.Deadly))return JobFor(JobDefOf.Goto,order.Cell,180);
+            }
             Job alternate=NJRGroundKitR073.AlternateWeapon(p);
             if(alternate!=null)return alternate;
-            if(p==e.VanguardR076 && (VanguardEligibleR076(p,e) || VanguardContinueR077(p,e)) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))
+            if(CloseMeleeR082(p,e,op) || p==e.VanguardR076 && (VanguardEligibleR076(p,e) || VanguardContinueR077(p,e)) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))
                 return JobFor(JobDefOf.AttackMelee,e.Gun,600);
             if(NJRGroundKitR073.Dry(p) && p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))return JobFor(JobDefOf.AttackMelee,e.Gun,180);
             Thing target=FireTarget(p,op,e);
-            if(target!=null){TrackTarget(e,target);return JobFor(JobDefOf.AttackStatic,target,360);}
+            if(target!=null)
+            {
+                if(!e.VolleyReleasedR082 && target is Building && e.FirstFireReadyR082>=0 &&
+                    Find.TickManager.TicksGame-e.FirstFireReadyR082<90 && LastIncoming(p)==null &&
+                    !RHFObjectiveRouteV128.StagingExposedToTurret(p.Map,p.Position))
+                    return JobFor(JobDefOf.Wait,p.Position,30);
+                TrackTarget(e,target);return JobFor(JobDefOf.AttackStatic,target,360);
+            }
             if((p.Position-e.Gun.Position).LengthHorizontalSquared<=2 &&
                 p.CanReach(e.Gun,PathEndMode.Touch,Danger.Deadly))
                 return JobFor(JobDefOf.AttackMelee,e.Gun,180);
