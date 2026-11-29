@@ -53,21 +53,42 @@ namespace RaidersHaveFamilies
             Log.Message("[NJR][R083][Survey] defenders="+defenders+" sharpMax="+(survey.Samples.Count==0?0f:survey.Samples.Max(x=>x.Sharp)).ToString("F2")+
                 " bluntMax="+(survey.Samples.Count==0?0f:survey.Samples.Max(x=>x.Blunt)).ToString("F2"));
         }
+        // Compare protected hit zones, not naked fingers/tails versus armor.
+        // Coverage-weighted penetration adequacy is a procurement heuristic,
+        // not a claim about exact CE post-armor injury probability.
+        internal static float PenetrationFitR084(RHFStrikeParty party,bool ce,bool bluntDamage,float sharp,float blunt)
+        {
+            if(party==null || !Surveys.TryGetValue(party,out Survey s) || s.Samples.Count==0)return 1f;
+            float sum=0f,total=0f,passed=0f,hard=1f,pen=bluntDamage?blunt:sharp;
+            float threshold=ce?1f:.10f;
+            foreach(Sample x in s.Samples)
+            {
+                float armor=bluntDamage?x.Blunt:x.Sharp;
+                if(armor<threshold)continue;
+                float ratio=Math.Max(0f,Math.Min(1f,pen/Math.Max(.01f,armor)));
+                sum+=ratio*x.Weight;total+=x.Weight;hard=Math.Min(hard,ratio);
+                if(pen>=armor)passed+=x.Weight;
+            }
+            if(total<=0f)return 1f;
+            return .55f*sum/total+.25f*passed/total+.20f*hard;
+        }
         internal static float Effectiveness(RHFStrikeParty party,bool ce,bool bluntDamage,float sharp,float blunt)
         {
             if(party==null || !Surveys.TryGetValue(party,out Survey s) || s.Samples.Count==0)return 1f;
             var key=Tuple.Create(ce,bluntDamage,sharp,blunt);
             if(s.EffectCache.TryGetValue(key,out float cached))return cached;
-            float sum=0f,total=0f,hard=1f;
+            float sum=0f,total=0f;
             foreach(Sample x in s.Samples)
             {
                 float armor=bluntDamage?x.Blunt:x.Sharp,pen=bluntDamage?blunt:sharp;
-                // CE: same units for the same damage category, never compare MPa with mm RHA.
                 float effect=ce?(armor<=.001f?1f:Math.Max(.02f,Math.Min(1f,(pen-armor)/Math.Max(.01f,pen)))):
                     1f-.75f*Math.Max(0f,Math.Min(1f,armor-pen));
-                sum+=effect*x.Weight;total+=x.Weight;hard=Math.Min(hard,effect);
+                sum+=effect*x.Weight;total+=x.Weight;
             }
-            return s.EffectCache[key]=.75f*sum/Math.Max(.01f,total)+.25f*hard;
+            float fit=PenetrationFitR084(party,ce,bluntDamage,sharp,blunt);
+            // Naked zones cannot make hollow points outrank ammunition that
+            // actually has a chance against the protected parts.
+            return s.EffectCache[key]=(.20f+.80f*fit)*(.25f+.75f*fit)*(.70f+.30f*sum/Math.Max(.01f,total));
         }
         internal static float Variety(RHFStrikeParty party,ThingDef def,bool heavy,bool explosive)
         {

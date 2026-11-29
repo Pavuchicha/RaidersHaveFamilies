@@ -31,7 +31,7 @@ for t,k in cycle:
     else:reject[k]=t+7200
 s=Path('RaidersHaveFamilies/Source');kit=(s/'NJRGroundKitR073.cs').read_text();p=(s/'RHFRescuePlannerS41.cs').read_text();role=(s/'RHFRescueRoleJobGiverS41.cs').read_text();route=(s/'RHFObjectiveRouteV128.cs').read_text()
 assert 'Apparel_SmokepopBelt' in kit and 'RequiredR079(p,w)' in kit and 'if(!committed)' in kit
-assert kit.index('// Fund protected melee')<kit.index('int existing=fresh.FindAll')
+assert kit.index('// Fund protected melee')<kit.index('int explosiveLimit=')
 assert 'Bill(party,price);committed=true' in kit and 'ShieldUnavailable' in kit
 assert 'route.Valid || (!op.TryPod && route.SearchPending) ? IntVec3.Invalid' in p
 assert 'if(!op.TryPod && breachSlots.Count==0)' in p and '[LocalBreach]' in p
@@ -40,5 +40,5 @@ assert 'state.Field.ExpandFor(laggards)' in p and 'state.Field.Waypoint(soldier,
 assert 'screened<Math.Max(1,op.Squad.Count/4)' in p and 'breachSlots.Count>0' in p
 assert 'newMove=waiting' in p and 'ActiveShieldR076(pawn)' in role
 assert 'holder.UnworkableBarriers[barrier]=now+(op.TryPod?1800:7200);' in route
-assert 'baseRevision="R083"' in (s/'Diagnostics/NJRTestRecorderR030.cs').read_text()
+assert 'baseRevision="R084"' in (s/'Diagnostics/NJRTestRecorderR030.cs').read_text()
 print('PASS R080: actual R079 evidence, budget and local operator models, source guard contracts; no engine execution')
