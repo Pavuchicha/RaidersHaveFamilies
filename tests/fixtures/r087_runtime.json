@@ -1,0 +1,25 @@
+{
+  "events": 1641,
+  "revision": "R086",
+  "logs": [
+    "2026-11-29 20:25:42.313  INFO [Verse] [NJR][R083][Survey] defenders=5 sharpMax=49.00 bluntMax=105.00",
+    "2026-11-29 20:25:42.314  INFO [Verse] [NJR][R083][Survey] defenders=5 sharpMax=49.00 bluntMax=105.00",
+    "2026-11-29 20:25:42.680  INFO [Verse] [NJR][R086][PenetrationCatalog] pawn=Paul currentFit=0.120 candidates=Gun_ChargeLance:0.546:1400,Gun_ChargeLance_Unique:0.546:1400,Gun_ChargeRifle:0.503:840,Gun_ChargeRifle_Unique:0.503:840,Gun_ChargeBlasterHeavyTurret:0.503:1400,Gun_ChargeBlasterHeavy:0.503:1400,Gun_ToxicNeedle:0.446:1400,Gun_Minigun:0.432:750",
+    "2026-11-29 20:25:42.737  INFO [Verse] [NJR][R078][Weapon] pawn=Paul old=Gun_HeavySMG weapon=Gun_Revolver ground=False heavy=False range=12 paid=0.9",
+    "2026-11-29 20:25:42.750  INFO [Verse] [NJR][R086][PenetrationCatalog] pawn=Sam currentFit=0.207 candidates=Gun_ChargeLance:0.546:1400,Gun_ChargeLance_Unique:0.546:1400,Gun_ChargeRifle:0.503:840,Gun_ChargeRifle_Unique:0.503:840,Gun_ChargeBlasterHeavyTurret:0.503:1400,Gun_ChargeBlasterHeavy:0.503:1400,Gun_ToxicNeedle:0.446:1400,Gun_Minigun:0.432:750",
+    "2026-11-29 20:25:42.751  INFO [Verse] [NJR][R078][Weapon] pawn=Sam old=Gun_Revolver weapon=Gun_BoltActionRifle ground=False heavy=False range=55 paid=119.5",
+    "2026-11-29 20:25:42.755  INFO [Verse] [NJR][R086][PenetrationCatalog] pawn=Hayball currentFit=0.103 candidates=Gun_ChargeLance:0.546:1400,Gun_ChargeLance_Unique:0.546:1400,Gun_ChargeRifle:0.503:840,Gun_ChargeRifle_Unique:0.503:840,Gun_ChargeBlasterHeavyTurret:0.503:1400,Gun_ChargeBlasterHeavy:0.503:1400,Gun_ToxicNeedle:0.446:1400,Gun_Minigun:0.432:750",
+    "2026-11-29 20:25:42.781  INFO [Verse] [NJR][R078][Weapon] pawn=Hayball old=Gun_ChainShotgun weapon=Gun_AssaultRifle ground=False heavy=False range=55 paid=80.3",
+    "2026-11-29 20:25:42.786  INFO [Verse] [NJR][R086][PenetrationCatalog] pawn=Молер currentFit=0.120 candidates=Gun_ChargeLance:0.546:1400,Gun_ChargeLance_Unique:0.546:1400,Gun_ChargeRifle:0.503:840,Gun_ChargeRifle_Unique:0.503:840,Gun_ChargeBlasterHeavyTurret:0.503:1400,Gun_ChargeBlasterHeavy:0.503:1400,Gun_ToxicNeedle:0.446:1400,Gun_Minigun:0.432:750",
+    "2026-11-29 20:25:42.823  INFO [Verse] [NJR][R078][Weapon] pawn=Молер old=Gun_Autopistol weapon=Gun_Revolver ground=False heavy=False range=12 paid=0.9",
+    "2026-11-29 20:25:42.848  INFO [Verse] [NJR][R083][Kit] pawn=Hayball weapon=Gun_AssaultRifle range=55 ammo=Ammo_556x45mmNATO_Sabot sharp=21 blunt=44.18 fit=0.375 blast=0.0",
+    "2026-11-29 20:25:42.849  INFO [Verse] [NJR][R083][Kit] pawn=Paul weapon=Gun_Revolver range=12 ammo=Ammo_44Magnum_AP sharp=12 blunt=23.28 fit=0.207 blast=0.0",
+    "2026-11-29 20:25:42.849  INFO [Verse] [NJR][R083][Kit] pawn=Sam weapon=Gun_BoltActionRifle range=55 ammo=Ammo_303British_Sabot sharp=23 blunt=86.72 fit=0.404 blast=0.0",
+    "2026-11-29 20:25:42.850  INFO [Verse] [NJR][R083][Kit] pawn=Молер weapon=Gun_Revolver range=12 ammo=Ammo_44Magnum_AP sharp=12 blunt=23.28 fit=0.207 blast=0.0",
+    "2026-11-29 20:25:42.850  INFO [Verse] [NJR][R085][Doctrine] drop=True direct=4 explosives=0 limit=0 factor=0.70",
+    "2026-11-29 20:25:50.223  INFO [Verse] [NJR][R086][NoFirePosition] pawn=Hayball weapon=Gun_AssaultRifle target=Хозяин distance2=17 native=False unsafe=True los=True slots=0 dry=False",
+    "2026-11-29 20:25:50.496  INFO [Verse] [NJR][R086][NoFirePosition] pawn=Молер weapon=Gun_Revolver target=Хозяин distance2=17 native=True unsafe=True los=True slots=0 dry=False",
+    "2026-11-29 20:25:50.891  INFO [Verse] [NJR][R086][NoFirePosition] pawn=Paul weapon=Gun_Revolver target=Хозяин distance2=25 native=True unsafe=True los=True slots=0 dry=False"
+  ],
+  "unique_generation_errors": 6
+}

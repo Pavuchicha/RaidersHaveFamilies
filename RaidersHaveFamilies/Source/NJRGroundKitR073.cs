@@ -288,7 +288,7 @@ namespace RaidersHaveFamilies
         // Discover weapons from loaded definitions, including CE ammo links.
         // No weapon-name catalogue; cache immutable properties, never pawn state.
         private sealed class WeaponProfile
-        {internal float Range, Burst, Warmup, Cooldown, Blast, Pen, Damage, Accuracy, MediumAccuracy, StructureImpact; internal bool Valid,Thrown,Direct,Launcher;}
+        {internal float Range, Burst, Warmup, Cooldown, Blast, Pen, Damage, Accuracy, MediumAccuracy, StructureImpact, MinRange, Mass, Bulk; internal int Magazine; internal bool Valid,Thrown,Direct,Launcher;}
         private static readonly Dictionary<ThingDef,WeaponProfile> WeaponProfilesR078=new Dictionary<ThingDef,WeaponProfile>();
         private static WeaponProfile Profile(ThingDef def)
         {
@@ -302,6 +302,7 @@ namespace RaidersHaveFamilies
                 if(verb==null || verb.IsMeleeAttack || verb.range<=0f)continue;
                 if(verb.verbClass?.Name.IndexOf("Throw",StringComparison.OrdinalIgnoreCase)>=0)result.Thrown=true;
                 result.Range=Math.Max(result.Range,verb.range);
+                result.MinRange=Math.Max(result.MinRange,Number(Read(verb,"minRange")));
                 result.Burst=Math.Max(result.Burst,Math.Max(1,verb.burstShotCount));
                 result.Warmup=Math.Max(result.Warmup,verb.warmupTime);
                 if(verb.defaultProjectile!=null)projectiles.Add(verb.defaultProjectile);
@@ -309,6 +310,7 @@ namespace RaidersHaveFamilies
             if(def.comps!=null)foreach(CompProperties props in def.comps)
             {
                 object set=Read(props,"ammoSet");
+                if(set!=null)result.Magazine=Math.Max(result.Magazine,Integer(Read(props,"magazineSize"),1));
                 // CE's actual grenade ammo family (including derivatives), not
                 // a weapon-name heuristic. Mixed rifle ammunition remains legal.
                 var visited=new HashSet<object>();
@@ -333,12 +335,14 @@ namespace RaidersHaveFamilies
             if(result.Valid && !result.Direct && result.Blast>0f)result.Launcher=true;
             try
             {
-                foreach(string stat in new[]{"AccuracyShort","AccuracyMedium","RangedWeapon_Cooldown"})
+                foreach(string stat in new[]{"AccuracyShort","AccuracyMedium","RangedWeapon_Cooldown","Mass","Bulk"})
                 {
                     StatDef sd=DefDatabase<StatDef>.GetNamedSilentFail(stat);if(sd==null)continue;
                     float value=def.GetStatValueAbstract(sd);
                     if(stat=="AccuracyShort")result.Accuracy=value;
                     else if(stat=="AccuracyMedium")result.MediumAccuracy=value;
+                    else if(stat=="Mass")result.Mass=Math.Max(0f,value);
+                    else if(stat=="Bulk")result.Bulk=Math.Max(0f,value);
                     else result.Cooldown=Math.Max(0f,value);
                 }
             }catch{}
@@ -365,10 +369,61 @@ namespace RaidersHaveFamilies
             return Profile(p?.equipment?.Primary?.def).Blast;
         }
         private static float StructureThroughputR082(WeaponProfile w)=>w.StructureImpact*Math.Min(8f,Math.Max(1f,w.Burst))/(1f+w.Warmup+w.Cooldown);
+        // R087: procurement doctrine, not a modification of native hit chance.
+        // CE range is often larger than vanilla range, so combine it with
+        // actual handling/aiming time and sustained fire, never a weapon label.
+        private static bool CloseSuitableR087(ThingDef def)
+        {
+            var w=Profile(def);
+            return w.Valid && w.Direct && !w.Launcher && !w.Thrown &&
+                w.Range>=6f && w.Range<=42f && w.MinRange<=2f &&
+                w.Warmup<=1.8f && w.Mass<=7f && (w.Bulk<=12f || w.Bulk==0f);
+        }
+        private static float CloseHandlingR087(ThingDef def)
+        {
+            var w=Profile(def);
+            if(!w.Valid || !w.Direct || w.Launcher || w.Thrown)return 0f;
+            float cadence=Math.Min(8f,Math.Max(1f,w.Burst))/(.65f+w.Warmup+w.Cooldown);
+            float range=1f/(1f+Math.Max(0f,w.Range-32f)/30f);
+            float handling=(.65f+.35f*Math.Min(1.5f,cadence)) /
+                (1f+.30f*Math.Max(0f,w.Warmup-.7f)+.18f*Math.Max(0f,w.Mass-3f)+
+                .045f*Math.Max(0f,w.Bulk-5f)+.8f*w.MinRange);
+            return Math.Max(.12f,Math.Min(1.35f,handling*range*(.85f+.15f*Math.Min(1f,Math.Max(0f,w.Accuracy)))));
+        }
+        private static bool RepeatingR087(ThingDef def)
+        {
+            var w=Profile(def);
+            return w.Burst>=2f || w.Magazine>=12 && w.Warmup+w.Cooldown<=1.9f;
+        }
+        private static bool DropUpgradeR087(ThingDef oldDef,ThingDef candidate,float oldFit,float fit,float oldScore,float score)
+        {
+            if(score<=0f)return false;
+            if(oldScore<=0f)return true; // legal replacement rather than disarm
+            bool oldClose=CloseSuitableR087(oldDef),newClose=CloseSuitableR087(candidate);
+            if(oldClose && !newClose)return false;
+            float oldMerit=Math.Max(0f,oldFit)*CloseHandlingR087(oldDef);
+            float merit=Math.Max(0f,fit)*CloseHandlingR087(candidate);
+            // Do not trade a useful automatic gun for a slow single-shot gun
+            // merely for a marginal gain in armor fit. A large gain is allowed
+            // only if actual CQB effectiveness also improves.
+            if(RepeatingR087(oldDef) && !RepeatingR087(candidate) &&
+                (fit<oldFit+.15f || score<oldScore*1.10f))return false;
+            // A close weapon can replace a long one even with slightly lower
+            // raw penetration, but only if the handling-adjusted fit improves.
+            if(!oldClose && newClose && merit>=oldMerit && score>=oldScore*.90f)return true;
+            return merit>oldMerit+.035f && score>=oldScore*.90f ||
+                merit>=oldMerit-.015f && score>oldScore*1.10f;
+        }
+        private static bool RegularProcurementR087(ThingDef d)
+        {
+            // The runtime log showed repeated grammar exceptions creating
+            // unique-weapon reward variants. Leave existing unique items alone.
+            return d!=null && (d.comps==null || !d.comps.Any(c=>c?.compClass?.Name=="CompUniqueWeapon"));
+        }
         private static float WeaponScore(ThingDef def,bool ground,bool heavy)
         {
             var w=Profile(def);
-            if(!w.Valid || w.Thrown || w.Range<12f)return -1f;
+            if(!w.Valid || w.Thrown || w.Range<(ground || heavy?12f:6f))return -1f;
             if(heavy)return Heavy(def)?w.StructureImpact*.65f+StructureThroughputR082(w)*.75f+w.Range*.9f+w.MediumAccuracy*8f:-1f;
             if(!w.Direct || w.Launcher)return -1f;
             float cadence=Math.Min(8f,w.Burst)/(1f+w.Warmup+w.Cooldown);
@@ -452,7 +507,8 @@ namespace RaidersHaveFamilies
             float role=heavy?w.Range*1.6f:Ground(party)?w.Range*2.8f+(w.Range>=32f?15f:0f):basic*.55f;
             // Range and cadence are multipliers, not additive scores capable
             // of compensating for rounds which cannot penetrate armor at all.
-            return best*(.70f+cadence*.35f+role*.012f+w.MediumAccuracy*.25f);
+            return best*(.70f+cadence*.35f+role*.012f+w.MediumAccuracy*.25f)*
+                (party.Drop && !heavy?CloseHandlingR087(def):1f);
         }
         private static readonly Dictionary<PawnKindDef,List<ThingDef>> WeaponCandidatesR078=new Dictionary<PawnKindDef,List<ThingDef>>();
         private static List<ThingDef> heavyDefsR078;
@@ -464,7 +520,7 @@ namespace RaidersHaveFamilies
         }
         private static List<ThingDef> directGunsR084;
         private static List<ThingDef> DirectGunsR084()=>directGunsR084??(directGunsR084=DefDatabase<ThingDef>.AllDefsListForReading.FindAll(d=>
-            d.IsRangedWeapon && !d.MadeFromStuff && d.BaseMarketValue>0f && Profile(d).Valid && Profile(d).Direct && !Profile(d).Launcher && !Profile(d).Thrown && Profile(d).Range>=12f));
+            d.IsRangedWeapon && !d.MadeFromStuff && d.BaseMarketValue>0f && Profile(d).Valid && Profile(d).Direct && !Profile(d).Launcher && !Profile(d).Thrown && Profile(d).Range>=6f));
         private static List<ThingDef> longGunsR083;
         private static List<ThingDef> LongGunsR083()=>longGunsR083??(longGunsR083=DefDatabase<ThingDef>.AllDefsListForReading.FindAll(d=>
             d.IsRangedWeapon && !d.MadeFromStuff && d.BaseMarketValue>0f && Profile(d).Range>=32f && WeaponScore(d,true,false)>0f));
@@ -617,14 +673,23 @@ namespace RaidersHaveFamilies
             if(!allowExplosive && ExplosiveR085(p))currentScore=-1f;
             bool prioritizeFit=!heavy && NJRDefenseSurveyR083.HardArmorR086(party);
             float currentFit=Math.Max(PenFitR084(currentProjectile,party),AffordableFitR086(old?.def,party,limit,false));
-            var candidates=pool.Where(d=>(allowExplosive || !LauncherR085(d)) && d!=old?.def && TechAllowedR086(d,party,heavy) && NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))<=limit)
+            bool closeDoctrine=party.Drop && !heavy;
+            var candidates=pool.Where(d=>RegularProcurementR087(d) && (allowExplosive || !LauncherR085(d)) && d!=old?.def && TechAllowedR086(d,party,heavy) && NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))<=limit)
                 .Select(d=>new {Def=d,Score=PairScoreR083(d,party,heavy,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),allowExplosive:allowExplosive),Fit=AffordableFitR086(d,party,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),allowExplosive)})
                 .Where(x=>(!longOnly || Profile(x.Def).Range>=32f) && x.Score>0f &&
-                    (!prioritizeFit || currentScore<0f || x.Fit>=currentFit-.02f) &&
-                    (prioritizeFit && x.Fit>currentFit+.02f || x.Score>Math.Max(0f,currentScore)*1.03f || ground && !heavy && Profile(old?.def).Range<32f && Profile(x.Def).Range>=32f && x.Score>=Math.Max(0f,currentScore)*.85f))
-                .OrderByDescending(x=>prioritizeFit?(int)Math.Floor(x.Fit*50f):0).ThenByDescending(x=> x.Score*(tagged.Contains(x.Def)?1.02f:1f)*(ground && !heavy && Profile(x.Def).Range>=32f?1.25f:1f) * NJRDefenseSurveyR083.Variety(party,x.Def,heavy,Profile(x.Def).Blast>=1f) /
+                    (closeDoctrine?DropUpgradeR087(old?.def,x.Def,currentFit,x.Fit,currentScore,x.Score):
+                    ((!prioritizeFit || currentScore<0f || x.Fit>=currentFit-.02f) &&
+                    (prioritizeFit && x.Fit>currentFit+.02f || x.Score>Math.Max(0f,currentScore)*1.03f || ground && !heavy && Profile(old?.def).Range<32f && Profile(x.Def).Range>=32f && x.Score>=Math.Max(0f,currentScore)*.85f))))
+                .OrderByDescending(x=>closeDoctrine && CloseSuitableR087(x.Def)?1:0)
+                .ThenByDescending(x=>prioritizeFit?(int)Math.Floor(x.Fit*(closeDoctrine?CloseHandlingR087(x.Def):1f)*50f):0).ThenByDescending(x=> x.Score*(tagged.Contains(x.Def)?1.02f:1f)*(ground && !heavy && Profile(x.Def).Range>=32f?1.25f:1f) * NJRDefenseSurveyR083.Variety(party,x.Def,heavy,Profile(x.Def).Blast>=1f) /
                     (1f+(float)Math.Sqrt(NJRProcurementR085.Price(x.Def.BaseMarketValue-(old?.MarketValue??0f)))*.006f)).Select(x=>x.Def).ToList();
-            if(economical)candidates=candidates.OrderBy(d=>NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))).ToList();
+            if(economical)candidates=candidates.OrderByDescending(d=>closeDoctrine && CloseSuitableR087(d)?1:0)
+                .ThenBy(d=>NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))).ToList();
+            if(closeDoctrine)Log.Message("[NJR][R087][CloseCatalog] pawn="+p.LabelShortCap+" old="+(old?.def?.defName??"none")+
+                " oldFit="+currentFit.ToString("F3")+" oldHandling="+CloseHandlingR087(old?.def).ToString("F3")+
+                " funds="+limit.ToString("F1")+" candidates="+string.Join(",",candidates.Take(12).Select(d=>d.defName+
+                    ":range="+Profile(d).Range+":handling="+CloseHandlingR087(d).ToString("F3")+":close="+CloseSuitableR087(d)+
+                    ":fit="+AffordableFitR086(d,party,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),false).ToString("F3"))));
             Log.Message("[NJR][R084][Candidates] pawn="+p.LabelShortCap+" heavy="+heavy+" long="+longOnly+" explosives="+allowExplosive+
                 " funds="+limit.ToString("F1")+" pool="+pool.Count+" tech="+pool.Count(d=>d.techLevel<=party.Faction.def.techLevel)+
                 " ranked="+candidates.Count+" top="+string.Join(",",candidates.Take(5).Select(d=>d.defName+":"+d.BaseMarketValue.ToString("F0"))));
@@ -632,7 +697,7 @@ namespace RaidersHaveFamilies
                 Log.Message("[NJR][R084][SupportCatalog] "+string.Join(",",pool.Select(d=>new{Def=d,Score=PairScoreR083(d,party,true)})
                     .Where(x=>x.Score>0f).OrderByDescending(x=>x.Score).Take(12).Select(x=>x.Def.defName+":"+x.Def.techLevel+":"+
                         x.Def.BaseMarketValue.ToString("F0")+":"+x.Score.ToString("F1"))));
-            if(prioritizeFit)Log.Message("[NJR][R086][PenetrationCatalog] pawn="+p.LabelShortCap+" currentFit="+currentFit.ToString("F3")+
+            if(prioritizeFit && !closeDoctrine)Log.Message("[NJR][R086][PenetrationCatalog] pawn="+p.LabelShortCap+" currentFit="+currentFit.ToString("F3")+
                 " candidates="+string.Join(",",pool.Where(d=>TechAllowedR086(d,party,heavy) && !LauncherR085(d)).Select(d=>new{Def=d,Fit=AffordableFitR086(d,party,float.MaxValue,false)})
                     .OrderByDescending(x=>x.Fit).Take(8).Select(x=>x.Def.defName+":"+x.Fit.ToString("F3")+":"+x.Def.BaseMarketValue.ToString("F0"))));
             foreach(ThingDef def in candidates)
@@ -1052,6 +1117,10 @@ namespace RaidersHaveFamilies
                 Log.Message("[NJR][R083][Kit] pawn="+p.LabelShortCap+" weapon="+def.defName+" range="+Profile(def).Range+
                     " ammo="+(ammo?.defName??"none")+" sharp="+Number(Read(projectile?.projectile,"armorPenetrationSharp"))+" blunt="+Number(Read(projectile?.projectile,"armorPenetrationBlunt"))+
                     " fit="+PenFitR084(projectile,party).ToString("F3")+" blast="+BlastRadius(p).ToString("F1"));
+                if(party.Drop)Log.Message("[NJR][R087][CloseFinal] pawn="+p.LabelShortCap+" weapon="+def.defName+
+                    " close="+CloseSuitableR087(def)+" handling="+CloseHandlingR087(def).ToString("F3")+
+                    " fit="+PenFitR084(projectile,party).ToString("F3")+" burst="+Profile(def).Burst+
+                    " warmup="+Profile(def).Warmup+" cooldown="+Profile(def).Cooldown+" mass="+Profile(def).Mass+" bulk="+Profile(def).Bulk);
                 if(projectile!=null && BlastRadius(p)<=0f && PenFitR084(projectile,party)<.75f)
                     Log.Message("[NJR][R084][PenetrationShortfall] pawn="+p.LabelShortCap+" funds="+MandatoryAvailableR079(party).ToString("F1")+" alternatives="+
                         string.Join(",",AmmoDefs(comp).Select(d=>d.defName+":"+PenFitR084(AmmoProjectileR084(comp,d),party).ToString("F3"))));

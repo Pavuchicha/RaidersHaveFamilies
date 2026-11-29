@@ -20,7 +20,7 @@ assert 'CombatExtended.Apparel_Shield' in k and '!a.AllowVerbCast(verb)' in k an
 assert 'p.Spawned || p.IsWorldPawn()' in k and 'RequiredBlocksFire' in k
 assert 'RemoveBlockingApparelR086(p,true)' in k and 'RemoveBlockingApparelR086(p);' in k
 assert 'PhysicalShieldR086(armor.thingClass)' in a
-assert 'AffordableFitR086' in k and 'OrderByDescending(x=>prioritizeFit?' in k and 'x.Fit>=currentFit-.02f' in k
+assert 'AffordableFitR086' in k and 'ThenByDescending(x=>prioritizeFit?' in k and 'x.Fit>=currentFit-.02f' in k
 assert 'TechAllowedR086' in k and 'd.techLevel==TechLevel.Spacer' in k
 assert o.index('NJRDefenseSurveyR083.Capture(map,party)')<o.index('NJRForceCompositionS42.Reserve(op,party)')
 assert 'share=Math.Max(share,.50f)' in c and 'if(reserved>available && reserved>0f)' in c
