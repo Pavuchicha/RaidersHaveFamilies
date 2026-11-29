@@ -222,8 +222,8 @@ namespace RaidersHaveFamilies
             {
                 int reserve=Math.Min(best.stackLimit,mag);
                 var owned=p.inventory.innerContainer.Where(x=>x.def==best).ToList();
-                int held=owned.Sum(x=>x.stackCount),consume=Math.Min(held,loaded);
-                int missingReserve=Math.Max(0,reserve-(held-consume));
+                int ownedRoundCount=owned.Sum(x=>x.stackCount),consume=Math.Min(ownedRoundCount,loaded);
+                int missingReserve=Math.Max(0,reserve-(ownedRoundCount-consume));
                 float cost=(loaded-consume+missingReserve)*best.BaseMarketValue;
                 if(cost>funds)return;
                 if(missingReserve>0){stack=ThingMaker.MakeThing(best);stack.stackCount=missingReserve;}

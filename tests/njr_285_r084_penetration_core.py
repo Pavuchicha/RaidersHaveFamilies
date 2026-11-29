@@ -39,4 +39,8 @@ assert '[R084][Candidates]' in k and '[R084][PenetrationShortfall]' in k and '[R
 assert 'Math.Abs(fit-oldFit)>.02f' in k
 assert 'Bill(party,bill)' in k and 'if(!committed)' in k and 'EquipmentUtility.CanEquip(weapon,p)' in k
 assert 'Apparel_FirefoampopPack' in k
+# R084a: prevent the exact CS0136 regression in the ammo adaptation scope.
+assert 'int ownedRoundCount=owned.Sum(x=>x.stackCount),consume=Math.Min(ownedRoundCount,loaded);' in k
+assert 'reserve-(ownedRoundCount-consume)' in k
+assert 'int held=owned.Sum(' not in k
 print('PASS R084: actual R083 trace, protected-zone ammo ranking, capped HE, inventory and budget model, source contracts; not engine execution')

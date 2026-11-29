@@ -1,0 +1,4 @@
+NJR R084a — исправление компиляции CS0136
+База R084. Распаковать поверх локального репозитория с заменой файлов, Commit, Push origin.
+Summary: R084a: Fix ammo inventory local variable shadowing
+Дождаться зелёного GitHub Actions. Игровая логика и диагностический baseRevision R084 не изменены.
