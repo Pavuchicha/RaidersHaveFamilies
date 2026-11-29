@@ -160,6 +160,7 @@ jobs:
           python3 tests/njr_274_r073_landing_contact_ground_kit.py
           python3 tests/njr_275_r074_breach_recovery.py
           python3 tests/njr_276_r075_haul_and_aborted_exit.py
+          python3 tests/njr_277_r076_shield_vanguard.py
       - name: Restore RimWorld 1.7 / Harmony 3 references
         run: dotnet restore RaidersHaveFamilies/Source/RaidersHaveFamilies.csproj
       - name: Compile mod DLL (fail on errors)

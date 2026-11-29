@@ -1,0 +1,865 @@
+{
+  "revision": "R075",
+  "pawn": "Heft",
+  "id": 54235,
+  "roles": [
+    {
+      "tick": 54948,
+      "role": "Advance",
+      "cell": [
+        134,
+        199
+      ],
+      "target": null
+    },
+    {
+      "tick": 55128,
+      "role": "Advance",
+      "cell": [
+        129,
+        204
+      ],
+      "target": null
+    },
+    {
+      "tick": 55308,
+      "role": "Advance",
+      "cell": [
+        127,
+        202
+      ],
+      "target": null
+    },
+    {
+      "tick": 55488,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 55668,
+      "role": "Advance",
+      "cell": [
+        132,
+        200
+      ],
+      "target": null
+    },
+    {
+      "tick": 55848,
+      "role": "Advance",
+      "cell": [
+        129,
+        204
+      ],
+      "target": null
+    },
+    {
+      "tick": 56028,
+      "role": "Advance",
+      "cell": [
+        124,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 56208,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 56388,
+      "role": "Advance",
+      "cell": [
+        124,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 56568,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 56748,
+      "role": "Advance",
+      "cell": [
+        124,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 56928,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 57108,
+      "role": "Advance",
+      "cell": [
+        124,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 57288,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 57468,
+      "role": "Advance",
+      "cell": [
+        124,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 57648,
+      "role": "Advance",
+      "cell": [
+        128,
+        203
+      ],
+      "target": null
+    },
+    {
+      "tick": 57828,
+      "role": "Advance",
+      "cell": [
+        127,
+        180
+      ],
+      "target": null
+    },
+    {
+      "tick": 57918,
+      "role": "Hold",
+      "cell": [
+        128,
+        200
+      ],
+      "target": null
+    },
+    {
+      "tick": 58008,
+      "role": "Hold",
+      "cell": [
+        128,
+        195
+      ],
+      "target": null
+    },
+    {
+      "tick": 58098,
+      "role": "Hold",
+      "cell": [
+        128,
+        190
+      ],
+      "target": null
+    },
+    {
+      "tick": 58188,
+      "role": "Advance",
+      "cell": [
+        121,
+        180
+      ],
+      "target": null
+    },
+    {
+      "tick": 58458,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58548,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58638,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58728,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58818,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58908,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 58998,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59088,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59178,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59268,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59358,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59448,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59538,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59628,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59718,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59808,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59898,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 59988,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60078,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60168,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60258,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60348,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60438,
+      "role": "Advance",
+      "cell": [
+        120,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60528,
+      "role": "Advance",
+      "cell": [
+        121,
+        179
+      ],
+      "target": null
+    },
+    {
+      "tick": 60618,
+      "role": "Advance",
+      "cell": [
+        117,
+        163
+      ],
+      "target": null
+    }
+  ],
+  "samples": [
+    {
+      "tick": 54969,
+      "pos": [
+        135,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55089,
+      "pos": [
+        134,
+        199
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55209,
+      "pos": [
+        132,
+        201
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55329,
+      "pos": [
+        129,
+        204
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55449,
+      "pos": [
+        127,
+        202
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55569,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55689,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55809,
+      "pos": [
+        132,
+        200
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 55929,
+      "pos": [
+        130,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56049,
+      "pos": [
+        129,
+        204
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56169,
+      "pos": [
+        124,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56289,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56409,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56529,
+      "pos": [
+        124,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56649,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56769,
+      "pos": [
+        127,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 56889,
+      "pos": [
+        124,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57009,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57129,
+      "pos": [
+        127,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57249,
+      "pos": [
+        124,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57369,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57489,
+      "pos": [
+        127,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57609,
+      "pos": [
+        124,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57729,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Wait_Combat",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57849,
+      "pos": [
+        128,
+        203
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 57969,
+      "pos": [
+        128,
+        197
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58089,
+      "pos": [
+        128,
+        190
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58209,
+      "pos": [
+        128,
+        184
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58329,
+      "pos": [
+        124,
+        180
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58449,
+      "pos": [
+        121,
+        180
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58569,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58689,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58809,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 58929,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59049,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59169,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59289,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59409,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59529,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59649,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59769,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 59889,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60009,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60129,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60249,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60369,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Goto",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60489,
+      "pos": [
+        120,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    },
+    {
+      "tick": 60609,
+      "pos": [
+        121,
+        179
+      ],
+      "job": "Wait",
+      "weapon": "MeleeWeapon_BreachAxe"
+    }
+  ],
+  "console": [
+    {
+      "tick": 54948,
+      "msg": "[NJR][R039][Firebreak] begin local combat; members=6 shelter=(130, 0, 203) gun=(110, 0, 157)"
+    },
+    {
+      "tick": 62688,
+      "msg": "[RHF][V131] Freed=Shoat; phase=2; pod=False; financed=False; missionLord=True"
+    }
+  ]
+}

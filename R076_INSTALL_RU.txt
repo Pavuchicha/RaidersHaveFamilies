@@ -1,0 +1,4 @@
+R076 — распаковать в корень репозитория GitHub Desktop поверх R075, с заменой файлов.
+Summary: R076: Lead ground rescue turret assaults with active shield melee
+Commit -> Push -> GitHub Actions -> install artifact.
+Подробности docs/NJR_R076_SHIELD_VANGUARD_RU.md. DLL и игровое поведение не проверены.
