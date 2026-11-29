@@ -20,8 +20,10 @@ namespace RaidersHaveFamilies
             internal Pawn Pawn;
             internal string Key;
             internal float Cost, Gain;
+            internal int Tier;
+            internal float Fit;
             internal Func<bool> Apply;
-            internal float Priority => NJRMarketMathR088.Priority(Gain,Cost);
+            internal float Priority => Tier*10000f+(Tier>0?Fit*1000f:0f)+Math.Min(999f,NJRMarketMathR088.Priority(Gain,Cost));
         }
         private sealed class VariantR088
         {
@@ -66,7 +68,7 @@ namespace RaidersHaveFamilies
             if(d.equippedStatOffsets!=null)foreach(StatModifier offset in d.equippedStatOffsets)
             {
                 string name=offset.stat?.defName??"";
-                if(name=="CarryBulk"||name=="CarryWeight")value+=Math.Max(0f,offset.value)*.025f;
+                if(name=="CarryBulk"||name=="CarryWeight")continue; // capacity alone is not combat effectiveness
                 else if(name=="MoveSpeed")value+=offset.value*.12f;
                 else if(name=="ShootingAccuracyPawn"||name=="MeleeHitChance"||name=="MeleeDodgeChance")value+=offset.value*.20f;
             }
@@ -107,9 +109,9 @@ namespace RaidersHaveFamilies
             var packages=all.Where(v=>v.Projectile!=null&&!LauncherR085(v.Def)&&ProjectileBlastR085(v.Projectile)<=0f)
                 .Select(v=>new{Cost=NJRProcurementR085.Price(v.Value+(v.AmmoDef?.BaseMarketValue??0f)*(v.Loaded+v.Reserve)),Utility=WeaponUtilityR088(v,party,v.Loaded+v.Reserve),Fit=PenFitR084(v.Projectile,party)})
                 .Where(v=>v.Cost>0f&&v.Utility>0f).OrderBy(v=>v.Cost).ToList();
-            if(packages.Count==0)return Math.Min(previous,available-core);
+            if(packages.Count==0)return NJRMarketMathR088.ReserveR089(available,core,previous,0f,NJRDefenseSurveyR083.HardArmorR086(party));
             var frontier=packages.Where(v=>v.Cost<=available).ToList();
-            if(frontier.Count==0)return Math.Min(previous,available-core);
+            if(frontier.Count==0)return NJRMarketMathR088.ReserveR089(available,core,previous,0f,NJRDefenseSurveyR083.HardArmorR086(party));
             float baseCost=frontier[0].Cost,baseUtility=frontier[0].Utility;
             // Pareto frontier: a more expensive but worse package is never a reason to reserve money.
             float bestUtility=0f;float bestValue=-1f,bestGear=0f;
@@ -117,7 +119,7 @@ namespace RaidersHaveFamilies
             foreach(var package in frontier)
             {
                 if(package.Utility<=bestUtility+.001f)continue;bestUtility=package.Utility;
-                float upgrade=Math.Max(0f,package.Cost-baseCost);
+                float upgrade=package.Cost; // no imaginary universal baseline sale credit
                 // Include a modest armor/skill/supply allowance in the forecast,
                 // not a hard reservation: the actual market may spend it elsewhere.
                 float per=upgrade+Math.Max(0f,package.Cost*.20f);
@@ -127,9 +129,29 @@ namespace RaidersHaveFamilies
                 if(value>bestValue){bestValue=value;bestGear=available-soldiers*unit;}
             }
             if(bestValue<0f)bestGear=available-core;
-            float reserve=Math.Max(0f,Math.Min(available-core,bestGear));
+            float reserve=NJRMarketMathR088.ReserveR089(available,core,previous,bestGear,NJRDefenseSurveyR083.HardArmorR086(party));
             Log.Message("[NJR][R088][Forecast] available="+available.ToString("F1")+" core="+core.ToString("F1")+" basePackage="+baseCost.ToString("F1")+" baseUtility="+baseUtility.ToString("F3")+" reserve="+reserve.ToString("F1")+" oldReserve="+previous.ToString("F1"));
             return reserve;
+        }
+        // R089: exclude non-tradeable and ceremonial apparel before constructing instances.
+        private static bool MarketLegalR089(ThingDef d)
+        {
+            if(d==null||!d.destroyable)return false;
+            if(d.apparel==null)return true;
+            string n=d.defName??"";
+            if(n.StartsWith("Apparel_Kid",StringComparison.OrdinalIgnoreCase)||
+               n.IndexOf("Crown",StringComparison.OrdinalIgnoreCase)>=0||
+               n.IndexOf("Coronet",StringComparison.OrdinalIgnoreCase)>=0||
+               n=="Apparel_VisageMask"||n=="Apparel_Slicecap")return false;
+            if(Read(d.apparel,"tags") is IEnumerable tags)foreach(object tag in tags)
+            {
+                string t=tag?.ToString()??"";
+                if(t.IndexOf("Royal",StringComparison.OrdinalIgnoreCase)>=0||
+                   t.IndexOf("Ceremonial",StringComparison.OrdinalIgnoreCase)>=0||
+                   t.IndexOf("Child",StringComparison.OrdinalIgnoreCase)>=0||
+                   t.IndexOf("Baby",StringComparison.OrdinalIgnoreCase)>=0)return false;
+            }
+            return true;
         }
         private static List<VariantR088> CatalogR088(RHFStrikeParty party,float maxMarket)
         {
@@ -139,8 +161,8 @@ namespace RaidersHaveFamilies
             foreach(ThingDef d in defs)
             {
                 bool armor=d.apparel!=null;
-                if(d.category!=ThingCategory.Item || !(armor || d.IsRangedWeapon || d.IsMeleeWeapon) || !RegularProcurementR087(d))continue;
-                if(d.IsRangedWeapon && (!Profile(d).Valid || Profile(d).Thrown || party.Drop && LauncherR085(d)))continue;
+                if(d.category!=ThingCategory.Item || !(armor || d.IsRangedWeapon || d.IsMeleeWeapon) || !RegularProcurementR087(d) || !MarketLegalR089(d))continue;
+                if(d.IsRangedWeapon && (d.equipmentType!=EquipmentType.Primary || !Profile(d).Valid || Profile(d).Thrown || party.Drop && LauncherR085(d)))continue;
                 bool shield=d.comps?.Any(c=>ShieldCompR080(c.compClass))==true;
                 if(!TechAllowedR086(d,party,false) && !(shield && !NJRForceCompositionS42.LowTech(party.Faction) && d.techLevel<=TechLevel.Spacer)){techRejected++;continue;}
                 foreach(ThingDef stuff in StuffsR088(d,stuffs,party))
@@ -156,7 +178,7 @@ namespace RaidersHaveFamilies
                             if(quality!=null)quality.SetQuality(q,ArtGenerationContext.Outsider);
                             var v=DescribeR088(t);inspected++;
                             if(!FiniteR088(v.Value)||v.Value<=0f||v.Value>maxMarket)continue;
-                            if(armor){if(v.Sharp>0f||v.Blunt>0f||v.Shield||v.PhysicalShield||v.Utility>0f)result.Add(v);continue;}
+                            if(armor){if(v.Shield||v.PhysicalShield||v.Sharp>=(AmmoType!=null?1f:.10f)||v.Blunt>=(AmmoType!=null?3f:.10f)||v.Utility>0f)result.Add(v);continue;}
                             if(v.Melee){if(v.MeleePower>0f)result.Add(v);continue;}
                             object comp=Ammo(t);
                             if(Read(comp,"UseAmmo") is bool use && use)
@@ -199,7 +221,7 @@ namespace RaidersHaveFamilies
             if(AmmoType!=null && (v.Spread>0f||v.Sway>0f))
                 accuracy=Math.Max(.15f,Math.Min(1f,Math.Max(.25f,v.Sights)/(1f+Math.Max(0f,v.Spread)*distance*.035f+Math.Max(0f,v.Sway)*.18f)));
             float fire=NJRMarketMathR088.Fire(damage,cadence,reach,accuracy,handling,fit);
-            if(!party.Drop)fire+=StructureImpactR082(v.Projectile)*cadence*reach*.20f;
+            if(!party.Drop && !NJRDefenseSurveyR083.HardArmorR086(party))fire+=StructureImpactR082(v.Projectile)*cadence*reach*.20f;
             if(blast>0f)fire=StructureImpactR082(v.Projectile)*cadence*reach*.40f;
             float supply=v.AmmoDef==null?1f:Math.Min(1f,rounds/(float)Math.Max(1,v.Loaded+v.Reserve));
             return (float)Math.Log(1f+Math.Max(0f,fire))*(.15f+.85f*supply);
@@ -308,6 +330,8 @@ namespace RaidersHaveFamilies
             if(v.PhysicalShield&&p.equipment?.Primary!=null&&p.equipment.Primary.def.weaponTags?.Contains("CE_OneHandedWeapon")!=true)return null;
             try
             {
+                object ageFilter=Read(v.Def.apparel,"developmentalStageFilter"),age=Read(p,"DevelopmentalStage");
+                if(ageFilter is Enum && age is Enum && (Convert.ToInt64(ageFilter)&Convert.ToInt64(age))==0)return null;
                 var hasParts=AccessTools.Method(typeof(ApparelUtility),"HasPartsToWear",new[]{typeof(Pawn),typeof(ThingDef)});
                 if(hasParts!=null && hasParts.Invoke(null,new object[]{p,v.Def}) is bool has && !has)return null;
                 var removed=p.apparel.WornApparel.Where(a=>!ApparelUtility.CanWearTogether(a.def,v.Def,p.RaceProps.body)).ToList();
@@ -343,7 +367,7 @@ namespace RaidersHaveFamilies
                 }
             }
         }
-        private static PurchaseR088 BestR088(Pawn p,RHFStrikeParty party,List<VariantR088> catalog,HashSet<string> rejected,int explosiveSlots)
+        private static PurchaseR088 BestR088(Pawn p,RHFStrikeParty party,List<VariantR088> catalog,HashSet<string> rejected,int explosiveSlots,float penetrationFunds=float.MaxValue)
         {
             PurchaseR088 best=null;float funds=MandatoryAvailableR079(party);VariantR088 current=CurrentR088(p);
             bool sapper=RHFTactical.IsBreachAxe(p),primitive=NJRForceCompositionS42.LowTech(party.Faction);
@@ -351,6 +375,9 @@ namespace RaidersHaveFamilies
             float baseline=WeaponUtilityR088(current,party,OwnedRoundsR088(p,current?.AmmoDef));
             if(!meleeRole&&current?.Melee==true)baseline=0f;
             bool invalidExplosive=ExplosiveR085(p)&&(party.Drop||explosiveSlots<1);
+            bool hard=NJRDefenseSurveyR083.HardArmorR086(party)&&!meleeRole;
+            float currentFit=current?.Projectile==null||ProjectileBlastR085(current.Projectile)>0f?0f:PenFitR084(current.Projectile,party);
+            bool directReady=current?.Projectile!=null && !current.Melee && Profile(current.Def).Valid && !Profile(current.Def).Thrown && !LauncherR085(current.Def)&&ProjectileBlastR085(current.Projectile)<=0f && !invalidExplosive;
             if(invalidExplosive)baseline=0f;
             var conflictCache=new Dictionary<ThingDef,List<Apparel>>();
             var armorCache=new Dictionary<Apparel,float>();
@@ -362,9 +389,10 @@ namespace RaidersHaveFamilies
             foreach(VariantR088 v in catalog)
             {
                 if(rejected.Contains(v.Key))continue;
-                float cost,gain;
+                float cost,gain,fit=0f;int tier=0;
                 if(v.Def.apparel!=null)
                 {
+                    if(!MarketLegalR089(v.Def))continue;
                     if(!conflictCache.TryGetValue(v.Def,out var conflicts)){conflicts=ConflictsR088(p,v);conflictCache[v.Def]=conflicts;}
                     if(conflicts==null)continue;
                     cost=NJRProcurementR085.Price(v.Value-conflicts.Sum(a=>a.MarketValue));
@@ -391,15 +419,30 @@ namespace RaidersHaveFamilies
                         cost+=NJRProcurementR085.Price(v.AmmoDef.BaseMarketValue)*Math.Max(0,v.Loaded+v.Reserve-count);
                     }
                     gain=WeaponUtilityR088(v,party,v.Loaded+v.Reserve)-baseline;
+                    bool direct=!v.Melee&&v.Projectile!=null&&!LauncherR085(v.Def)&&ProjectileBlastR085(v.Projectile)<=0f;
+                    if(!v.Melee && direct)
+                    {
+                        fit=PenFitR084(v.Projectile,party);
+                        if(hard && directReady && fit+.001f<currentFit)continue; // no HP downgrade
+                        if(party.Drop && directReady && CloseSuitableR087(current.Def)&&!CloseSuitableR087(v.Def))continue;
+                        if(NJRMarketMathR088.PenetrationUpgradeR089(hard,directReady,currentFit,fit))
+                        {
+                            if(cost>penetrationFunds+.001f)continue;
+                            tier=2; // all useful penetration purchases precede optional training/apparel
+                            gain=Math.Max(.05f,gain)+Math.Max(0f,fit-currentFit)*8f;
+                        }
+                        else if(!directReady){tier=1;gain=Math.Max(.05f,gain)+8f;}
+                        if(current!=null&&v.Def==current.Def&&v.Stuff==current.Stuff&&v.HasQuality&&current.HasQuality&&v.Quality<current.Quality&&fit<=currentFit+.005f)continue;
+                    }
+                    if(hard && directReady && !v.Melee && !direct)continue; // do not trade personal weapon for structural support under armor pressure
                     // Completing a viable combat kit precedes luxury improvements.
                     if(baseline<=.001f&&gain>0f)gain+=8f;
                     if(current!=null && v.Def==current.Def && v.Stuff==current.Stuff && v.Quality==current.Quality && v.AmmoDef==current.AmmoDef)continue;
                 }
                 if(!FiniteR088(cost)||!FiniteR088(gain)||cost>funds+.001f||gain<=.012f)continue;
-                float priority=NJRMarketMathR088.Priority(gain,cost);
-                if(best!=null&&priority<=best.Priority)continue;
                 VariantR088 choice=v;
-                best=new PurchaseR088{Pawn=p,Key=v.Key,Cost=cost,Gain=gain,Apply=()=>choice.Def.apparel!=null?BuyArmorR088(p,party,choice):BuyWeaponR088(p,party,choice)};
+                var offer=new PurchaseR088{Pawn=p,Key=v.Key,Cost=cost,Gain=gain,Tier=tier,Fit=fit,Apply=()=>choice.Def.apparel!=null?BuyArmorR088(p,party,choice):BuyWeaponR088(p,party,choice)};
+                if(best==null||offer.Priority>best.Priority)best=offer;
             }
             object ammoComp=Ammo(p.equipment?.Primary);
             if(!invalidExplosive && current?.AmmoDef!=null && Read(ammoComp,"UseAmmo") is bool use&&use&&p.inventory?.innerContainer!=null)
@@ -438,10 +481,14 @@ namespace RaidersHaveFamilies
             var offers=new Dictionary<Pawn,PurchaseR088>();
             int limit=ExplosiveLimitR085(party,Math.Max(fresh.Count(p=>!RHFTactical.IsBreachAxe(p)),party.Members-party.BreachKits));
             int Explosives()=>party.ExplosiveIssuedR085+fresh.Count(ExplosiveR085);
+            bool fairPass=NJRDefenseSurveyR083.HardArmorR086(party);
             PurchaseR088 FindOffer(Pawn p)
             {
                 int slots=limit-Explosives()+(ExplosiveR085(p)?1:0);
-                var equipment=BestR088(p,party,catalog,rejected[p],slots);
+                float funds=MandatoryAvailableR079(party);
+                int shooters=fairPass?Math.Max(1,fresh.Count(x=>!RHFTactical.IsBreachAxe(x) && !x.WorkTagIsDisabled(WorkTags.Violent) && PenFitR084(CurrentR088(x)?.Projectile,party)<.75f)):1;
+                float capForPenetration=fairPass?funds/shooters:funds;
+                var equipment=BestR088(p,party,catalog,rejected[p],slots,capForPenetration);
                 var training=NJRCombatGenerationR070.TrainingOfferR088(p,party,engineers.Contains(p),rejected[p]);
                 return equipment==null||training!=null&&training.Priority>equipment.Priority?training:equipment;
             }
@@ -455,13 +502,21 @@ namespace RaidersHaveFamilies
             {
                 foreach(Pawn p in fresh)if(offers[p]!=null&&offers[p].Cost>MandatoryAvailableR079(party)+.001f)offers[p]=FindOffer(p);
                 PurchaseR088 best=offers.Values.Where(x=>x!=null).OrderByDescending(x=>x.Priority).FirstOrDefault();
+                if(fairPass && (best==null||best.Tier<2))
+                {
+                    // First spread affordable upgrades; only then consider costly
+                    // remaining upgrades with the shared balance, before luxuries.
+                    fairPass=false;
+                    foreach(Pawn p in fresh)offers[p]=FindOffer(p);
+                    continue;
+                }
                 if(best==null)break;
                 int oldExplosives=Explosives();
                 bool ok=false;try{ok=best.Apply();}catch(Exception e){Log.Warning("[NJR][R088][Reject] "+best.Key+" "+e.Message);}
                 if(ok)successful++;
                 rejected[best.Pawn].Add(best.Key); // successful variants and failed offers are not retried in this market
                 offers[best.Pawn]=FindOffer(best.Pawn);
-                if(Explosives()!=oldExplosives)foreach(Pawn p in fresh)offers[p]=FindOffer(p);
+                if(Explosives()!=oldExplosives||fairPass&&best.Tier>=2)foreach(Pawn p in fresh)offers[p]=FindOffer(p);
             }
             foreach(Pawn p in fresh)
             {
@@ -486,6 +541,18 @@ namespace RaidersHaveFamilies
                     Verb verb=p.equipment.Primary.GetComp<CompEquippable>()?.PrimaryVerb;
                     bool blocked=verb==null||p.apparel?.WornApparel.Any(a=>!a.AllowVerbCast(verb))==true;
                     if(blocked||v?.AmmoDef!=null&&OwnedRoundsR088(p,v.AmmoDef)<=0||!FitsR079(p))Log.Warning("[NJR][R088][FinalInvalid] pawn="+p.LabelShortCap+" blocked="+blocked+" rounds="+OwnedRoundsR088(p,v?.AmmoDef)+" fits="+FitsR079(p));
+                }
+                if(v?.Projectile!=null)
+                {
+                    float bestFit=0f,lowest=float.MaxValue;
+                    foreach(var candidate in catalog)
+                    {
+                        if(candidate.Projectile==null||LauncherR085(candidate.Def)||ProjectileBlastR085(candidate.Projectile)>0f||party.Drop&&CloseSuitableR087(v.Def)&&!CloseSuitableR087(candidate.Def))continue;
+                        float candidateFit=PenFitR084(candidate.Projectile,party);
+                        if(candidateFit>bestFit+.001f){bestFit=candidateFit;lowest=WeaponCostR088(p,candidate);}
+                        else if(Math.Abs(candidateFit-bestFit)<=.001f)lowest=Math.Min(lowest,WeaponCostR088(p,candidate));
+                    }
+                    Log.Message("[NJR][R089][Penetration] pawn="+p.LabelShortCap+" sharp="+Number(Read(v.Projectile.projectile,"armorPenetrationSharp"),Number(Read(v.Projectile.projectile,"armorPenetrationBase"))).ToString("F2")+" blunt="+Number(Read(v.Projectile.projectile,"armorPenetrationBlunt")).ToString("F2")+" fit="+PenFitR084(v.Projectile,party).ToString("F3")+" catalogBestFit="+bestFit.ToString("F3")+" cheapestBestUpgrade="+lowest.ToString("F2")+" left="+MandatoryAvailableR079(party).ToString("F2"));
                 }
                 Log.Message("[NJR][R088][Final] pawn="+p.LabelShortCap+" weapon="+(v?.Key??"none")+" rounds="+OwnedRoundsR088(p,v?.AmmoDef)+" fit="+PenFitR084(v?.Projectile,party).ToString("F3")+" apparel="+string.Join(",",p.apparel?.WornApparel.Select(a=>DescribeR088(a).Key)??Enumerable.Empty<string>())+" shooting="+(p.skills?.GetSkill(SkillDefOf.Shooting)?.Level??0)+" melee="+(p.skills?.GetSkill(SkillDefOf.Melee)?.Level??0));
             }

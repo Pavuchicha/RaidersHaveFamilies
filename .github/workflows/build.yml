@@ -173,6 +173,7 @@ jobs:
           python3 tests/njr_287_r086_fireable_penetration.py
           python3 tests/njr_288_r087_close_quarters.py
           python3 tests/njr_289_r088_joint_procurement.py
+          python3 tests/njr_290_r089_armor_priority.py
       - name: Execute linked R088 market math tests
         run: dotnet run --project tests/R088MarketHarness/R088MarketHarness.csproj -c Release
       - name: Restore RimWorld 1.7 / Harmony 3 references
