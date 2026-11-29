@@ -111,7 +111,7 @@ namespace RaidersHaveFamilies
                 return (Values[i]*(1f-t)+Values[i+1]*t)*(float)Math.Pow(PawnAccuracy,distance);
             }
         }
-        private sealed class SearchState {internal int Last=-999; internal Thing Target; internal IntVec3 Origin,TargetCell;}
+        private sealed class SearchState {internal int Last=-999, LastFailure=-999; internal Thing Target; internal IntVec3 Origin,TargetCell;}
         private static readonly ConditionalWeakTable<Pawn,SearchState> SearchStates=new ConditionalWeakTable<Pawn,SearchState>();
         // Directional cover estimate using actual adjacent game objects.
         // Full walls are handled separately by native line of sight.
@@ -215,6 +215,14 @@ namespace RaidersHaveFamilies
                        !p.CanReach(c,PathEndMode.OnCell,Danger.Deadly))continue;
                     return Order(JobDefOf.Goto,c,90);
                 }
+            if(now-state.LastFailure>=180)
+            {
+                state.LastFailure=now;
+                Log.Message("[NJR][R086][NoFirePosition] pawn="+p.LabelShortCap+" weapon="+p.equipment.Primary.def.defName+
+                    " target="+target.LabelShortCap+" distance2="+(p.Position-target.Position).LengthHorizontalSquared+
+                    " native="+CanFireFrom(p,p.Position,target)+" unsafe="+RHFRescueFireDisciplineV136.UnsafeLine(op,p,target)+
+                    " los="+GenSight.LineOfSight(p.Position,target.Position,p.Map)+" slots="+cells.Count+" dry="+NJRGroundKitR073.Dry(p));
+            }
             return null;
         }
         // Scoped native reaction adapter. Leave ordinary raids and CE reload,

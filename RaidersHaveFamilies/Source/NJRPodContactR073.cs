@@ -94,7 +94,8 @@ namespace RaidersHaveFamilies
                         if(!Active(p,map) || op.Freed?.Contains(p)==true || p.carryTracker?.CarriedThing is Pawn ||
                            RHFCombatPlannerV125.IsCombatEmergencyJob(p) || NJRRescueFirebreakR034.NativeSuppression(p)==true)continue;
                         Job j=p.jobs?.curJob;
-                        if(j!=null && (j.def==JobDefOf.Wait || j.def==JobDefOf.Wait_Combat))
+                        if(j!=null && (j.def==JobDefOf.Wait || j.def==JobDefOf.Wait_Combat ||
+                           j.def.defName=="Wait_MaintainPosture" && NJRRescueFirebreakR034.NativeSuppression(p)==false))
                             p.jobs.EndCurrentJob(JobCondition.InterruptForced,false);
                     }
                 }

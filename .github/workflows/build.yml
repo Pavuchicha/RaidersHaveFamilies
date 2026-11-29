@@ -170,6 +170,7 @@ jobs:
           python3 tests/njr_284_r083_adaptive_weapons.py
           python3 tests/njr_285_r084_penetration_core.py
           python3 tests/njr_286_r085_equipment_policy.py
+          python3 tests/njr_287_r086_fireable_penetration.py
       - name: Restore RimWorld 1.7 / Harmony 3 references
         run: dotnet restore RaidersHaveFamilies/Source/RaidersHaveFamilies.csproj
       - name: Compile mod DLL (fail on errors)

@@ -387,6 +387,12 @@ namespace RaidersHaveFamilies
                pawn.GetPosture()!=PawnPosture.Standing &&
                !NJRRescueFirebreakR034.RecoveredPosture(pawn))return true;
             string name = pawn.jobs?.curJob?.def?.defName ?? "";
+            if(name.IndexOf("MaintainPosture",StringComparison.OrdinalIgnoreCase)>=0 &&
+               NJRRescueFirebreakR034.NativeSuppression(pawn)==false)
+            {
+                RHFOperation mission=RHFRescueFireDisciplineV136.RescueFor(pawn);
+                if(NJRPodContactR073.Fighting(mission))return false;
+            }
             return name.IndexOf("Suppress",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("TakeCover",StringComparison.OrdinalIgnoreCase)>=0 ||
                 name.IndexOf("RunForCover",StringComparison.OrdinalIgnoreCase)>=0 ||

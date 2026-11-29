@@ -538,6 +538,63 @@ namespace RaidersHaveFamilies
             Refresh(p);
         }
         internal static bool ProtectedHeavy(RHFStrikeParty party,Pawn pawn)=>Ground(party) && !NJRForceCompositionS42.LowTech(party.Faction) && Heavy(pawn?.equipment?.Primary?.def);
+        internal static bool PhysicalShieldR086(Type type)
+        {
+            for(Type t=type;t!=null;t=t.BaseType)
+                if(t.FullName=="CombatExtended.Apparel_Shield")return true;
+            return false;
+        }
+        internal static void RemoveBlockingApparelR086(Pawn p,bool beforeProcurement=false)
+        {
+            if(p?.apparel==null || p.Spawned || p.IsWorldPawn() || p.equipment?.Primary?.def?.IsRangedWeapon!=true)return;
+            Verb verb=p.equipment.Primary.GetComp<CompEquippable>()?.PrimaryVerb;
+            foreach(Apparel a in p.apparel.WornApparel.ToList())
+            {
+                bool blocked=beforeProcurement && PhysicalShieldR086(a.GetType());
+                if(verb!=null)try{blocked|=!a.AllowVerbCast(verb);}catch(Exception ex)
+                {Log.Warning("[NJR][R086][ApparelProbe] "+a.def.defName+" "+ex.Message);}
+                if(!blocked)continue;
+                if(NJRAdaptiveLoadoutsS42.RequiredR079(p,a))
+                {Log.Warning("[NJR][R086][RequiredBlocksFire] pawn="+p.LabelShortCap+" apparel="+a.def.defName);continue;}
+                p.apparel.Remove(a);
+                if(!p.apparel.WornApparel.Contains(a))
+                {
+                    Log.Message("[NJR][R086][RemoveBlockingApparel] pawn="+p.LabelShortCap+" apparel="+a.def.defName+" weapon="+p.equipment.Primary.def.defName);
+                    if(!a.Destroyed)a.Destroy();
+                }
+            }
+            Refresh(p);
+        }
+        // Permit paid specialist imports one tech tier above Industrial only
+        // against observed heavy armor; never waive the cost or primitive policy.
+        private static bool TechAllowedR086(ThingDef d,RHFStrikeParty party,bool heavy)
+        {
+            if(d.techLevel<=party.Faction.def.techLevel)return true;
+            return !heavy && !NJRForceCompositionS42.LowTech(party.Faction) && party.Faction.def.techLevel==TechLevel.Industrial &&
+                d.techLevel==TechLevel.Spacer && party.Role==(int)RHFStrikeRole.Rescue && NJRDefenseSurveyR083.HardArmorR086(party);
+        }
+        private static float AffordableFitR086(ThingDef def,RHFStrikeParty party,float ammoFunds,bool allowExplosive)
+        {
+            if(def==null)return -1f;
+            float best=-1f;bool linked=false;
+            if(def.comps!=null)foreach(CompProperties props in def.comps)
+                if(Read(Read(props,"ammoSet"),"ammoTypes") is IEnumerable links)
+                {
+                    linked=true;int mag=Math.Max(1,Integer(Read(props,"magazineSize"),1));
+                    foreach(object link in links)
+                    {
+                        ThingDef ammo=Read(link,"ammo") as ThingDef,proj=Read(link,"projectile") as ThingDef;
+                        if(ammo==null || ammo.BaseMarketValue<=0f || ammo.stackLimit<=0 || !Damaging(proj) ||
+                            !allowExplosive && ProjectileBlastR085(proj)>0f ||
+                            NJRProcurementR085.Price(ammo.BaseMarketValue)*(mag+ReserveRoundsR084(ammo,mag,false))>ammoFunds)continue;
+                        best=Math.Max(best,PenFitR084(proj,party));
+                    }
+                }
+            if(!linked && def.Verbs!=null)foreach(VerbProperties v in def.Verbs)
+                if(v!=null && !v.IsMeleeAttack && Damaging(v.defaultProjectile) && (allowExplosive || ProjectileBlastR085(v.defaultProjectile)<=0f))
+                    best=Math.Max(best,PenFitR084(v.defaultProjectile,party));
+            return best;
+        }
         private static bool IssueWeapon(Pawn p,RHFStrikeParty party,bool heavy,float allowance,bool repair=false,bool longOnly=false,bool allowExplosive=false,bool economical=false)
         {
             ThingWithComps old=p.equipment?.Primary;if(p?.equipment==null || RHFTactical.IsBreachAxe(p) || p.WorkTagIsDisabled(WorkTags.Violent) || (!repair && old?.def?.IsRangedWeapon!=true))return false;
@@ -556,13 +613,16 @@ namespace RaidersHaveFamilies
             // outside the ordinary soldier's weapon tags; prefer native tags.
             var pool=heavy?HeavyDefsR078():repair || !NJRForceCompositionS42.LowTech(party.Faction)?FactionWeaponsR079(p,party,tagged):tagged;
             if(!heavy && !NJRForceCompositionS42.LowTech(party.Faction))
-                pool=pool.Concat(ground && longOnly?LongGunsR083():DirectGunsR084()).Distinct().ToList();
+                pool=pool.Concat(DirectGunsR084()).Concat(ground && longOnly?LongGunsR083():Enumerable.Empty<ThingDef>()).Distinct().ToList();
             if(!allowExplosive && ExplosiveR085(p))currentScore=-1f;
-            var candidates=pool.Where(d=>(allowExplosive || !LauncherR085(d)) && d!=old?.def && d.techLevel<=party.Faction.def.techLevel && NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))<=limit)
-                .Select(d=>new {Def=d,Score=PairScoreR083(d,party,heavy,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),allowExplosive:allowExplosive)})
+            bool prioritizeFit=!heavy && NJRDefenseSurveyR083.HardArmorR086(party);
+            float currentFit=Math.Max(PenFitR084(currentProjectile,party),AffordableFitR086(old?.def,party,limit,false));
+            var candidates=pool.Where(d=>(allowExplosive || !LauncherR085(d)) && d!=old?.def && TechAllowedR086(d,party,heavy) && NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))<=limit)
+                .Select(d=>new {Def=d,Score=PairScoreR083(d,party,heavy,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),allowExplosive:allowExplosive),Fit=AffordableFitR086(d,party,Math.Max(0f,limit-NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))),allowExplosive)})
                 .Where(x=>(!longOnly || Profile(x.Def).Range>=32f) && x.Score>0f &&
-                    (x.Score>Math.Max(0f,currentScore)*1.03f || ground && !heavy && Profile(old?.def).Range<32f && Profile(x.Def).Range>=32f && x.Score>=Math.Max(0f,currentScore)*.85f))
-                .OrderByDescending(x=> x.Score*(tagged.Contains(x.Def)?1.02f:1f)*(ground && !heavy && Profile(x.Def).Range>=32f?1.25f:1f) * NJRDefenseSurveyR083.Variety(party,x.Def,heavy,Profile(x.Def).Blast>=1f) /
+                    (!prioritizeFit || currentScore<0f || x.Fit>=currentFit-.02f) &&
+                    (prioritizeFit && x.Fit>currentFit+.02f || x.Score>Math.Max(0f,currentScore)*1.03f || ground && !heavy && Profile(old?.def).Range<32f && Profile(x.Def).Range>=32f && x.Score>=Math.Max(0f,currentScore)*.85f))
+                .OrderByDescending(x=>prioritizeFit?(int)Math.Floor(x.Fit*50f):0).ThenByDescending(x=> x.Score*(tagged.Contains(x.Def)?1.02f:1f)*(ground && !heavy && Profile(x.Def).Range>=32f?1.25f:1f) * NJRDefenseSurveyR083.Variety(party,x.Def,heavy,Profile(x.Def).Blast>=1f) /
                     (1f+(float)Math.Sqrt(NJRProcurementR085.Price(x.Def.BaseMarketValue-(old?.MarketValue??0f)))*.006f)).Select(x=>x.Def).ToList();
             if(economical)candidates=candidates.OrderBy(d=>NJRProcurementR085.Price(d.BaseMarketValue-(old?.MarketValue??0f))).ToList();
             Log.Message("[NJR][R084][Candidates] pawn="+p.LabelShortCap+" heavy="+heavy+" long="+longOnly+" explosives="+allowExplosive+
@@ -572,9 +632,12 @@ namespace RaidersHaveFamilies
                 Log.Message("[NJR][R084][SupportCatalog] "+string.Join(",",pool.Select(d=>new{Def=d,Score=PairScoreR083(d,party,true)})
                     .Where(x=>x.Score>0f).OrderByDescending(x=>x.Score).Take(12).Select(x=>x.Def.defName+":"+x.Def.techLevel+":"+
                         x.Def.BaseMarketValue.ToString("F0")+":"+x.Score.ToString("F1"))));
+            if(prioritizeFit)Log.Message("[NJR][R086][PenetrationCatalog] pawn="+p.LabelShortCap+" currentFit="+currentFit.ToString("F3")+
+                " candidates="+string.Join(",",pool.Where(d=>TechAllowedR086(d,party,heavy) && !LauncherR085(d)).Select(d=>new{Def=d,Fit=AffordableFitR086(d,party,float.MaxValue,false)})
+                    .OrderByDescending(x=>x.Fit).Take(8).Select(x=>x.Def.defName+":"+x.Fit.ToString("F3")+":"+x.Def.BaseMarketValue.ToString("F0"))));
             foreach(ThingDef def in candidates)
             {
-                if(def.techLevel>party.Faction.def.techLevel || NJRProcurementR085.Price(def.BaseMarketValue-(old?.MarketValue??0f))>limit)continue;
+                if(!TechAllowedR086(def,party,heavy) || NJRProcurementR085.Price(def.BaseMarketValue-(old?.MarketValue??0f))>limit)continue;
                 ThingWithComps weapon=null;Thing stack=null;float bill=0f;bool installed=false,added=false,committed=false;
                 var removedAmmo=new List<Thing>();
                 try
@@ -769,7 +832,7 @@ namespace RaidersHaveFamilies
                                 Log.Message("[NJR][R082][PruneRoleCargo] pawn="+p.LabelShortCap+" item="+held.def.defName+" count="+held.stackCount);
                                 p.inventory.innerContainer.Remove(held);held.Destroy();
                             }
-                    PruneUnmatchedAmmoR079(p);NJRAdaptiveLoadoutsS42.PruneUtilityR079(p);Refresh(p);
+                    PruneUnmatchedAmmoR079(p);NJRAdaptiveLoadoutsS42.PruneUtilityR079(p);RemoveBlockingApparelR086(p,true);Refresh(p);
                 }
                 catch(Exception e){Log.Warning("[NJR][R079][Prune] "+e.Message);}
             }
@@ -828,7 +891,7 @@ namespace RaidersHaveFamilies
                         Log.Warning("[NJR][R079][InvalidPrimary] "+p.LabelShortCap+" "+(primary?.defName??"none")+" no affordable faction firearm");
                 }
             }
-            if(advanced)foreach(Pawn p in fresh)
+            if(advanced && !NJRDefenseSurveyR083.HardArmorR086(party))foreach(Pawn p in fresh)
                 if(p.equipment?.Primary?.def?.IsMeleeWeapon==true && (ground || p.thingIDNumber%4!=0))
                     try{if(!Shield(p,party))Log.Message("[NJR][R073][Shield] unavailable for "+p.LabelShortCap);}catch(Exception ex){Log.Warning("[NJR][R073][Shield] "+ex.Message);}
             if(advanced)
@@ -922,6 +985,9 @@ namespace RaidersHaveFamilies
             if(AmmoType!=null)foreach(Pawn p in fresh)
                 if(p.equipment?.Primary?.def?.IsRangedWeapon==true && HasDamagingProfile(p.equipment.Primary.def))
                     TryReserveAmmo(p,party,Math.Max(12,Magazine(p)*3),Math.Max(12,Magazine(p)*2),minimum:true);
+            if(advanced && NJRDefenseSurveyR083.HardArmorR086(party))foreach(Pawn p in fresh)
+                if(p.equipment?.Primary?.def?.IsMeleeWeapon==true && (ground || p.thingIDNumber%4!=0))
+                    try{Shield(p,party);}catch(Exception ex){Log.Warning("[NJR][R086][Shield] "+ex.Message);}
             if(advanced)
             {
                 float armorPool=Available(party)*0.65f;
@@ -979,6 +1045,7 @@ namespace RaidersHaveFamilies
                         {p.inventory.innerContainer.Remove(stack);stack.Destroy();}
                     Refresh(p);
                 }
+                RemoveBlockingApparelR086(p);
                 ThingDef def=p.equipment?.Primary?.def;object comp=Ammo(p.equipment?.Primary);
                 ThingDef ammo=Read(comp,"CurrentAmmo") as ThingDef;ThingDef projectile=Read(comp,"CurAmmoProjectile") as ThingDef;
                 if(def?.IsRangedWeapon!=true)continue;

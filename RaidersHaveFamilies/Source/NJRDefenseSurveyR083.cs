@@ -56,6 +56,11 @@ namespace RaidersHaveFamilies
         // Compare protected hit zones, not naked fingers/tails versus armor.
         // Coverage-weighted penetration adequacy is a procurement heuristic,
         // not a claim about exact CE post-armor injury probability.
+        internal static bool HardArmorR086(RHFStrikeParty party)
+        {
+            return party!=null && Surveys.TryGetValue(party,out Survey survey) &&
+                survey.Samples.Any(x=>x.Sharp>=20f || x.Blunt>=60f);
+        }
         internal static float PenetrationFitR084(RHFStrikeParty party,bool ce,bool bluntDamage,float sharp,float blunt)
         {
             if(party==null || !Surveys.TryGetValue(party,out Survey s) || s.Samples.Count==0)return 1f;

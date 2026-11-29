@@ -1,0 +1,81 @@
+{
+  "events": 3537,
+  "revision": "R085",
+  "logs": [
+    "2026-11-29 18:23:24.814  INFO [Verse] [NJR][R059][Budget] faction=Совет Пагла allocated=1752.9 supplies=114.6 animals=0.0 gear=228.7 podAndSeals=798.0 native=611.6",
+    "2026-11-29 18:23:24.818  INFO [Verse] [NJR][R083][Survey] defenders=5 sharpMax=49.00 bluntMax=105.00",
+    "2026-11-29 18:23:25.213  INFO [Verse] [NJR][R083][Kit] pawn=Глевукогг weapon=Gun_Revolver range=12 ammo=Ammo_44Magnum_AP sharp=12 blunt=23.28 fit=0.207 blast=0.0",
+    "2026-11-29 18:23:25.214  INFO [Verse] [NJR][R083][Kit] pawn=Porcine weapon=Gun_Revolver range=12 ammo=Ammo_44Magnum_AP sharp=12 blunt=23.28 fit=0.207 blast=0.0",
+    "2026-11-29 18:23:25.214  INFO [Verse] [NJR][R083][Kit] pawn=Пигиз weapon=Gun_BoltActionRifle range=55 ammo=Ammo_303British_Sabot sharp=23 blunt=86.72 fit=0.404 blast=0.0",
+    "2026-11-29 18:23:25.214  INFO [Verse] [NJR][R083][Kit] pawn=Bonegrind weapon=Gun_LMG range=62 ammo=Ammo_303British_Sabot sharp=23 blunt=86.72 fit=0.404 blast=0.0",
+    "2026-11-29 18:23:25.215  INFO [Verse] [NJR][R085][Doctrine] drop=True direct=4 explosives=0 limit=0 factor=0.70",
+    "2026-11-29 18:23:25.215  INFO [Verse] [NJR][R079][RosterKit] total=5 guns=4 axes=1 heavy=0 shields=0 gearLeft=0.0 trainingReserve=97.0",
+    "2026-11-29 18:23:29.823  INFO [Verse] [NJR][R079][FinalKit] pawn=Peach primary=MeleeWeapon_BreachAxe apparel=Apparel_Pants,Apparel_CollarShirt,Apparel_GasMask,Apparel_ArmorRecon,Apparel_AdvancedHelmet inventory=MealSimple:2,MedicineIndustrial:18 gearLeft=0.0 profileLeft=81.0",
+    "2026-11-29 18:23:30.062  INFO [Verse] [NJR][R079][FinalKit] pawn=Porcine primary=Gun_Revolver apparel=Apparel_BasicShirt,Apparel_Pants,CE_Apparel_GasMask,Apparel_Parka,Apparel_BowlerHat inventory=MealFine:3,Ammo_44Magnum_AP:18 gearLeft=0.0 profileLeft=65.0",
+    "2026-11-29 18:23:30.073  INFO [Verse] [NJR][R079][FinalKit] pawn=Глевукогг primary=Gun_Revolver apparel=Apparel_Pants,Apparel_BasicShirt,Apparel_Parka,Apparel_Tuque inventory=MealSimple:3,MeleeWeapon_Knife:1,Ammo_44Magnum_AP:18 gearLeft=0.0 profileLeft=49.0",
+    "2026-11-29 18:23:30.234  INFO [Verse] [NJR][R079][FinalKit] pawn=Bonegrind primary=Gun_LMG apparel=Apparel_CollarShirt,Apparel_FlakPants,Apparel_GasMask,Apparel_Parka,CE_Apparel_Backpack,CE_Apparel_BallisticShield,Apparel_Tuque inventory=MealFine:3,WakeUp:3,Yayo:1,MeleeWeapon_Knife:1,Ammo_303British_Sabot:150,MedicineIndustrial:2 gearLeft=0.0 profileLeft=25.0",
+    "2026-11-29 18:23:30.283  INFO [Verse] [NJR][R079][FinalKit] pawn=Пигиз primary=Gun_BoltActionRifle apparel=Apparel_CollarShirt,Apparel_GasMask,Apparel_ArmorRecon,CE_Apparel_Backpack,Apparel_BowlerHat inventory=MealSimple:3,Psycho:1,MeleeWeapon_Knife:1,Ammo_Flare:2,CE_Weapon_GrenadeFlashbang:2,Ammo_303British_Sabot:30 gearLeft=0.0 profileLeft=1.0",
+    "2026-11-29 18:24:19.178  INFO [Verse] [NJR][R059][Budget] faction=Совет Пагла allocated=1752.4 supplies=114.5 animals=0.0 gear=228.6 podAndSeals=798.0 native=611.3",
+    "2026-11-29 18:24:19.178  INFO [Verse] [NJR][R083][Survey] defenders=5 sharpMax=49.00 bluntMax=105.00",
+    "2026-11-29 18:24:19.277  INFO [Verse] [NJR][R083][Kit] pawn=Hog weapon=Gun_BoltActionRifle range=55 ammo=Ammo_303British_Sabot sharp=23 blunt=86.72 fit=0.404 blast=0.0",
+    "2026-11-29 18:24:19.278  INFO [Verse] [NJR][R083][Kit] pawn=Бу-Пикопп weapon=Gun_Revolver range=12 ammo=Ammo_44Magnum_AP sharp=12 blunt=23.28 fit=0.207 blast=0.0",
+    "2026-11-29 18:24:19.278  INFO [Verse] [NJR][R083][Kit] pawn=Trev weapon=Gun_AssaultRifle range=55 ammo=Ammo_556x45mmNATO_Sabot sharp=21 blunt=44.18 fit=0.375 blast=0.0",
+    "2026-11-29 18:24:19.278  INFO [Verse] [NJR][R083][Kit] pawn=Hayball weapon=Gun_AssaultRifle range=55 ammo=Ammo_556x45mmNATO_Sabot sharp=21 blunt=44.18 fit=0.375 blast=0.0",
+    "2026-11-29 18:24:19.278  INFO [Verse] [NJR][R085][Doctrine] drop=True direct=4 explosives=0 limit=0 factor=0.70",
+    "2026-11-29 18:24:19.278  INFO [Verse] [NJR][R079][RosterKit] total=5 guns=4 axes=1 heavy=0 shields=1 gearLeft=0.0 trainingReserve=0.6",
+    "2026-11-29 18:24:23.697  INFO [Verse] [NJR][R079][FinalKit] pawn=Бу-Пикопп primary=Gun_Revolver apparel=Apparel_Pants,Apparel_CollarShirt,Apparel_Parka,Apparel_Tuque inventory=MealSurvivalPack:3,MeleeWeapon_Knife:1,Ammo_44Magnum_AP:18 gearLeft=0.0 profileLeft=0.6",
+    "2026-11-29 18:24:23.706  INFO [Verse] [NJR][R079][FinalKit] pawn=Полпап primary=MeleeWeapon_BreachAxe apparel=Apparel_Pants,Apparel_Parka,CE_Apparel_Backpack,CE_Apparel_BallisticShield,Apparel_ShieldBelt inventory=MealSimple:3,Psycho:1,Neutroamine:55 gearLeft=0.0 profileLeft=0.6",
+    "2026-11-29 18:24:23.732  INFO [Verse] [NJR][R079][FinalKit] pawn=Hayball primary=Gun_AssaultRifle apparel=Apparel_Pants,Apparel_BasicShirt,Apparel_GasMask,Apparel_ArmorRecon,CE_Apparel_TacVest,CE_Apparel_BallisticShield,Apparel_BowlerHat inventory=MealSimple:3,MeleeWeapon_Knife:1,Ammo_556x45mmNATO_Sabot:90 gearLeft=0.0 profileLeft=0.6",
+    "2026-11-29 18:24:23.874  INFO [Verse] [NJR][R079][FinalKit] pawn=Hog primary=Gun_BoltActionRifle apparel=Apparel_GasMask,Apparel_ArmorRecon,CE_Apparel_TacVest,CE_Apparel_BallisticShield,Apparel_CowboyHat inventory=MealFine:3,GoJuice:1,MeleeWeapon_Knife:1,Ammo_303British_Sabot:30,MedicineIndustrial:2 gearLeft=0.0 profileLeft=0.6",
+    "2026-11-29 18:24:24.053  INFO [Verse] [NJR][R079][FinalKit] pawn=Trev primary=Gun_AssaultRifle apparel=Apparel_Pants,Apparel_BasicShirt,Apparel_Parka inventory=MealSurvivalPack:3,Ammo_556x45mmNATO_Sabot:90 gearLeft=0.0 profileLeft=0.6"
+  ],
+  "casts": {
+    "Hog": 0,
+    "Hayball": 0,
+    "Trev": 12,
+    "Бу-Пикопп": 4,
+    "Полпап": 0
+  },
+  "jobs": {
+    "Hog": {
+      "Carried": 2,
+      "Wait_MaintainPosture": 2,
+      "Ingest": 2,
+      "None": 14,
+      "Goto": 1,
+      "Wait": 15
+    },
+    "Hayball": {
+      "Carried": 2,
+      "Wait_MaintainPosture": 4,
+      "Wait": 17,
+      "None": 12,
+      "Goto": 1,
+      "Wait_Downed": 1
+    },
+    "Trev": {
+      "Carried": 2,
+      "Wait_MaintainPosture": 4,
+      "Goto": 4,
+      "None": 1,
+      "AttackStatic": 4,
+      "ReloadWeapon": 1
+    },
+    "Бу-Пикопп": {
+      "Carried": 2,
+      "Wait_MaintainPosture": 2,
+      "Wait_Combat": 2,
+      "None": 1,
+      "AttackStatic": 1,
+      "Wait_Downed": 3,
+      "Flee": 1
+    },
+    "Полпап": {
+      "Carried": 2,
+      "Wait_MaintainPosture": 282,
+      "Ingest": 2,
+      "None": 1,
+      "AttackMelee": 280
+    }
+  }
+}

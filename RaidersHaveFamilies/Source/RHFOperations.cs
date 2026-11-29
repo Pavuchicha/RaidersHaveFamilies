@@ -943,6 +943,7 @@ namespace RaidersHaveFamilies
                     if(party.Role==(int)RHFStrikeRole.Rescue && RHFMod.Settings?.RoleEquipment==true)
                         party.SupplyBudget=Math.Max(party.SupplyBudget,Math.Min(RHFTactical.SapperPriceR069(),
                             Math.Max(0f,party.Points-rosterFloor-party.PodCostR060)));
+                    NJRDefenseSurveyR083.Capture(map,party);
                     NJRForceCompositionS42.Reserve(op,party);
                     effectivePoints = party.Points - party.SupplyBudget - party.AnimalBudgetS42 -
                         party.LoadoutBudgetS42 - party.PodCostR060;
@@ -1117,6 +1118,7 @@ namespace RaidersHaveFamilies
                         reserve.SupplyBudget = RHFMod.Settings?.RoleEquipment == true ?
                             Mathf.Min(300f, reserve.Points * 0.12f) : 0f;
                         reserve.SupplyBudget=Mathf.Min(reserve.SupplyBudget,Mathf.Max(0f,reserve.Points-reserveCore));
+                        NJRDefenseSurveyR083.Capture(map,reserve);
                         NJRForceCompositionS42.Reserve(op,reserve);
                         var parms=new IncidentParms { target=map, faction=alternate,
                             points=Mathf.Max(1f,reserve.Points-reserve.SupplyBudget-

@@ -145,6 +145,8 @@ namespace RaidersHaveFamilies
                 Apparel candidate=null;
                 try
                 {
+                    if(pawn.equipment?.Primary?.def?.IsRangedWeapon==true &&
+                        (NJRGroundKitR073.PhysicalShieldR086(armor.thingClass) || armor.comps?.Any(c=>NJRGroundKitR073.ShieldCompR080(c.compClass))==true))continue;
                     var hasParts=AccessTools.Method(typeof(ApparelUtility),"HasPartsToWear",new[]{typeof(Pawn),typeof(ThingDef)});
                     if(hasParts!=null && hasParts.Invoke(null,new object[]{pawn,armor}) is bool can && !can)continue;
                     var removed=new List<Apparel>();
