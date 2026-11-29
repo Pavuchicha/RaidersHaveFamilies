@@ -169,7 +169,7 @@ namespace RaidersHaveFamilies
             // Preserve all pawnkind/faction-generated guns, armor, weapons and CE ammo.
             // Only when an otherwise combat-capable humanlike is *completely unarmed*,
             // try a melee fallback that shares its faction-specific PawnKind weapon tags.
-            if (pawn.equipment?.Primary == null && pawn.equipment != null &&
+            if (!NJRCombatGenerationR070.PreparedR079(pawn) && pawn.equipment?.Primary == null && pawn.equipment != null &&
                 pawn.RaceProps.ToolUser && pawn.health?.capacities != null &&
                 pawn.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation))
                 TryFactionMeleeFallback(pawn);

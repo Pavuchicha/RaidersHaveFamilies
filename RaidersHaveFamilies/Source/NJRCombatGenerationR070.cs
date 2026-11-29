@@ -14,7 +14,7 @@ using RimWorld.Planet;
 
 namespace RaidersHaveFamilies
 {
-    internal static class NJRCombatGenerationR070
+    internal static partial class NJRCombatGenerationR070
     {
         private sealed class Profile {internal bool Engineer,Applied; internal float Quota;}
         private static readonly ConditionalWeakTable<Pawn,Profile> Profiles=new ConditionalWeakTable<Pawn,Profile>();
@@ -61,6 +61,15 @@ namespace RaidersHaveFamilies
                     if(actual>=desired)break;
                     if(!RHFTactical.IsBreachAxe(p) && RHFTactical.IssueBreachAxe(p,party))actual++;
                 }
+            }
+            if(RHFMod.Settings?.RoleEquipment==true)
+            {
+                var candidates=fresh.Where(p=>!RHFTactical.IsBreachAxe(p)&&Engineer(p)).OrderByDescending(p=>Skill(p,SkillDefOf.Construction)).ToList();
+                int count=(party.Drop && op.TryPod && party.Role==(int)RHFStrikeRole.Rescue || party.Siege)?Math.Min(candidates.Count,pawns.Count>=7?3:2):0;
+                var builders=new HashSet<Pawn>(candidates.Take(count));
+                NJRGroundKitR073.JointPrepareR088(party,fresh,builders);
+                foreach(Pawn p in fresh)Profiles.Add(p,new Profile{Engineer=builders.Contains(p),Applied=true,Quota=0f});
+                return;
             }
             NJRGroundKitR073.Prepare(party,fresh);
             if(!NJRForceCompositionS42.LowTech(party.Faction) && party.Points>=4500f)
@@ -139,7 +148,11 @@ namespace RaidersHaveFamilies
         private static int SapperRank(Pawn p)=>(p.equipment?.Primary?.def?.IsMeleeWeapon==true?1000:0)+Skill(p,SkillDefOf.Melee)*25-Skill(p,SkillDefOf.Construction)*50;
         internal static void MarkSupplement(RHFOperation op,RHFStrikeParty party,Pawn pawn)
         {if(op!=null && Fresh(pawn,party) && !Profiles.TryGetValue(pawn,out _))
-            {NJRGroundKitR073.Prepare(party,new List<Pawn>{pawn});Profiles.Add(pawn,new Profile{Quota=0f});}}
+            {
+                if(RHFMod.Settings?.RoleEquipment==true)
+                {NJRGroundKitR073.JointPrepareR088(party,new List<Pawn>{pawn},new HashSet<Pawn>());Profiles.Add(pawn,new Profile{Quota=0f,Applied=true});}
+                else Profiles.Add(pawn,new Profile{Quota=0f});
+            }}
         internal static bool PreparedR079(Pawn pawn)=>pawn!=null && Profiles.TryGetValue(pawn,out _);
         internal static void ReprofileSapperR079(Pawn pawn,RHFStrikeParty party)
         {
@@ -313,6 +326,56 @@ namespace RaidersHaveFamilies
                 kept++;
                 if(paid){Charge(party,plan,35f);extra++;}
             }
+        }
+        internal static NJRGroundKitR073.PurchaseR088 TrainingOfferR088(Pawn pawn,RHFStrikeParty party,bool engineer,HashSet<string> rejected)
+        {
+            if(pawn.skills==null)return null;
+            float funds=Math.Max(0f,party.LoadoutBudgetS42-party.LoadoutSpentS42);
+            bool ranged=pawn.equipment?.Primary?.def?.IsRangedWeapon==true;
+            var main=ranged?SkillDefOf.Shooting:SkillDefOf.Melee;
+            var skills=new List<SkillDef>{main};if(engineer)skills.Add(SkillDefOf.Construction);
+            NJRGroundKitR073.PurchaseR088 best=null;
+            foreach(SkillDef def in skills)
+            {
+                SkillRecord rec=pawn.skills.GetSkill(def);if(rec==null||rec.TotallyDisabled)continue;
+                int level=rec.Level,ceiling=ExtendedSkills()?32:20;
+                if(level>=ceiling)continue;
+                string key="skill:"+def.defName+":"+level;
+                float cost=8f+.6f*level;
+                float gain=(def==SkillDefOf.Construction?(level<6?5f:1.6f):1.1f)/(4f+level);
+                if(cost>funds||rejected.Contains(key))continue;
+                SkillDef chosen=def;int before=level;float price=cost;
+                var option=new NJRGroundKitR073.PurchaseR088{Pawn=pawn,Key=key,Cost=cost,Gain=gain,Apply=()=>
+                {
+                    if(price>party.LoadoutBudgetS42-party.LoadoutSpentS42||Skill(pawn,chosen)!=before)return false;
+                    int actual=SetSkill(pawn,chosen,before+1);if(actual!=before+1){SetSkill(pawn,chosen,before);return false;}
+                    party.ProfileSpentR070+=price;party.ProfileBudgetR070=party.ProfileSpentR070;party.LoadoutSpentS42+=price;
+                    Log.Message("[NJR][R088][Buy] pawn="+pawn.LabelShortCap+" type=skill key="+chosen.defName+" level="+actual+" paid="+price.ToString("F2"));return true;
+                }};
+                if(best==null||option.Priority>best.Priority)best=option;
+            }
+            var set=pawn.story?.traits;
+            if(set==null)return best;
+            // Native trait slots are not erased. Each additional compatible trait is a paid purchase.
+            foreach(Candidate c in Candidates(ranged,engineer))
+            {
+                if(set.allTraits.Any(t=>Conflict(c.Def,t.def)))continue;
+                if(Read(c.Def,"disabledWorkTags") is WorkTags tags&&(tags&(WorkTags.Violent|WorkTags.ManualDumb|WorkTags.ManualSkilled))!=0)continue;
+                string key="trait:"+c.Def.defName+":"+c.Degree;
+                float cost=35f*(1f+.20f*set.allTraits.Count);
+                if(cost>funds||rejected.Contains(key))continue;
+                Candidate chosen=c;float price=cost;
+                var option=new NJRGroundKitR073.PurchaseR088{Pawn=pawn,Key=key,Cost=cost,Gain=(float)Math.Log(1f+c.Score)*.55f,Apply=()=>
+                {
+                    if(price>party.LoadoutBudgetS42-party.LoadoutSpentS42||set.allTraits.Any(t=>Conflict(chosen.Def,t.def)))return false;
+                    var trait=new Trait(chosen.Def,chosen.Degree);set.GainTrait(trait);
+                    if(!set.allTraits.Contains(trait))return false;
+                    party.ProfileSpentR070+=price;party.ProfileBudgetR070=party.ProfileSpentR070;party.LoadoutSpentS42+=price;NotifyTraitsR079(pawn);
+                    Log.Message("[NJR][R088][Buy] pawn="+pawn.LabelShortCap+" type=trait key="+chosen.Def.defName+":"+chosen.Degree+" paid="+price.ToString("F2"));return true;
+                }};
+                if(best==null||option.Priority>best.Priority)best=option;
+            }
+            return best;
         }
         internal static void ImproveGearR070(Pawn pawn,RHFStrikeParty party,float allowance)
         {

@@ -53,7 +53,13 @@ namespace RaidersHaveFamilies
                 party.AnimalBudgetS42*=factor;
                 party.LoadoutBudgetS42*=factor;
             }
-            if(!LowTech(party.Faction))party.ProfileBudgetR070=party.LoadoutBudgetS42*0.35f;
+            if(RHFMod.Settings?.RoleEquipment==true)
+            {
+                try{party.LoadoutBudgetS42=NJRGroundKitR073.ForecastGearR088(party,Mathf.Max(0f,party.Points-party.PodCostR060-party.SupplyBudget-party.AnimalBudgetS42),core,party.LoadoutBudgetS42);}
+                catch(Exception e){Log.Warning("[NJR][R088][ForecastError] "+e.Message);}
+                party.ProfileBudgetR070=0f;
+            }
+            else if(!LowTech(party.Faction))party.ProfileBudgetR070=party.LoadoutBudgetS42*0.35f;
         }
 
         private static readonly string[] FallbackAnimals =

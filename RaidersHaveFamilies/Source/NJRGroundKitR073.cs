@@ -14,7 +14,7 @@ using Verse.AI;
 
 namespace RaidersHaveFamilies
 {
-    internal static class NJRGroundKitR073
+    internal static partial class NJRGroundKitR073
     {
         private static readonly Type AmmoType=AccessTools.TypeByName("CombatExtended.CompAmmoUser");
         private static readonly Type AmmoDefTypeR079=AccessTools.TypeByName("CombatExtended.AmmoDef");
@@ -817,6 +817,7 @@ namespace RaidersHaveFamilies
         internal static void EnsureShieldAfterGear(Pawn p,RHFStrikeParty party)
         {
             if(p?.equipment?.Primary?.def?.IsMeleeWeapon!=true || party?.Faction==null || RHFMod.Settings?.RoleEquipment!=true)return;
+            if(NJRCombatGenerationR070.PreparedR079(p))return;
             if(Ground(party) || p.thingIDNumber%4!=0)try{Shield(p,party);}catch(Exception e){Log.Warning("[NJR][R073][Shield] "+e.Message);}
         }
         private static bool Shield(Pawn p,RHFStrikeParty party)

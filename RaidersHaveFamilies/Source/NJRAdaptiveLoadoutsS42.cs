@@ -201,7 +201,7 @@ namespace RaidersHaveFamilies
         internal static void Equip(RHFOperation op,RHFStrikeParty party,RHFTacticalMember member)
         {
             Pawn pawn=member?.Pawn;
-            if(op==null || party==null || pawn?.Faction!=party.Faction ||
+            if(op==null || party==null || pawn?.Faction!=party.Faction || NJRCombatGenerationR070.PreparedR079(pawn) ||
                pawn.equipment==null || NJRCombatGenerationR070.GearRemaining(party)<=0f ||
                RHFMod.Settings?.RoleEquipment!=true)return;
             int seed=VarietySeed(op,party,pawn);

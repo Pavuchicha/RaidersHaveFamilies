@@ -132,7 +132,7 @@ namespace RaidersHaveFamilies
             for(int i=0;i<selected;i++)
             {
                 Pawn p=eligible[i];
-                if(!p.IsWorldPawn() && !p.Spawned)
+                if(RHFMod.Settings?.RoleEquipment!=true && !p.IsWorldPawn() && !p.Spawned)
                     p.skills.GetSkill(SkillDefOf.Construction).EnsureMinLevelWithMargin(10);
                 if(p.skills.GetSkill(SkillDefOf.Construction).Level>=10)trained++;
                 Log.Message("[NJR][R041] pod engineer "+p.LabelShortCap+" Construction="+p.skills.GetSkill(SkillDefOf.Construction).Level);
