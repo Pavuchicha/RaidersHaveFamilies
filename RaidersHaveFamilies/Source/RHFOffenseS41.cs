@@ -1064,9 +1064,14 @@ namespace RaidersHaveFamilies
                     kill.killIncappedTarget=true;
                     return kill;
                 }
-                if(shoot && !pawn.WorkTagIsDisabled(WorkTags.Violent))
+                if(target is Pawn live && !live.Downed && NJRRangedContactR081.Shooter(pawn) && !pawn.WorkTagIsDisabled(WorkTags.Violent))
+                {
+                    Job ranged=NJRRangedContactR081.Engage(pawn,op,live,true,12);
+                    if(ranged!=null)return ranged;
+                }
+                else if(shoot && !pawn.WorkTagIsDisabled(WorkTags.Violent))
                     return Task(JobDefOf.AttackStatic,target,150);
-                if(target!=null && d<9 &&
+                if(target!=null && d<9 && (!(target is Pawn) || NJRRangedContactR081.Melee(pawn)) &&
                    !pawn.WorkTagIsDisabled(WorkTags.Violent) &&
                    pawn.CanReach(target.Position,PathEndMode.Touch,Danger.Some))
                     return Task(JobDefOf.AttackMelee,target,150);

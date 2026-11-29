@@ -53,6 +53,8 @@ namespace RaidersHaveFamilies
             }
             try { RHFControlledFreedExitJobV131.Install(harmony); }
             catch(Exception e) { Log.Warning("[RHF][HarmonyS21] Optional exit hook: "+e); }
+            try { NJRRangedContactR081.Install(harmony); }
+            catch(Exception e) { Log.Warning("[NJR][R081] Native reaction hook: "+e.Message); }
             try { RHFWarCrimesIntegration.Patch(harmony); }
             catch(Exception e) { Log.Error("[RHF][HarmonyS21] WCE2 integration failed: "+e); }
             // Optional vanilla sale hook is also isolated.

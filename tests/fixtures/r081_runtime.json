@@ -1,0 +1,281 @@
+[
+  {
+    "file": "20261129_031330_693_97fbdbf7.zip",
+    "events": 13234,
+    "melee": [
+      {
+        "tick": 52304,
+        "pawn": "Chunk",
+        "weapon": "Gun_ChainShotgun",
+        "target": 19200,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52687,
+        "pawn": "Буаг",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 19200,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 56614,
+        "pawn": "Буаг",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 36789,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 57424,
+        "pawn": "Буаг",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 36790,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 57810,
+        "pawn": "Буаг",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 36773,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      }
+    ],
+    "targets": {
+      "19200": null,
+      "36789": null,
+      "36790": null,
+      "36773": null
+    }
+  },
+  {
+    "file": "20261129_031406_642_1d5fcd49.zip",
+    "events": 9623,
+    "melee": [
+      {
+        "tick": 54558,
+        "pawn": "Furr",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 32398,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 55582,
+        "pawn": "Furr",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 32402,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 55948,
+        "pawn": "Furr",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 36754,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 56472,
+        "pawn": "Furr",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 36788,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 56856,
+        "pawn": "Furr",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 19200,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      }
+    ],
+    "targets": {
+      "32398": null,
+      "32402": null,
+      "36754": null,
+      "36788": null,
+      "19200": null
+    }
+  },
+  {
+    "file": "20261129_031617_786_6c563a17.zip",
+    "events": 2523,
+    "melee": [
+      {
+        "tick": 52519,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFJobGiverMissionDefenseV136"
+      },
+      {
+        "tick": 52519,
+        "pawn": "Vicky",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52519,
+        "pawn": "Squiggle",
+        "weapon": "Gun_HeavySMG",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52519,
+        "pawn": "Anarchist",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52519,
+        "pawn": "Crusher",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52540,
+        "pawn": "Nebulys",
+        "weapon": "Gun_PumpShotgun",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52546,
+        "pawn": "Гопер",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 52683,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 52780,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 52939,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53098,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53257,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53416,
+        "pawn": "Хрихрюк",
+        "weapon": "MeleeWeapon_BreachAxe",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53690,
+        "pawn": "Crusher",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53761,
+        "pawn": "Crusher",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53853,
+        "pawn": "Crusher",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 53999,
+        "pawn": "Vicky",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54061,
+        "pawn": "Vicky",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54153,
+        "pawn": "Vicky",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54245,
+        "pawn": "Vicky",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54505,
+        "pawn": "Гопер",
+        "weapon": "Gun_MachinePistol",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 54546,
+        "pawn": "Squiggle",
+        "weapon": "Gun_HeavySMG",
+        "target": 202,
+        "issuer": "RaidersHaveFamilies.RHFRescueRoleJobGiverS41"
+      },
+      {
+        "tick": 54627,
+        "pawn": "Anarchist",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54718,
+        "pawn": "Anarchist",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      },
+      {
+        "tick": 54810,
+        "pawn": "Anarchist",
+        "weapon": "Gun_Autopistol",
+        "target": 202,
+        "issuer": "RimWorld.JobGiver_ReactToCloseMeleeThreat"
+      }
+    ],
+    "targets": {
+      "202": "Хозяин"
+    }
+  }
+]

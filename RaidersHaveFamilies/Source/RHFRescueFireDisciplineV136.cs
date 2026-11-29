@@ -57,8 +57,8 @@ namespace RaidersHaveFamilies
             if(len==0)return true;
             // Iterate only the bounded mission roster, not every pawn on a
             // heavily modded map, and never alter global faction relationships.
-            if(MemberInLine(op.Squad,shooter,target,dx,dz,len,from) ||
-               MemberInLine(op.Diversion,shooter,target,dx,dz,len,from) ||
+            if(MemberInLine(op.Squad,shooter,target,dx,dz,len,from,true) ||
+               MemberInLine(op.Diversion,shooter,target,dx,dz,len,from,true) ||
                MemberInLine(op.Targets,shooter,target,dx,dz,len,from) ||
                MemberInLine(op.Freed,shooter,target,dx,dz,len,from) ||
                MemberInLine(op.NativeAnimalsS41,shooter,target,dx,dz,len,from))
@@ -104,7 +104,7 @@ namespace RaidersHaveFamilies
         }
 
         private static bool MemberInLine(List<Pawn> members,Pawn shooter,Thing target,
-            long dx,long dz,long len,IntVec3 from)
+            long dx,long dz,long len,IntVec3 from,bool combatRoster=false)
         {
             if(members==null)return false;
             for(int i=0;i<members.Count;i++)
@@ -115,9 +115,15 @@ namespace RaidersHaveFamilies
                 long px=pawn.Position.x-from.x;
                 long pz=pawn.Position.z-from.z;
                 long dot=px*dx+pz*dz;
-                if(dot<=0 || dot>=len)continue;
+                if(dot<=0)continue;
+                bool hostage=!combatRoster || pawn.IsPrisonerOfColony || pawn.Faction==Faction.OfPlayer;
+                // Check short continuation beyond the target as well as the incoming lane.
+                if(dot>=len && (dot-len)*(dot-len)>4L*len)continue;
                 long cross=px*dz-pz*dx;
-                if(cross*cross<=4L*len)return true;
+                if(hostage ? cross*cross>4L*len : cross*cross>len)continue;
+                if(!hostage && dot<len && KnownBlastRadius(shooter)<=0f &&
+                   NJRRangedContactR081.Shoulder(shooter,pawn,from,target))continue;
+                return true;
             }
             return false;
         }
@@ -136,7 +142,7 @@ namespace RaidersHaveFamilies
                pawn.WorkTagIsDisabled(WorkTags.Violent))return null;
             RHFOperation op=RHFRescueFireDisciplineV136.RescueFor(pawn);
             if(op==null)return null;
-            if(op.Freed?.Contains(pawn)==true)return null;
+            if(op.Freed?.Contains(pawn)==true || NJRPodContactR073.Fighting(op))return null;
             Job counter=NJRPrisonerDefenseR047.Counter(op,pawn);
             if(counter!=null)return counter;
             if((op.Phase==3 || (op.Phase==1 && op.TryPod && op.FortifyPrison)) && op.BoardS41?.For(pawn,false)?.Role==(int)RHFRoleS41.Engineer &&
@@ -187,6 +193,8 @@ namespace RaidersHaveFamilies
                 target=turret;best=dist;
             }
             if(target==null)return null;
+            if(target is Pawn && NJRRangedContactR081.Shooter(pawn))
+                return NJRRangedContactR081.Engage(pawn,op,target,op.Phase==1 && !NJRRescueRallyR033.IsGathering(op),22);
             Job job=JobMaker.MakeJob(range>0f?JobDefOf.AttackStatic:JobDefOf.AttackMelee,target);
             job.expiryInterval=240;
             job.checkOverrideOnExpire=true;

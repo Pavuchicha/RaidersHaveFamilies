@@ -121,6 +121,8 @@ namespace RaidersHaveFamilies
         {
             Map map=soldier?.Map;
             if(map==null || enemy==null || !enemy.Spawned || enemy.Map!=map || enemy.Destroyed || soldier.WorkTagIsDisabled(WorkTags.Violent))return null;
+            if(NJRRangedContactR081.Shooter(soldier) && enemy is Pawn)
+                return NJRRangedContactR081.Engage(soldier,op,enemy,mayManeuver,radius);
             int distance=(soldier.Position-enemy.Position).LengthHorizontalSquared;
             float weaponRange=RHFCombatPlannerV125.WeaponRange(soldier);
             if(weaponRange>0f && distance<=weaponRange*weaponRange &&

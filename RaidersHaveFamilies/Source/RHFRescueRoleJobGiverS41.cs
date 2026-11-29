@@ -69,7 +69,7 @@ namespace RaidersHaveFamilies
             // Local landing contact supersedes EVERY construction and supply role.
             // Rescued VIPs and emergency CE jobs remain protected.
             if(NJRPodContactR073.Fighting(op) && op.Squad.Contains(pawn) && op.Freed?.Contains(pawn)!=true && !(pawn.carryTracker?.CarriedThing is Pawn))
-                return NJRPodContactR073.CombatJob(pawn,op) ?? Task(JobDefOf.Wait_Combat,pawn.Position,15);
+                return NJRPodContactR073.CombatJob(pawn,op) ?? Task(JobDefOf.Wait,pawn.Position,15);
             Job counter=NJRPrisonerDefenseR047.Counter(op,pawn);
             if(counter!=null)return counter;
             // S4.1-A/E: Phase 3 orders are authored by RHFPodPlannerS41.

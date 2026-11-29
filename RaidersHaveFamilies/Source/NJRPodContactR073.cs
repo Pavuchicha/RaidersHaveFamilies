@@ -110,7 +110,7 @@ namespace RaidersHaveFamilies
             // A gun without a safe shot is not a reason to stand still when
             // a hostile intruder is in melee reach. Native melee owns damage.
             foreach(Thing t in ordered)
-                if(pawn.CanReach(t,PathEndMode.Touch,Danger.Deadly))
+                if((!(t is Pawn) || NJRRangedContactR081.Melee(pawn)) && pawn.CanReach(t,PathEndMode.Touch,Danger.Deadly))
                 {Job j=JobMaker.MakeJob(JobDefOf.AttackMelee,t);j.expiryInterval=150;j.checkOverrideOnExpire=true;return j;}
             return null;
         }

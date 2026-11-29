@@ -162,7 +162,7 @@ namespace RaidersHaveFamilies
         // def range and map LOS. No field writes, no forced projectile.
         private static readonly MethodInfo NativeHit=AccessTools.Method(typeof(Verb),"CanHitTarget",new[]{typeof(LocalTargetInfo)});
         private static readonly PropertyInfo PrimaryVerbProperty=AccessTools.Property(typeof(CompEquippable),"PrimaryVerb");
-        private static bool NativeCanFire(Pawn p,Thing target)
+        internal static bool NativeCanFire(Pawn p,Thing target)
         {
             if(NativeHit==null || PrimaryVerbProperty==null)return true;
             try
