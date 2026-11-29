@@ -45,13 +45,15 @@ assert 'pendingSet = new HashSet<Pawn>();' in ledger
 assert 'if (pending.Contains(pawn))' not in ledger
 assert 'if (pending.Count == 0) return;' in ledger
 
-# Upgrade armour and orbital support may NEVER eject existing modded outfit.
+# R079 authorizes replacement of weaker optional apparel, but never forced items or shields; rollback on failure. Orbital support still preserves gear.
 assert 'ApparelUtility.CanWearTogether(worn.def,apparel,pawn.RaceProps.body)' in apparel
-assert 'NJRApparelCompatibilityS43.CanAdd(pawn,armor)' in gear
+assert 'NJRApparelCompatibilityS43.CanAdd(pawn,best.def)' in gear
 assert 'NJRApparelCompatibilityS43.CanAdd(pawn,def)' in orbital
 assert 'return pawn.apparel.WornApparel.Contains(apparel)?armor.BaseMarketValue:0f' not in gear
-assert 'if(pawn.apparel.WornApparel.Contains(apparel))return actual;' in gear
-assert 'if(actual>NJRCombatGenerationR070.GearRemaining(party))' in gear
+assert 'removed.Any(a=>RequiredR079(pawn,a)||ShieldR079(a))' in gear
+assert 'if(!pawn.apparel.WornApparel.Contains(best) || !NJRGroundKitR073.FitsR079(pawn))return 0f;' in gear
+assert 'if(!committed)' in gear and 'pawn.apparel.Wear(old)' in gear
+assert 'actual>Math.Min(allowance,NJRCombatGenerationR070.GearRemaining(party))' in gear
 assert 'if(actualCost>NJRCombatGenerationR070.GearRemaining(party))' in orbital
 assert 'party.LoadoutSpentS42+=actualCost;' in orbital
 weapon=source('NJRGroundKitR073.cs')

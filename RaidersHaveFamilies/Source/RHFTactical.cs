@@ -102,7 +102,7 @@ namespace RaidersHaveFamilies
                        previous.Pawn.Spawned && !previous.Pawn.Dead &&
                        previous.Role==(int)RHFCombatRole.Breacher &&
                        IsBreachAxe(previous.Pawn)) {equippedSapper=true;break;}
-                if(IsBreachAxe(pawn) || (capable && !equippedSapper && !NJRRescueFirebreakR034.DirectGun(pawn)))
+                if(IsBreachAxe(pawn) || (capable && !NJRCombatGenerationR070.PreparedR079(pawn) && !equippedSapper && !NJRRescueFirebreakR034.DirectGun(pawn)))
                     role = RHFCombatRole.Breacher;
                 else if (ordinal % 7 == 1 || ordinal % 7 == 4) role = RHFCombatRole.Escort;
                 else if (ordinal % 7 == 3 && capable) role = RHFCombatRole.Medic;
@@ -112,7 +112,7 @@ namespace RaidersHaveFamilies
             else
             {
                 if (ranged && ordinal % 5 == 0) role = RHFCombatRole.Cover;
-                else if (capable && ordinal % 7 == 2 &&
+                else if (IsBreachAxe(pawn) || capable && !NJRCombatGenerationR070.PreparedR079(pawn) && ordinal % 7 == 2 &&
                     (party.Breach || party.Faction?.def?.techLevel >= TechLevel.Industrial))
                     role = RHFCombatRole.Breacher;
                 else if (ranged && ordinal % 6 == 3) role = RHFCombatRole.Flanker;
@@ -330,6 +330,8 @@ namespace RaidersHaveFamilies
                     if(IssueBreachAxe(candidate,party))
                     {
                         Member(op,candidate).Role=(int)RHFCombatRole.Breacher;
+                        NJRCombatGenerationR070.ReprofileSapperR079(candidate,party);
+                        NJRGroundKitR073.EnsureShieldAfterGear(candidate,party);
                         if(op.BoardS41!=null)op.BoardS41.NextReplanTick=0;
                         break;
                     }

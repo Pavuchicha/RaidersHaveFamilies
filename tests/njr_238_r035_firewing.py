@@ -17,7 +17,7 @@ assert early.index('SpendRosterR064(party,pawns);')<early.index('BalanceGroundRe
 assert 'kind.combatPower<=cap+remaining' in force and 'remaining+cap-candidate.kindDef.combatPower' in force
 assert 'using RimWorld.Planet;' in force
 assert 'original.IsWorldPawn()' in force and 'PawnDiscardDecideMode.KeepForever' in force
-assert 'if(!NJRRescueFirebreakR034.DirectGun(candidate))' in force
+assert 'if(!NJRGroundKitR073.CombatPrimaryR079(candidate.equipment?.Primary?.def,!party.Drop))' in force
 assert 'party.Role!=(int)RHFStrikeRole.Rescue' in force
 assert 'members>=12?2:1' in tactics
 assert '!NJRRescueFirebreakR034.DirectGun(pawn)' in tactics

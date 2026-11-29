@@ -1,0 +1,4 @@
+NJR R079 — поверх R078 в корень репозитория GitHub Desktop, с заменой файлов.
+Summary: R079: Validate final raid loadouts and prioritize functional combat gear
+Commit -> Push -> GitHub Actions -> скачать ZIP мода.
+Отчёт docs/NJR_R079_ROLE_LOADOUT_RU.md. Полный CI и DLL в игре ещё не подтверждены; локальные Python-проверки не заменяют компиляцию.

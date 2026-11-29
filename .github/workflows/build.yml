@@ -163,6 +163,7 @@ jobs:
           python3 tests/njr_277_r076_shield_vanguard.py
           python3 tests/njr_278_r077_committed_breach.py
           python3 tests/njr_279_r078_parameter_weapons.py
+          python3 tests/njr_280_r079_final_kit.py
       - name: Restore RimWorld 1.7 / Harmony 3 references
         run: dotnet restore RaidersHaveFamilies/Source/RaidersHaveFamilies.csproj
       - name: Compile mod DLL (fail on errors)

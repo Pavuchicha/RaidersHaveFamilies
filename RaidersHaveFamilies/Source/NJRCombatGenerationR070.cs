@@ -138,7 +138,16 @@ namespace RaidersHaveFamilies
         }
         private static int SapperRank(Pawn p)=>(p.equipment?.Primary?.def?.IsMeleeWeapon==true?1000:0)+Skill(p,SkillDefOf.Melee)*25-Skill(p,SkillDefOf.Construction)*50;
         internal static void MarkSupplement(RHFOperation op,RHFStrikeParty party,Pawn pawn)
-        {if(op!=null && Fresh(pawn,party) && !Profiles.TryGetValue(pawn,out _))Profiles.Add(pawn,new Profile{Quota=0f});}
+        {if(op!=null && Fresh(pawn,party) && !Profiles.TryGetValue(pawn,out _))
+            {NJRGroundKitR073.Prepare(party,new List<Pawn>{pawn});Profiles.Add(pawn,new Profile{Quota=0f});}}
+        internal static bool PreparedR079(Pawn pawn)=>pawn!=null && Profiles.TryGetValue(pawn,out _);
+        internal static void ReprofileSapperR079(Pawn pawn,RHFStrikeParty party)
+        {
+            if(pawn==null || !Profiles.TryGetValue(pawn,out Profile plan) || !plan.Applied || !RHFTactical.IsBreachAxe(pawn))return;
+            SetSkill(pawn,SkillDefOf.Shooting,1);SetSkill(pawn,SkillDefOf.Melee,Mathf.Clamp(Skill(pawn,SkillDefOf.Melee),7,12));
+            plan.Engineer=false;plan.Quota=0f;Traits(pawn,party,plan,false);
+            Log.Message("[NJR][R079][LateSapper] "+pawn.LabelShortCap+" shooting="+Skill(pawn,SkillDefOf.Shooting)+" melee="+Skill(pawn,SkillDefOf.Melee));
+        }
         // Limit detection is opt-in evidence from the actual loaded mods or a relevant
         // patched SkillRecord method. Never force private levelInt past vanilla 20.
         private static bool? Extended;
@@ -250,7 +259,18 @@ namespace RaidersHaveFamilies
             }
             choices.Sort((a,b)=>b.Score.CompareTo(a.Score));TraitCache[key]=choices;return choices;
         }
-        private static object Data(Trait trait)=>Read(trait,"CurrentData")??Read(trait,"currentData");
+        private static object Data(Trait trait)
+        {
+            object data=Read(trait,"CurrentData")??Read(trait,"currentData");if(data!=null)return data;
+            int degree=(int)Number(Read(trait,"Degree")??Read(trait,"degree"));
+            foreach(object entry in Entries(trait.def,"degreeDatas"))if((int)Number(Read(entry,"degree"))==degree)return entry;
+            return null;
+        }
+        private static void NotifyTraitsR079(Pawn pawn)
+        {
+            try{AccessTools.Method(pawn.GetType(),"Notify_DisabledWorkTypesChanged",Type.EmptyTypes)?.Invoke(pawn,null);}catch{}
+            try{if(pawn.skills!=null)AccessTools.Method(pawn.skills.GetType(),"Notify_SkillDisablesChanged",Type.EmptyTypes)?.Invoke(pawn.skills,null);}catch{}
+        }
         private static void Traits(Pawn pawn,RHFStrikeParty party,Profile plan,bool ranged)
         {
             var set=pawn.story?.traits;if(set==null)return;
@@ -262,11 +282,18 @@ namespace RaidersHaveFamilies
             int kept=0,free=0;
             foreach(Trait t in new List<Trait>(set.allTraits))
             {
-                if(ProtectedTrait(pawn,t) || Score(Data(t),ranged,plan.Engineer)>0f){kept++;continue;}
-                if(remove==null)continue;
-                var args=new object[remove.GetParameters().Length];args[0]=t;
-                for(int i=1;i<args.Length;i++)args[i]=remove.GetParameters()[i].HasDefaultValue?remove.GetParameters()[i].DefaultValue:false;
-                remove.Invoke(set,args);if(!set.allTraits.Contains(t))free++;
+                if(ProtectedTrait(pawn,t))
+                {kept++;Log.Message("[NJR][R079][TraitProtected] "+pawn.LabelShortCap+" "+t.def.defName);continue;}
+                if(Score(Data(t),ranged,plan.Engineer)>0f){kept++;continue;}
+                if(remove!=null)
+                {
+                    var args=new object[remove.GetParameters().Length];args[0]=t;
+                    for(int i=1;i<args.Length;i++)args[i]=remove.GetParameters()[i].HasDefaultValue?remove.GetParameters()[i].DefaultValue:false;
+                    remove.Invoke(set,args);
+                }
+                else if(!pawn.IsWorldPawn())set.allTraits.Remove(t); // generated mission pawn only
+                if(!set.allTraits.Contains(t)){free++;NotifyTraitsR079(pawn);}
+                else {kept++;Log.Warning("[NJR][R079][TraitRetained] "+pawn.LabelShortCap+" "+t.def.defName); }
             }
             int target=Math.Max(kept,Math.Max(1,Math.Min(2,kept+free))); // no extra free slots beyond native roster
             var choices=Candidates(ranged,plan.Engineer);
@@ -287,16 +314,16 @@ namespace RaidersHaveFamilies
                 if(paid){Charge(party,plan,35f);extra++;}
             }
         }
-        private static void ImproveGearR070(Pawn pawn,RHFStrikeParty party)
+        internal static void ImproveGearR070(Pawn pawn,RHFStrikeParty party,float allowance)
         {
             var items=new List<ThingWithComps>();
-            if(pawn.equipment?.Primary!=null)items.Add(pawn.equipment.Primary);
-            if(pawn.apparel!=null)foreach(Apparel a in pawn.apparel.WornApparel)items.Add(a);
+            if(pawn.equipment?.Primary!=null && (pawn.equipment.Primary.def.IsMeleeWeapon || NJRGroundKitR073.CombatPrimaryR079(pawn.equipment.Primary.def,!party.Drop)))items.Add(pawn.equipment.Primary);
+            if(pawn.apparel!=null)foreach(Apparel a in pawn.apparel.WornApparel)if(NJRAdaptiveLoadoutsS42.CombatApparelR079(a))items.Add(a);
             foreach(ThingWithComps item in items)
             {
                 var quality=item.GetComp<CompQuality>();if(quality==null)continue;
                 QualityCategory ceiling=party.Points>=8000f?QualityCategory.Excellent:QualityCategory.Good;
-                while(quality.Quality<ceiling && GearRemaining(party)>0f)
+                while(quality.Quality<ceiling && GearRemaining(party)>0f && allowance>0f)
                 {
                     QualityCategory before=quality.Quality;
                     QualityCategory desired=(QualityCategory)((int)before+1);
@@ -304,8 +331,8 @@ namespace RaidersHaveFamilies
                     // Native quality owns the real stat changes, including CE.
                     quality.SetQuality(desired,ArtGenerationContext.Outsider);
                     float delta=Math.Max(0f,item.MarketValue-previous);
-                    if(quality.Quality!=desired || delta>GearRemaining(party)){quality.SetQuality(before,ArtGenerationContext.Outsider);break;}
-                    party.LoadoutSpentS42+=delta;
+                    if(quality.Quality!=desired || delta>GearRemaining(party) || delta>allowance){quality.SetQuality(before,ArtGenerationContext.Outsider);break;}
+                    party.LoadoutSpentS42+=delta;allowance-=delta;
                     Log.Message("[NJR][R071][Quality] "+pawn.LabelShortCap+" "+item.def.defName+" "+before+" -> "+desired+" paid="+delta.ToString("F1"));
                     if(party.Points<4500f)break;
                 }
@@ -318,8 +345,7 @@ namespace RaidersHaveFamilies
             try
             {
                 bool ranged=pawn.equipment?.Primary?.def?.IsRangedWeapon==true && !NJRAdaptiveLoadoutsS42.UtilityWeaponR066(pawn.equipment.Primary.def);
-                if(!NJRForceCompositionS42.LowTech(party.Faction) && GearRemaining(party)>0f)
-                    ImproveGearR070(pawn,party);
+                // Equipment quality was evaluated before arrival. Train against final primary.
                 SkillDef main=ranged?SkillDefOf.Shooting:SkillDefOf.Melee;
                 bool primitive=NJRForceCompositionS42.LowTech(party.Faction);
                 // Basic specialization is part of the native kind, not a free
@@ -328,6 +354,7 @@ namespace RaidersHaveFamilies
                 foreach(SkillDef def in DefDatabase<SkillDef>.AllDefsListForReading)
                     if(def!=main && !(def==SkillDefOf.Construction && plan.Engineer))
                         SetSkill(pawn,def,Rand.RangeInclusive(1,5));
+                SetSkill(pawn,ranged?SkillDefOf.Melee:SkillDefOf.Shooting,1);
                 SetSkill(pawn,main,basic);
                 if(plan.Engineer)SetSkill(pawn,SkillDefOf.Construction,10);
                 Traits(pawn,party,plan,ranged);
@@ -336,6 +363,8 @@ namespace RaidersHaveFamilies
                 foreach(SkillDef def in DefDatabase<SkillDef>.AllDefsListForReading)
                     if(def!=main && !(def==SkillDefOf.Construction && plan.Engineer) && Skill(pawn,def)>5)
                         SetSkill(pawn,def,5);
+                SetSkill(pawn,ranged?SkillDefOf.Melee:SkillDefOf.Shooting,1);
+                if(Skill(pawn,main)<basic)SetSkill(pawn,main,basic);
                 int ceiling=ExtendedSkills() && party.Points>=8000f?32:20;
                 if(plan.Engineer && !primitive)
                 {
@@ -354,6 +383,10 @@ namespace RaidersHaveFamilies
                     int actual=SetSkill(pawn,main,current+gain);
                     Charge(party,plan,Math.Min(gain,Math.Max(0,actual-current))*8f);
                 }
+                Log.Message("[NJR][R079][FinalKit] pawn="+pawn.LabelShortCap+" primary="+(pawn.equipment?.Primary?.def?.defName??"none")+
+                    " apparel="+string.Join(",",pawn.apparel?.WornApparel?.Select(a=>a.def.defName).ToArray()??Array.Empty<string>())+
+                    " inventory="+string.Join(",",pawn.inventory?.innerContainer?.Select(t=>t.def.defName+":"+t.stackCount).ToArray()??Array.Empty<string>())+
+                    " gearLeft="+GearRemaining(party).ToString("F1")+" profileLeft="+ProfileRemaining(party).ToString("F1"));
                 Log.Message("[NJR][R071][Actual] pawn="+pawn.LabelShortCap+" kind="+pawn.kindDef.defName+
                     " gun="+(pawn.equipment?.Primary?.def?.defName??"none")+" traits="+
                     string.Join(",",pawn.story?.traits?.allTraits?.Select(t=>t.def.defName+":"+Number(Read(t,"Degree")??Read(t,"degree"))).ToArray()??Array.Empty<string>())+

@@ -12,11 +12,11 @@ for name in ('Shuck','Trots'):
 a=log['pawns']['Sty']; assert a[0]['weapon']=='CE_GrenadeLauncher' and not any(x['job']=='AttackStatic' for x in a)
 assert len({tuple(x['pos']) for x in a if x['tick']<56333})<=5
 # Generic weapon stat profiles, independent of any definition name.
-def heavy(w):return w['valid'] and w['range']>6 and (w['blast']>=1 or w['pen']>=12 and w['damage']>=25)
+def heavy(w):return w['valid'] and not w.get('thrown',False) and w['range']>=18 and w['blast']>=1 and w['damage']>0
 def score(w,ground,anti=False):
- if not w['valid'] or w['range']<=3:return -1
+ if not w['valid'] or w.get('thrown',False) or w['range']<12:return -1
  if anti:return w['blast']*18+w['pen']*.35+w['range']*.5+w['damage']*.12 if heavy(w) else -1
- if heavy(w):return -1
+ if heavy(w) or w['blast']>=1:return -1
  cadence=min(8,w['burst'])/(1+w['warmup']+w['cooldown'])
  return w['range']*2+cadence*2+w['med']*8+min(w['damage'],50)*.1 if ground else 40-abs(w['range']-17)*1.2+cadence*4+w['short']*8+min(w['damage'],50)*.1
 base=dict(valid=True,range=17,blast=0,pen=4,damage=15,burst=5,warmup=.4,cooldown=.8,med=.6,short=.9)
@@ -26,9 +26,9 @@ assert score(launcher,True,True)>0 and score(launcher,True)<0 and score(utility,
 assert score(far,True,True)<0
 assert 'WeaponProfilesR078' in kit and 'WeaponCandidatesR078' in kit and 'Read(Read(props,"ammoSet"),"ammoTypes")' in kit
 assert 'verb.range' in kit and 'verb.burstShotCount' in kit and 'verb.warmupTime' in kit
-assert 'OrderByDescending(d=>WeaponScore' in kit and 'd.techLevel<=party.Faction.def.techLevel' in kit
+assert 'OrderByDescending(d=> (WeaponScore' in kit and 'd.techLevel<=party.Faction.def.techLevel' in kit
 assert 'p.kindDef.weaponTags.Contains(t)' in kit and 'EquipmentUtility.CanEquip(weapon,p)' in kit
-assert 'bill>Math.Min(allowance,Available(party))' in kit and 'Bill(party,bill)' in kit and 'if(!committed)' in kit
+assert 'bill>limit' in kit and 'Bill(party,bill)' in kit and 'if(!committed)' in kit
 assert 'ResetAmmoCount' in kit and 'AmmoType!=null && comp==null' in kit
 assert 'WeaponScore(a.equipment.Primary.def,!party.Drop,false)' in kit and 'NJRGroundKitR073.Prepare(party,fresh)' in gen
 for old in ('string[] Close','string[] Medium','string[] Marksman','string[] Heavy','string[] Primitive','string[] MeleeModern','BeamNames'):assert old not in load

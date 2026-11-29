@@ -142,7 +142,7 @@ namespace RaidersHaveFamilies
 
         private static bool MediumRangeSupport(Pawn p)
         {
-            return NJRRescueFirebreakR034.DirectGun(p) && RHFCombatPlannerV125.WeaponRange(p)>=24f;
+            return NJRGroundKitR073.CombatPrimaryR079(p?.equipment?.Primary?.def,true) && RHFCombatPlannerV125.WeaponRange(p)>=24f;
         }
 
         // Ground rescue: retain at least one non-shooter for breaching where
@@ -162,7 +162,7 @@ namespace RaidersHaveFamilies
                     spent+=Mathf.Max(0f,pawn.kindDef?.combatPower??0f);
                     if(pawn.RaceProps?.Humanlike!=true)continue;
                     humans++;
-                    if(NJRRescueFirebreakR034.DirectGun(pawn))
+                    if(NJRGroundKitR073.CombatPrimaryR079(pawn.equipment?.Primary?.def,!party.Drop))
                     {guns++;if(MediumRangeSupport(pawn))support++;}
                 }
             int desired=Math.Min(humans,Math.Max(0,(humans*3+3)/4));
@@ -179,7 +179,7 @@ namespace RaidersHaveFamilies
                 Pawn original=pawns[i];
                 if(original?.RaceProps?.Humanlike!=true || original.Faction!=party.Faction ||
                    original.Spawned || original.IsWorldPawn())continue;
-                bool oldGun=NJRRescueFirebreakR034.DirectGun(original);
+                bool oldGun=NJRGroundKitR073.CombatPrimaryR079(original.equipment?.Primary?.def,!party.Drop);
                 if(pass==0 && oldGun || pass==1 && (!oldGun || MediumRangeSupport(original)))continue;
                 // Keep actual rescue targets and explicitly recorded family/rescuer
                 // identities intact; do not replace an existing world pawn.
@@ -196,7 +196,7 @@ namespace RaidersHaveFamilies
                     {
                         candidate=PawnGenerator.GeneratePawn(affordable[(attempts-1)%affordable.Count],party.Faction);
                         if(candidate==null || candidate.Spawned || candidate.IsWorldPawn())continue;
-                        if(!NJRRescueFirebreakR034.DirectGun(candidate))
+                        if(!NJRGroundKitR073.CombatPrimaryR079(candidate.equipment?.Primary?.def,!party.Drop))
                         {Find.WorldPawns.PassToWorld(candidate);continue;}
                         // A drop roster must retain at least one real construction-capable soldier.
                         if(party.Drop && op.TryPod && QualifiedPodEngineer(original,party.Faction) &&

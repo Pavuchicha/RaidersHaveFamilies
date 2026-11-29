@@ -32,7 +32,7 @@ weapon=read('NJRGroundKitR073.cs')
 assert 'WeaponProfilesR078' in weapon and 'WeaponCandidatesR078' in weapon
 assert 'DefDatabase<ThingDef>.AllDefsListForReading.FindAll' in weapon
 assert 'p.kindDef.weaponTags.Contains(t)' in weapon and 'ArmorUpgrade' in kit
-assert 'weapon.MarketValue-old.MarketValue' in weapon and 'Bill(party,bill)' in weapon
+assert 'weapon.MarketValue-(old?.MarketValue??0f)' in weapon and 'Bill(party,bill)' in weapon
 assert 'ResetAmmoCount' in weapon and 'AmmoType!=null && comp==null' in weapon
 assert 'private static readonly string[] Heavy=' not in kit
 assert 'OrbitalTargeterPowerBeam' in orb and 'VerbTracker' in orb

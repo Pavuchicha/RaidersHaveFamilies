@@ -36,7 +36,7 @@ namespace RaidersHaveFamilies
                 float share=LowTech(party.Faction)?0.23f:
                     Mathf.Lerp(0.23f,party.Faction.def.techLevel>=TechLevel.Spacer?0.65f:0.55f,
                         Mathf.Clamp01((party.Points-1500f)/8500f));
-                if(NJRGroundKitR073.Ground(party) && !LowTech(party.Faction))share=Math.Max(share,0.42f);
+                if(NJRGroundKitR073.Ground(party) && !LowTech(party.Faction))share=Math.Max(share,0.55f);
                 party.LoadoutBudgetS42=fieldRemainder*share;
             }
             // Protect a meaningful vanilla attacking core and the earlier

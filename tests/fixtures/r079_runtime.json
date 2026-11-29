@@ -1,0 +1,136 @@
+{
+  "revision": "R078",
+  "session": "20261129_014112_632_f63db660",
+  "actual": {
+    "Trots": {
+      "kind": "Town_Guard_Pig",
+      "primary": "Gun_AssaultRifle",
+      "traits": [
+        "Pyromaniac:0",
+        "Bravery:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Brawn": {
+      "kind": "Mercenary_Gunner_Pig",
+      "primary": "Gun_HeavySMG",
+      "traits": [
+        "SpeedOffset:1",
+        "Bravery:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Cob": {
+      "kind": "Grenadier_Destructive",
+      "primary": "Weapon_GrenadeFrag",
+      "traits": [
+        "Bravery:2",
+        "SpeedOffset:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Dennis": {
+      "kind": "Town_Guard_Pig",
+      "primary": "Gun_AssaultRifle",
+      "traits": [
+        "Bravery:2",
+        "SpeedOffset:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Gnugfur": {
+      "kind": "Town_Guard_Pig",
+      "primary": "MeleeWeapon_BreachAxe",
+      "traits": [
+        "Psychopath:0",
+        "Beauty:1"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Snuffler": {
+      "kind": "Grenadier_Destructive",
+      "primary": "CE_Weapon_GrenadeConcussion",
+      "traits": [
+        "Bravery:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    },
+    "Fitz": {
+      "kind": "Mercenary_Gunner_Pig",
+      "primary": "Gun_HeavySMG",
+      "traits": [
+        "Bravery:2",
+        "SpeedOffset:2"
+      ],
+      "quota": 0.0,
+      "loadout_spent": 570.5
+    }
+  },
+  "profiles": {
+    "Trots": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 4,
+      "construction": 2,
+      "profile_spent": 0.0
+    },
+    "Brawn": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 2,
+      "construction": 3,
+      "profile_spent": 0.0
+    },
+    "Cob": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 5,
+      "construction": 3,
+      "profile_spent": 0.0
+    },
+    "Dennis": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 2,
+      "construction": 5,
+      "profile_spent": 0.0
+    },
+    "Gnugfur": {
+      "ranged": false,
+      "shooting": 4,
+      "melee": 12,
+      "construction": 2,
+      "profile_spent": 0.0
+    },
+    "Snuffler": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 3,
+      "construction": 1,
+      "profile_spent": 0.0
+    },
+    "Fitz": {
+      "ranged": true,
+      "shooting": 7,
+      "melee": 1,
+      "construction": 5,
+      "profile_spent": 0.0
+    }
+  },
+  "records": [
+    "[NJR][R073][Heavy] actual=2 requested=1 remaining=570.5",
+    "[NJR][R078][Weapon] pawn=Fitz old=Gun_MachinePistol weapon=Gun_HeavySMG ground=True heavy=False range=25 paid=87.5",
+    "[NJR][R078][Weapon] pawn=Trots old=Gun_HeavySMG weapon=Gun_AssaultRifle ground=True heavy=False range=55 paid=60.7",
+    "[NJR][R078][Weapon] retained=Brawn Gun_HeavySMG range=25 allowance=54.3",
+    "[NJR][R078][Weapon] retained=Dennis Gun_AssaultRifle range=55 allowance=108.6",
+    "[NJR][R073][Shield] pawn=Gnugfur paid=390.0",
+    "[NJR][R070][Profiles] new=7 engineers=0 profileReserve=0.0",
+    "[NJR][R061][Arrival] faction=Совет Пагла mode=EdgeWalkIn strategy=ImmediateAttack gross=1205.1 rosterBudget=490.0 enginePoints=554.4 generatedCost=490.0 count=7 kinds=Town_Guard_Pig:3,Mercenary_Gunner_Pig:2,Grenadier_Destructive:2"
+  ]
+}
